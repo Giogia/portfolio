@@ -23,13 +23,13 @@ const HeroSection = () => {
     <section id="top" className="hero" data-cursor="dark">
       <div className="hero-bg" ref={bgRef} aria-hidden="true"></div>
       <div className="hero-veil" aria-hidden="true"></div>
-      <div style={{ marginTop: 60 }}>
-        <div className="muted mono" style={{ marginBottom: 24, color: '#F1F6D6' }}>
+      <div className="hero-avail">
+        <div className="muted mono hero-avail-label">
           ●&nbsp;&nbsp;Available · Q3 2026
         </div>
       </div>
 
-      <div>
+      <div className="hero-main">
         <div className="marquee-row">
           <div className="marquee-track">
             <span className="name">Giovanni Tommasi</span>
@@ -43,7 +43,7 @@ const HeroSection = () => {
           </div>
         </div>
 
-        <div className="hero-meta" style={{ marginTop: 60 }}>
+        <div className="hero-meta">
           <div className="col">
             <strong>Full-Stack Engineer</strong>
             Based in Milan, IT
