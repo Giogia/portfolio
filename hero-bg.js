@@ -139,6 +139,7 @@
 
   // --- Generative: colorful domain-warped latent field ---
   const latentVS = `
+precision mediump float;
 attribute vec2 position;
 attribute vec2 uv;
 varying vec2 vUv;
@@ -148,8 +149,13 @@ void main() {
 }
 `;
 
+  // Mobile-safe: prefer highp; hash stays fraction-stable when fbm coords grow on mediump.
   const latentFS = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
+#endif
 varying vec2 vUv;
 uniform float iTime;
 uniform vec3 iResolution;
@@ -158,9 +164,11 @@ uniform float uMouseStrength;
 uniform float uBrightness;
 
 float hash(vec2 p) {
-  p = fract(p * vec2(123.34, 456.21));
-  p += dot(p, p + 45.32);
-  return fract(p.x * p.y);
+  // Classic large-constant hashes collapse on mediump Android once |p| grows in fbm.
+  // Bring coords into [0,1) first so later multiplies keep usable fraction bits.
+  vec2 q = fract(p * 0.1031);
+  q += dot(q, q.yx + 33.33);
+  return fract((q.x + q.y) * q.y);
 }
 
 float noise(vec2 p) {
@@ -192,9 +200,9 @@ vec3 palette(float t) {
   vec3 c3 = vec3(0.05, 0.85, 0.95);
   vec3 c4 = vec3(1.0, 0.45, 0.12);
   float x = fract(t);
-  if (x < 0.33) return mix(c1, c2, x / 0.33);
-  if (x < 0.66) return mix(c2, c3, (x - 0.33) / 0.33);
-  return mix(c3, c4, (x - 0.66) / 0.34);
+  if (x < 0.33) return mix(c1, c2, clamp(x / 0.33, 0.0, 1.0));
+  if (x < 0.66) return mix(c2, c3, clamp((x - 0.33) / 0.33, 0.0, 1.0));
+  return mix(c3, c4, clamp((x - 0.66) / 0.34, 0.0, 1.0));
 }
 
 void main() {
@@ -221,15 +229,15 @@ void main() {
   float corner = ex * ey;
   float vig = mix(1.0, 0.42, corner);
   col *= vig * uBrightness;
-  col = pow(col, vec3(0.93));
+  col = pow(max(col, vec3(0.0)), vec3(0.93));
   gl_FragColor = vec4(col, 1.0);
 }
 `;
 
   window.initLatentBg = function initLatentBg(container, opts) {
     opts = opts || {};
-    const mobile = window.innerWidth < 768;
-    const dprCap = opts.dpr ?? Math.min(window.devicePixelRatio || 1, mobile ? 1.25 : 1.5);
+    const mobile = window.innerWidth < 768 || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+    const dprCap = opts.dpr ?? Math.min(window.devicePixelRatio || 1, mobile ? 1.15 : 1.5);
     const timeScale = opts.timeScale ?? (mobile ? 0.7 : 1);
     const mouseStrength = opts.mouseStrength ?? 0.22;
     const brightness = opts.brightness ?? 0.9;
@@ -238,7 +246,14 @@ void main() {
     canvas.style.width = '100%';
     canvas.style.height = '100%';
     canvas.style.display = 'block';
-    const gl = canvas.getContext('webgl', { antialias: false, alpha: false });
+    const gl = canvas.getContext('webgl', {
+      antialias: false,
+      alpha: false,
+      depth: false,
+      stencil: false,
+      powerPreference: mobile ? 'low-power' : 'default',
+      failIfMajorPerformanceCaveat: false,
+    });
     if (!gl) {
       console.warn('WebGL not available for latent bg');
       return window.initStaticBg(container);
@@ -291,6 +306,9 @@ void main() {
     };
     gl.uniform1f(uni.uMouseStrength, mouseStrength);
     gl.uniform1f(uni.uBrightness, brightness);
+    // Avoid uninitialized uniform flash on first frame (some Android drivers)
+    gl.uniform1f(uni.iTime, 0);
+    gl.uniform2f(uni.uMouse, 0.5, 0.5);
 
     const mouse = { x: 0.5, y: 0.5 };
     const smooth = { x: 0.5, y: 0.5 };
@@ -299,15 +317,15 @@ void main() {
     const timeOffset = Math.random() * 40;
 
     function resize() {
-      const w = Math.max(1, container.offsetWidth);
-      const h = Math.max(1, container.offsetHeight);
-      const cw = Math.floor(w * dprCap);
-      const ch = Math.floor(h * dprCap);
+      const w = Math.max(1, container.clientWidth || container.offsetWidth || 1);
+      const h = Math.max(1, container.clientHeight || container.offsetHeight || 1);
+      const cw = Math.max(1, Math.floor(w * dprCap));
+      const ch = Math.max(1, Math.floor(h * dprCap));
       if (cw === canvas.width && ch === canvas.height) return;
       canvas.width = cw;
       canvas.height = ch;
       gl.viewport(0, 0, cw, ch);
-      gl.uniform3f(uni.iResolution, cw, ch, cw / ch);
+      gl.uniform3f(uni.iResolution, cw, ch, cw / Math.max(ch, 1));
     }
 
     let resizeRaf = 0;

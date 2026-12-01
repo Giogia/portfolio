@@ -2,6 +2,7 @@
 // Each init* returns a pauseable cleanup, matching initLatentBg / initFaultyTerminal.
 (function () {
   const VS = `
+precision mediump float;
 attribute vec2 position;
 attribute vec2 uv;
 varying vec2 vUv;
@@ -94,15 +95,15 @@ void main() {
     if (typeof onSetup === 'function') onSetup(gl, prog, U);
 
     function resize() {
-      const w = Math.max(1, container.offsetWidth);
-      const h = Math.max(1, container.offsetHeight);
-      const cw = Math.floor(w * dprCap);
-      const ch = Math.floor(h * dprCap);
+      const w = Math.max(1, container.clientWidth || container.offsetWidth || 1);
+      const h = Math.max(1, container.clientHeight || container.offsetHeight || 1);
+      const cw = Math.max(1, Math.floor(w * dprCap));
+      const ch = Math.max(1, Math.floor(h * dprCap));
       if (cw === canvas.width && ch === canvas.height) return;
       canvas.width = cw;
       canvas.height = ch;
       gl.viewport(0, 0, cw, ch);
-      gl.uniform3f(uni.iResolution, cw, ch, cw / ch);
+      gl.uniform3f(uni.iResolution, cw, ch, cw / Math.max(ch, 1));
     }
 
     const ro = new ResizeObserver(() => {
@@ -189,7 +190,11 @@ void main() {
 
   // --- Mosaic: saturated tile waves + extra motion ---
   const MOSAIC_FS = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
+#else
+precision mediump float;
+#endif
 varying vec2 vUv;
 uniform float iTime;
 uniform vec3 iResolution;
@@ -245,7 +250,11 @@ void main() {
 
   // --- Lightspeed: sparse B/W radial streaks ---
   const LIGHTSPEED_FS = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
+#else
+precision mediump float;
+#endif
 varying vec2 vUv;
 uniform float iTime;
 uniform vec3 iResolution;
@@ -283,7 +292,11 @@ void main() {
 
   // --- Dotted waves: rising/falling dot grid ---
   const DOTTED_FS = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
+#else
+precision mediump float;
+#endif
 varying vec2 vUv;
 uniform float iTime;
 uniform vec3 iResolution;
@@ -324,7 +337,11 @@ void main() {
 
   // --- Squircle shift: morphing squircle grid (no atan seam) ---
   const SQUIRCLE_FS = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
+#else
+precision mediump float;
+#endif
 varying vec2 vUv;
 uniform float iTime;
 uniform vec3 iResolution;
@@ -375,7 +392,11 @@ void main() {
 
   // --- Neural tunnel: randomized filament palette per mount ---
   const NEURAL_FS = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
+#else
+precision mediump float;
+#endif
 varying vec2 vUv;
 uniform float iTime;
 uniform vec3 iResolution;
@@ -425,7 +446,11 @@ void main() {
 
   // --- Grain wave: grainy color ribbons ---
   const GRAIN_FS = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
+#else
+precision mediump float;
+#endif
 varying vec2 vUv;
 uniform float iTime;
 uniform vec3 iResolution;
