@@ -1,28 +1,229 @@
 // Hero + About + Services
+const HERO_BG_FADE_MS = 560;
+
 const HeroSection = () => {
   const bgRef = React.useRef(null);
-  React.useEffect(() => {
-    if (!bgRef.current || !window.initFaultyTerminal) return;
-    const cleanup = window.initFaultyTerminal(bgRef.current, {
-      scale: 2,
-      digitSize: 1.2,
-      scanlineIntensity: 0.5,
-      glitchAmount: 1.5,
-      flickerAmount: 1.1,
-      noiseAmp: 1,
-      dither: 0.15,
-      curvature: 0.12,
-      tint: '#A7EF9E',
-      mouseStrength: 0.15,
-      brightness: 0.5,
-      pageLoadAnimation: true,
-    });
+  const veilRef = React.useRef(null);
+  const heroRef = React.useRef(null);
+  const cleanupRef = React.useRef(null);
+  const incomingCleanupRef = React.useRef(null);
+  const fadeTimerRef = React.useRef(null);
+  const transitioningRef = React.useRef(false);
+  const bgModeRef = React.useRef(null);
+  const applyPauseRef = React.useRef(() => {});
+  const api = window.heroBgModes;
+  const [bgMode, setBgMode] = React.useState(() =>
+    (api && api.resolveDefaultMode) ? api.resolveDefaultMode() : 'generative'
+  );
+  bgModeRef.current = bgMode;
+
+  const pauseCleanup = (c, paused) => {
+    if (c && typeof c.setPaused === 'function') c.setPaused(paused);
+  };
+
+  const mountRenderer = React.useCallback((el, mode, opts) => {
+    opts = opts || {};
+    const eventTarget = heroRef.current || el.parentElement;
+    let cleanup = function () {};
+    if (mode === 'generative' && window.initLatentBg) {
+      cleanup = window.initLatentBg(el, { eventTarget }) || cleanup;
+    } else if (window.initFaultyTerminal) {
+      cleanup = window.initFaultyTerminal(el, {
+        scale: 2,
+        digitSize: 1.2,
+        scanlineIntensity: 0.5,
+        glitchAmount: 1.5,
+        flickerAmount: 1.1,
+        noiseAmp: 1,
+        dither: 0.15,
+        curvature: 0.12,
+        tint: '#A7EF9E',
+        mouseStrength: 0.15,
+        brightness: 0.5,
+        pageLoadAnimation: opts.pageLoadAnimation !== false,
+        eventTarget,
+      }) || cleanup;
+    }
     return cleanup;
   }, []);
+
+  const resetVeil = React.useCallback((mode) => {
+    const veil = veilRef.current;
+    if (!veil) return;
+    veil.innerHTML = '';
+    const layer = document.createElement('div');
+    layer.className = 'hero-veil-layer';
+    layer.setAttribute('data-bg', mode);
+    veil.appendChild(layer);
+  }, []);
+
+  const hardSwap = React.useCallback((mode) => {
+    const container = bgRef.current;
+    if (!container) return;
+    if (fadeTimerRef.current) {
+      clearTimeout(fadeTimerRef.current);
+      fadeTimerRef.current = null;
+    }
+    if (cleanupRef.current) {
+      cleanupRef.current();
+      cleanupRef.current = null;
+    }
+    if (incomingCleanupRef.current) {
+      incomingCleanupRef.current();
+      incomingCleanupRef.current = null;
+    }
+    container.innerHTML = '';
+    const layer = document.createElement('div');
+    layer.className = 'hero-bg-layer';
+    container.appendChild(layer);
+    cleanupRef.current = mountRenderer(layer, mode);
+    resetVeil(mode);
+    transitioningRef.current = false;
+  }, [mountRenderer, resetVeil]);
+
+  React.useEffect(() => {
+    hardSwap(bgMode);
+    return () => {
+      if (fadeTimerRef.current) {
+        clearTimeout(fadeTimerRef.current);
+        fadeTimerRef.current = null;
+      }
+      if (cleanupRef.current) {
+        cleanupRef.current();
+        cleanupRef.current = null;
+      }
+      if (incomingCleanupRef.current) {
+        incomingCleanupRef.current();
+        incomingCleanupRef.current = null;
+      }
+    };
+    // Initial mount only — later swaps go through switchMode with fade.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Pause animated backgrounds when hero is off-screen or tab is hidden
+  React.useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return;
+    let offscreen = false;
+    let hidden = document.visibilityState === 'hidden';
+
+    const applyPause = () => {
+      const paused = offscreen || hidden;
+      if (transitioningRef.current) {
+        // Keep outgoing frozen for the whole crossfade; only gate the incoming loop.
+        pauseCleanup(cleanupRef.current, true);
+        pauseCleanup(incomingCleanupRef.current, paused);
+      } else {
+        pauseCleanup(cleanupRef.current, paused);
+        pauseCleanup(incomingCleanupRef.current, paused);
+      }
+    };
+    applyPauseRef.current = applyPause;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.target === hero) {
+            offscreen = !e.isIntersecting;
+            applyPause();
+          }
+        });
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(hero);
+
+    const onVis = () => {
+      hidden = document.visibilityState === 'hidden';
+      applyPause();
+    };
+    document.addEventListener('visibilitychange', onVis);
+    applyPause();
+
+    return () => {
+      applyPauseRef.current = () => {};
+      io.disconnect();
+      document.removeEventListener('visibilitychange', onVis);
+    };
+    // Refs only — pause targets update without rebinding observers.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const switchMode = React.useCallback((mode) => {
+    if (!api || !api.isAllowedMode(mode)) return;
+    if (mode === bgModeRef.current || transitioningRef.current) return;
+    api.writeStoredMode(mode);
+
+    const reduce = api.prefersReducedMotion && api.prefersReducedMotion();
+    if (reduce) {
+      hardSwap(mode);
+      setBgMode(mode);
+      return;
+    }
+
+    const container = bgRef.current;
+    const veil = veilRef.current;
+    if (!container) {
+      setBgMode(mode);
+      return;
+    }
+
+    transitioningRef.current = true;
+    // Freeze outgoing WebGL during fade so we don't run two shaders at once
+    pauseCleanup(cleanupRef.current, true);
+
+    const outgoingBg = container.querySelectorAll('.hero-bg-layer');
+    const outgoingVeil = veil ? veil.querySelectorAll('.hero-veil-layer') : [];
+    const incomingBg = document.createElement('div');
+    incomingBg.className = 'hero-bg-layer is-incoming';
+    container.appendChild(incomingBg);
+    incomingCleanupRef.current = mountRenderer(incomingBg, mode, { pageLoadAnimation: false });
+    applyPauseRef.current();
+
+    let incomingVeil = null;
+    if (veil) {
+      incomingVeil = document.createElement('div');
+      incomingVeil.className = 'hero-veil-layer is-incoming';
+      incomingVeil.setAttribute('data-bg', mode);
+      veil.appendChild(incomingVeil);
+    }
+
+    requestAnimationFrame(() => {
+      incomingBg.classList.add('is-visible');
+      outgoingBg.forEach((layer) => layer.classList.add('is-leaving'));
+      if (incomingVeil) incomingVeil.classList.add('is-visible');
+      outgoingVeil.forEach((layer) => layer.classList.add('is-leaving'));
+    });
+
+    fadeTimerRef.current = window.setTimeout(() => {
+      fadeTimerRef.current = null;
+      outgoingBg.forEach((layer) => layer.remove());
+      outgoingVeil.forEach((layer) => layer.remove());
+      if (cleanupRef.current) cleanupRef.current();
+      cleanupRef.current = incomingCleanupRef.current;
+      incomingCleanupRef.current = null;
+      incomingBg.classList.remove('is-incoming', 'is-visible');
+      if (incomingVeil) incomingVeil.classList.remove('is-incoming', 'is-visible');
+      setBgMode(mode);
+      transitioningRef.current = false;
+      applyPauseRef.current();
+    }, HERO_BG_FADE_MS);
+  }, [api, hardSwap, mountRenderer]);
+
+  const cycleBg = (e) => {
+    e.stopPropagation();
+    if (!api) return;
+    switchMode(api.nextMode(bgModeRef.current));
+  };
+
+  const label = api ? api.modeLabel(bgMode) : 'BG · GEN';
+  const aria = api ? api.modeAria(bgMode) : 'Background mode';
+
   return (
-    <section id="top" className="hero" data-cursor="dark">
+    <section id="top" className="hero" data-cursor="dark" ref={heroRef}>
       <div className="hero-bg" ref={bgRef} aria-hidden="true"></div>
-      <div className="hero-veil" aria-hidden="true"></div>
+      <div className="hero-veil" ref={veilRef} aria-hidden="true"></div>
       <div className="hero-avail">
         <div className="mono hero-avail-label">
           ●&nbsp;&nbsp;Available · Now
@@ -57,6 +258,16 @@ const HeroSection = () => {
           </div>
         </div>
       </div>
+
+      <button
+        type="button"
+        className="hero-bg-toggle"
+        onClick={cycleBg}
+        aria-label={aria}
+        data-cursor="hover"
+      >
+        {label}
+      </button>
 
       <div className="hero-scroll">
         <span>Scroll</span>
@@ -159,7 +370,7 @@ const ExperienceBlock = () => {
             <span className="exp-period">{r.period}</span>
             <span className="exp-logo">
               {r.logo
-                ? <img src={`assets/logos/${r.logo}`} alt={r.company} loading="lazy" />
+                ? <img src={`assets/logos/${r.logo}`} alt={r.company} loading="lazy" width="96" height="60" />
                 : <span className="exp-mono">{r.mono}</span>}
             </span>
             <span className="exp-card-foot">
@@ -225,7 +436,7 @@ const ServicesSection = () => {
               <div className="stack-items">
                 {g.items.map((t) => (
                   <a className="tool" key={t.name} href={t.url} target="_blank" rel="noreferrer" data-cursor="hover">
-                    <span className="tool-logo"><img src={`assets/tools/${t.file}`} alt={t.name} loading="lazy" /></span>
+                    <span className="tool-logo"><img src={`assets/tools/${t.file}`} alt={t.name} loading="lazy" width="20" height="20" /></span>
                     <span className="tool-name">{t.name}</span>
                   </a>
                 ))}

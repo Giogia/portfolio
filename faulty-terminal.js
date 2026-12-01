@@ -252,26 +252,39 @@ void main() {
       mouseStrength: opts.mouseStrength ?? 0.2,
       pageLoadAnimation: opts.pageLoadAnimation ?? true,
       brightness: opts.brightness ?? 1,
-      dpr: opts.dpr ?? Math.min(window.devicePixelRatio || 1, 2),
+      dpr: opts.dpr ?? Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.25 : 1.5),
     };
 
     const canvas = document.createElement('canvas');
     canvas.style.width = '100%';
     canvas.style.height = '100%';
     canvas.style.display = 'block';
-    const gl = canvas.getContext('webgl', { antialias: true, alpha: false });
-    if (!gl) { console.warn('WebGL not available for Faulty Terminal'); return function () {}; }
+    const gl = canvas.getContext('webgl', { antialias: false, alpha: false });
+    if (!gl) {
+      console.warn('WebGL not available for Faulty Terminal');
+      return window.initStaticBg ? window.initStaticBg(container) : function () {};
+    }
+
+    const failStatic = () => {
+      if (canvas.parentElement === container) container.removeChild(canvas);
+      const lose = gl.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+      return window.initStaticBg ? window.initStaticBg(container) : function () {};
+    };
+
     container.appendChild(canvas);
 
     const vs = compile(gl, gl.VERTEX_SHADER, vertexShader);
     const fs = compile(gl, gl.FRAGMENT_SHADER, fragmentShader);
+    if (!vs || !fs) return failStatic();
+
     const prog = gl.createProgram();
     gl.attachShader(prog, vs);
     gl.attachShader(prog, fs);
     gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
       console.error('Faulty Terminal link error:', gl.getProgramInfoLog(prog));
-      return function () {};
+      return failStatic();
     }
     gl.useProgram(prog);
 
@@ -333,37 +346,48 @@ void main() {
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform3f(uni.iResolution, canvas.width, canvas.height, canvas.width / canvas.height);
     }
-    let resizePending = false;
+    let resizeRaf = 0;
+    let disposed = false;
     const ro = new ResizeObserver(() => {
-      if (resizePending) return;
-      resizePending = true;
-      requestAnimationFrame(() => { resizePending = false; resize(); });
+      if (disposed || resizeRaf) return;
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = 0;
+        if (!disposed) resize();
+      });
     });
     ro.observe(container);
     resize();
 
     function onMove(e) {
       const rect = container.getBoundingClientRect();
-      mouse.x = (e.clientX - rect.left) / rect.width;
-      mouse.y = 1 - (e.clientY - rect.top) / rect.height;
+      mouse.x = (e.clientX - rect.left) / Math.max(rect.width, 1);
+      mouse.y = 1 - (e.clientY - rect.top) / Math.max(rect.height, 1);
     }
-    if (o.mouseReact) container.addEventListener('mousemove', onMove);
+    // hero-bg is pointer-events:none — listen on the hero section instead
+    const eventTarget = opts.eventTarget || container.parentElement || container;
+    if (o.mouseReact) eventTarget.addEventListener('mousemove', onMove);
 
     const timeOffset = Math.random() * 100;
     let raf = 0;
     let loadStart = 0;
-    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let pageLoadDone = !o.pageLoadAnimation;
+    let paused = false;
 
     function frame(t) {
+      if (paused) {
+        raf = 0;
+        return;
+      }
       raf = requestAnimationFrame(frame);
       if (o.pageLoadAnimation && loadStart === 0) loadStart = t;
 
       const elapsed = (t * 0.001 + timeOffset) * o.timeScale;
-      gl.uniform1f(uni.iTime, reduced ? timeOffset * o.timeScale : elapsed);
+      gl.uniform1f(uni.iTime, elapsed);
 
-      if (o.pageLoadAnimation && loadStart > 0) {
+      if (!pageLoadDone && loadStart > 0) {
         const progress = Math.min((t - loadStart) / 2000, 1);
         gl.uniform1f(uni.uPageLoadProgress, progress);
+        if (progress >= 1) pageLoadDone = true;
       }
 
       if (o.mouseReact) {
@@ -374,15 +398,34 @@ void main() {
 
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
-    raf = requestAnimationFrame(frame);
-
-    return function cleanup() {
+    function startLoop() {
+      if (raf || paused) return;
+      raf = requestAnimationFrame(frame);
+    }
+    function stopLoop() {
       cancelAnimationFrame(raf);
+      raf = 0;
+    }
+    startLoop();
+
+    function cleanup() {
+      disposed = true;
+      stopLoop();
+      if (resizeRaf) {
+        cancelAnimationFrame(resizeRaf);
+        resizeRaf = 0;
+      }
       ro.disconnect();
-      if (o.mouseReact) container.removeEventListener('mousemove', onMove);
+      if (o.mouseReact) eventTarget.removeEventListener('mousemove', onMove);
       if (canvas.parentElement === container) container.removeChild(canvas);
       const lose = gl.getExtension('WEBGL_lose_context');
       if (lose) lose.loseContext();
+    }
+    cleanup.setPaused = function setPaused(v) {
+      paused = !!v;
+      if (paused) stopLoop();
+      else startLoop();
     };
+    return cleanup;
   };
 })();

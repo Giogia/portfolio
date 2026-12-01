@@ -85,8 +85,8 @@ const Track = ({ track, ix, isPlaying, onToggle, progress, cover, dur }) => {
       </div>
 
       <div className="title-row">
-        <a className="cover" href={track.spotify} target="_blank" rel="noreferrer" data-cursor="hover" aria-label={`${track.title} cover`}>
-          {cover ? <img src={cover} alt="" /> : <span className="cover-ph">/0{ix+1}</span>}
+        <a className="cover" href={track.spotify} target="_blank" rel="noreferrer" data-cursor="hover" aria-label={`/0${ix + 1} — ${track.title} cover`}>
+          {cover ? <img src={cover} alt="" /> : <span className="cover-ph" aria-hidden="true">/0{ix+1}</span>}
         </a>
         <div>
           <div className="title">{track.title}</div>
