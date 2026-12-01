@@ -27,7 +27,19 @@ const HeroSection = () => {
     let cleanup = function () {};
     if (mode === 'generative' && window.initLatentBg) {
       cleanup = window.initLatentBg(el, { eventTarget }) || cleanup;
-    } else if (window.initFaultyTerminal) {
+    } else if (mode === 'mosaic' && window.initMosaicBg) {
+      cleanup = window.initMosaicBg(el, { eventTarget }) || cleanup;
+    } else if (mode === 'lightspeed' && window.initLightspeedBg) {
+      cleanup = window.initLightspeedBg(el, { eventTarget }) || cleanup;
+    } else if (mode === 'dotted' && window.initDottedWavesBg) {
+      cleanup = window.initDottedWavesBg(el, { eventTarget }) || cleanup;
+    } else if (mode === 'squircle' && window.initSquircleShiftBg) {
+      cleanup = window.initSquircleShiftBg(el, { eventTarget }) || cleanup;
+    } else if (mode === 'neural' && window.initNeuralTunnelBg) {
+      cleanup = window.initNeuralTunnelBg(el, { eventTarget }) || cleanup;
+    } else if (mode === 'grain' && window.initGrainWaveBg) {
+      cleanup = window.initGrainWaveBg(el, { eventTarget }) || cleanup;
+    } else if (mode === 'retro' && window.initFaultyTerminal) {
       cleanup = window.initFaultyTerminal(el, {
         scale: 2,
         digitSize: 1.2,
@@ -217,11 +229,17 @@ const HeroSection = () => {
     switchMode(api.nextMode(bgModeRef.current));
   };
 
+  const onHeroBgClick = (e) => {
+    if (e.target.closest('button, a, input, textarea, label, .hero-scroll')) return;
+    if (!api) return;
+    switchMode(api.nextMode(bgModeRef.current));
+  };
+
   const label = api ? api.modeLabel(bgMode) : 'BG · GEN';
   const aria = api ? api.modeAria(bgMode) : 'Background mode';
 
   return (
-    <section id="top" className="hero" data-cursor="dark" ref={heroRef}>
+    <section id="top" className="hero" data-cursor="dark" ref={heroRef} onClick={onHeroBgClick}>
       <div className="hero-bg" ref={bgRef} aria-hidden="true"></div>
       <div className="hero-veil" ref={veilRef} aria-hidden="true"></div>
       <div className="hero-avail">

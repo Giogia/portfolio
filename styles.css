@@ -309,8 +309,14 @@ h2.display {
     linear-gradient(180deg, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.18) 28%, rgba(10,10,10,0.28) 62%, rgba(10,10,10,0.72) 100%),
     radial-gradient(120% 80% at 50% 42%, rgba(10,10,10,0) 40%, rgba(10,10,10,0.5) 100%);
 }
-/* Generative: soft corner pools only — no oval/edge ring */
-.hero-veil-layer[data-bg="generative"] {
+/* Soft corner pools for colorful / busy shader modes */
+.hero-veil-layer[data-bg="generative"],
+.hero-veil-layer[data-bg="mosaic"],
+.hero-veil-layer[data-bg="lightspeed"],
+.hero-veil-layer[data-bg="dotted"],
+.hero-veil-layer[data-bg="squircle"],
+.hero-veil-layer[data-bg="neural"],
+.hero-veil-layer[data-bg="grain"] {
   background:
     radial-gradient(ellipse 48% 42% at 0% 0%, rgba(10,10,10,0.74) 0%, transparent 72%),
     radial-gradient(ellipse 48% 42% at 100% 0%, rgba(10,10,10,0.74) 0%, transparent 72%),

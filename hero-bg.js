@@ -2,7 +2,51 @@
 // initStaticBg remains as a WebGL-unavailable emergency fallback only (not a user mode).
 (function () {
   const STORAGE_KEY = 'hero-bg-mode';
-  const MODES = ['generative', 'retro'];
+  const MODES = [
+    'generative',
+    'dotted',
+    'squircle',
+    'retro',
+    'lightspeed',
+    'neural',
+    'mosaic',
+    'grain',
+  ];
+
+  const MODE_META = {
+    generative: {
+      label: 'BG · GEN',
+      aria: 'BG · GEN — generative latent field background. Click to change.',
+    },
+    mosaic: {
+      label: 'BG · MOSAIC',
+      aria: 'BG · MOSAIC — tiled wave mosaic background. Click to change.',
+    },
+    lightspeed: {
+      label: 'BG · SPEED',
+      aria: 'BG · SPEED — hyperspace streak background. Click to change.',
+    },
+    dotted: {
+      label: 'BG · DOTS',
+      aria: 'BG · DOTS — dotted wave field background. Click to change.',
+    },
+    squircle: {
+      label: 'BG · SQUIRCLE',
+      aria: 'BG · SQUIRCLE — shifting squircle grid background. Click to change.',
+    },
+    neural: {
+      label: 'BG · NEURAL',
+      aria: 'BG · NEURAL — neural tunnel background. Click to change.',
+    },
+    grain: {
+      label: 'BG · GRAIN',
+      aria: 'BG · GRAIN — grain wave ribbon background. Click to change.',
+    },
+    retro: {
+      label: 'BG · RETRO',
+      aria: 'BG · RETRO — retro terminal background. Click to change.',
+    },
+  };
 
   function prefersReducedMotion() {
     return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -34,7 +78,7 @@
   function resolveDefaultMode() {
     const stored = readStoredMode();
     if (stored) return stored;
-    return 'generative';
+    return MODES[Math.floor(Math.random() * MODES.length)];
   }
 
   function nextMode(mode) {
@@ -43,14 +87,12 @@
   }
 
   function modeLabel(mode) {
-    return mode === 'retro' ? 'BG · RETRO' : 'BG · GEN';
+    return (MODE_META[mode] && MODE_META[mode].label) || 'BG · GEN';
   }
 
   function modeAria(mode) {
     // Visible label must be a prefix of the accessible name (label-content-name).
-    return mode === 'retro'
-      ? 'BG · RETRO — retro terminal background. Click to change.'
-      : 'BG · GEN — generative latent field background. Click to change.';
+    return (MODE_META[mode] && MODE_META[mode].aria) || MODE_META.generative.aria;
   }
 
   window.heroBgModes = {
