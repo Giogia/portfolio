@@ -55,6 +55,10 @@ const SERVICES = [
 ];
 
 const IG_POSTS = [
+  "https://www.instagram.com/p/DdSQzMdCnik/",
+  "https://www.instagram.com/p/DdSPuvfis6C/",
+  "https://www.instagram.com/p/Ddmb5KJCg0z/",
+  "https://www.instagram.com/p/Ddmb9tMirXn/",
   "https://www.instagram.com/p/C8j9mkmIvY_/",
   "https://www.instagram.com/p/DJ-UxFbK17r/",
   "https://www.instagram.com/p/DJ-Xr-WKEfS/",

@@ -124,8 +124,15 @@ const InstagramSection = () => {
         if (!frame) return;
         const fh = frame.offsetHeight;
         if (fh <= HEADER + FOOTER + 20) return;
-        frame.style.transform = `translateY(-${HEADER}px)`;
-        crop.style.height = (fh - HEADER - FOOTER) + 'px';
+        // Fixed 4:5 tile (CSS). Cover + bottom-align so carousel dots/arrows line up.
+        const mediaH = fh - HEADER - FOOTER;
+        const tileH = crop.clientHeight;
+        const scale = Math.max(1, tileH / Math.max(mediaH, 1));
+        // Pin media bottom to tile bottom (crop excess from the top, not the footer).
+        const translateY = tileH - (HEADER + mediaH) * scale;
+        frame.style.transformOrigin = '0 0';
+        frame.style.transform = `translateY(${translateY}px) scale(${scale})`;
+        frame.style.width = `${100 / scale}%`;
       });
     };
 
