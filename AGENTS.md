@@ -43,6 +43,10 @@ Download button serves `cv/Giovanni-Tommasi-CV.pdf`. Regenerate after HTML edits
 npm run pdf
 ```
 
+## Crawler / agent fetch etiquette
+
+Prefer a single fetch of `llms.txt` or `resume.md` / `content/profile.json` rather than rapid consecutive hits on the SPA. Those three files are intentionally lightweight and openly allowed in `robots.txt`. Aggressive rate limiting on GitHub Pages can surface as intermittent `PERMISSION_DENIED` under burst traffic — keep agent traffic polite.
+
 ## Do not
 
 - Do not push unless the user asks.

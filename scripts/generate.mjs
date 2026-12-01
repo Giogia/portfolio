@@ -31,6 +31,9 @@ function resumeMd(p) {
   lines.push('');
   lines.push(p.summary);
   lines.push('');
+  if (p.seeking) lines.push(`**Looking for:** ${p.seeking}`);
+  if (p.work_preferences) lines.push(`**Work preferences:** ${p.work_preferences}`);
+  if (p.seeking || p.work_preferences) lines.push('');
   lines.push(`Email: ${p.contact.email}  `);
   lines.push(`Phone: ${p.contact.phone}  `);
   lines.push(`GitHub: ${p.contact.github}  `);
@@ -101,13 +104,19 @@ function llmsTxt(p) {
     '',
     p.summary,
     '',
+    '## Looking for',
+    p.seeking || '',
+    '',
+    '## Work preferences',
+    p.work_preferences || '',
+    '',
     '## Contact',
     `- Email: ${p.contact.email}`,
     `- GitHub: ${p.contact.github}`,
     `- LinkedIn: ${p.contact.linkedin}`,
     `- Location: ${p.location}`,
     '',
-    '## Prefer these files',
+    '## Prefer these files (fetch sparingly; keep concurrent requests low)',
     `- [Markdown resume](${p.resume_md}): plain-text CV for agents and ATS`,
     `- [HTML CV](${p.cv_html}): print-ready curriculum vitae`,
     `- [PDF CV](${p.cv_pdf}): downloadable curriculum vitae`,
@@ -155,6 +164,10 @@ function agentStaticHtml(p) {
   <h1>${p.name}</h1>
   <p><strong>${p.headline}</strong> · ${p.location}</p>
   <p>${p.summary}</p>
+  <h2>Looking for</h2>
+  <p>${p.seeking || ''}</p>
+  <h2>Work preferences</h2>
+  <p>${p.work_preferences || ''}</p>
   <h2>Contact</h2>
   <ul>
     <li>Email: <a href="mailto:${p.contact.email}">${p.contact.email}</a></li>
@@ -186,7 +199,8 @@ function jsonLd(p) {
     '@type': 'Person',
     name: p.name,
     jobTitle: p.role_short,
-    description: p.summary,
+    // summary already embeds work_preferences; append seeking once for agents
+    description: [p.summary, p.seeking].filter(Boolean).join(' '),
     url: p.site_url,
     email: p.contact.email,
     telephone: p.contact.phone,

@@ -4,8 +4,10 @@
   "role_short": "Product & Design Engineer",
   "location": "Milan, IT",
   "availability": "Available · Q3 2026",
-  "summary": "Product and design-minded engineer shipping media-heavy web products end to end. Founding Engineer at Fankee (fan engagement, music streaming, 10k+ users) and previously Design-System / Full-Stack Expert at Mia-Platform. Bridges UI craft, product logic, and prototyping — with a supporting background in WebGL, computer vision, and creative tools.",
-  "tags": ["product-engineering", "design-systems", "media", "typescript", "react"],
+  "work_preferences": "Open to remote (EU) or relocation across Europe.",
+  "seeking": "Product Engineer, Design Engineer, or frontend-leaning Full-Stack roles in media, audio, or visual/creative tools.",
+  "summary": "Product and design-minded engineer shipping media-heavy web products end to end. Founding Engineer at Fankee (fan engagement, music streaming, 10k+ users) and previously Design-System / Full-Stack Expert at Mia-Platform. Bridges UI craft, product logic, and prototyping — with a supporting background in WebGL, computer vision, and creative tools. Open to remote (EU) or relocation across Europe.",
+  "tags": ["product-engineering", "design-systems", "media", "typescript", "react", "remote-eu"],
   "disciplines": ["Media", "Design Systems", "Interactive Web"],
   "tagline": "Coding & media — turning hard problems into things you can enjoy.",
   "site_url": "https://giogia.github.io/portfolio/",
@@ -68,6 +70,7 @@
       "kind": "MSc Thesis · 2020",
       "description": "Reconstructing novel viewpoints of realistic 3D scenes filmed with multiple depth cameras; latent-space generation with a Variational Autoencoder and volumetric raytracing.",
       "stack": ["Python", "PyTorch", "Blender", "Google Colab"],
+      "url": "https://github.com/Giogia/Neural-Scene-Rendering",
       "file": "assets/docs/Giovanni-Tommasi-Thesis.pdf"
     },
     {
@@ -112,25 +115,28 @@
       "year": "2022",
       "problem": "Stream and organize video files in folders from the browser.",
       "stack": "MUI · Relay · GraphQL · GridFS",
-      "outcome": "Web app for browsing and streaming local/server video libraries."
+      "outcome": "Web app for browsing and streaming local/server video libraries.",
+      "url": "https://github.com/Giogia/video-manager"
     },
     {
       "name": "Room Planner (WebGL 2.0)",
       "year": "2019",
       "problem": "Interactive 3D room with furniture placement in the browser.",
       "stack": "WebGL 2.0 · JavaScript",
-      "outcome": "Custom graphic engine for real-time room planning."
+      "outcome": "Custom graphic engine for real-time room planning.",
+      "url": "https://github.com/Giogia/Room-Planner-WebGL"
     },
     {
       "name": "Neural Scene Rendering",
       "year": "2020",
       "problem": "Novel-view synthesis from multi-camera depth capture.",
       "stack": "Python · PyTorch · Blender",
-      "outcome": "MSc thesis system combining VAEs and volumetric raytracing."
+      "outcome": "MSc thesis system combining VAEs and volumetric raytracing.",
+      "url": "https://github.com/Giogia/Neural-Scene-Rendering"
     }
   ],
   "skills": {
-    "primary": ["TypeScript", "JavaScript", "React", "Next.js", "Node.js", "Tailwind CSS", "Storybook", "Figma", "Supabase", "Vercel"],
+    "primary": ["TypeScript", "JavaScript", "React", "Next.js", "Node.js", "Tailwind CSS", "Storybook", "Figma", "Supabase", "Vercel", "WebGL", "Design Systems", "AI Coding Tools (Claude / Codex)"],
     "design_systems": ["Storybook", "Figma tokens", "Ant Design", "MUI", "StencilJS"],
     "backend_data": ["Fastify", "GraphQL", "Relay", "MongoDB", "Postgres"],
     "media_creative": ["Final Cut Pro", "Premiere Pro", "Photoshop", "Lightroom", "WebGL", "Blender", "OpenCV"],

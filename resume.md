@@ -2,7 +2,10 @@
 
 **Product & Design Engineer · Media platforms, design systems, interactive web** · Milan, IT
 
-Product and design-minded engineer shipping media-heavy web products end to end. Founding Engineer at Fankee (fan engagement, music streaming, 10k+ users) and previously Design-System / Full-Stack Expert at Mia-Platform. Bridges UI craft, product logic, and prototyping — with a supporting background in WebGL, computer vision, and creative tools.
+Product and design-minded engineer shipping media-heavy web products end to end. Founding Engineer at Fankee (fan engagement, music streaming, 10k+ users) and previously Design-System / Full-Stack Expert at Mia-Platform. Bridges UI craft, product logic, and prototyping — with a supporting background in WebGL, computer vision, and creative tools. Open to remote (EU) or relocation across Europe.
+
+**Looking for:** Product Engineer, Design Engineer, or frontend-leaning Full-Stack roles in media, audio, or visual/creative tools.
+**Work preferences:** Open to remote (EU) or relocation across Europe.
 
 Email: giovannitommasi95@gmail.com  
 Phone: +39 392 400 4397  
@@ -52,16 +55,19 @@ Stack: React, Redux, Ant Design, Stencil, Storybook, Node.js, Fastify, MongoDB, 
 - Problem: Stream and organize video files in folders from the browser.
 - Stack: MUI · Relay · GraphQL · GridFS
 - Outcome: Web app for browsing and streaming local/server video libraries.
+- URL: https://github.com/Giogia/video-manager
 
 ### Room Planner (WebGL 2.0) (2019)
 - Problem: Interactive 3D room with furniture placement in the browser.
 - Stack: WebGL 2.0 · JavaScript
 - Outcome: Custom graphic engine for real-time room planning.
+- URL: https://github.com/Giogia/Room-Planner-WebGL
 
 ### Neural Scene Rendering (2020)
 - Problem: Novel-view synthesis from multi-camera depth capture.
 - Stack: Python · PyTorch · Blender
 - Outcome: MSc thesis system combining VAEs and volumetric raytracing.
+- URL: https://github.com/Giogia/Neural-Scene-Rendering
 
 ## Research & achievements
 
@@ -70,6 +76,7 @@ Stack: React, Redux, Ant Design, Stencil, Storybook, Node.js, Fastify, MongoDB, 
 
 Reconstructing novel viewpoints of realistic 3D scenes filmed with multiple depth cameras; latent-space generation with a Variational Autoencoder and volumetric raytracing.
 Stack: Python · PyTorch · Blender · Google Colab
+URL: https://github.com/Giogia/Neural-Scene-Rendering
 File: assets/docs/Giovanni-Tommasi-Thesis.pdf
 
 ### Abbot
@@ -105,7 +112,7 @@ GPA 3.76 / 4.0 · neural scene rendering from multi-depth-camera capture
 
 ## Skills
 
-- Primary: TypeScript, JavaScript, React, Next.js, Node.js, Tailwind CSS, Storybook, Figma, Supabase, Vercel
+- Primary: TypeScript, JavaScript, React, Next.js, Node.js, Tailwind CSS, Storybook, Figma, Supabase, Vercel, WebGL, Design Systems, AI Coding Tools (Claude / Codex)
 - Design systems: Storybook, Figma tokens, Ant Design, MUI, StencilJS
 - Backend & data: Fastify, GraphQL, Relay, MongoDB, Postgres
 - Media & creative: Final Cut Pro, Premiere Pro, Photoshop, Lightroom, WebGL, Blender, OpenCV

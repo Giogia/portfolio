@@ -2,7 +2,13 @@
 
 > Product & Design Engineer · Media platforms, design systems, interactive web
 
-Product and design-minded engineer shipping media-heavy web products end to end. Founding Engineer at Fankee (fan engagement, music streaming, 10k+ users) and previously Design-System / Full-Stack Expert at Mia-Platform. Bridges UI craft, product logic, and prototyping — with a supporting background in WebGL, computer vision, and creative tools.
+Product and design-minded engineer shipping media-heavy web products end to end. Founding Engineer at Fankee (fan engagement, music streaming, 10k+ users) and previously Design-System / Full-Stack Expert at Mia-Platform. Bridges UI craft, product logic, and prototyping — with a supporting background in WebGL, computer vision, and creative tools. Open to remote (EU) or relocation across Europe.
+
+## Looking for
+Product Engineer, Design Engineer, or frontend-leaning Full-Stack roles in media, audio, or visual/creative tools.
+
+## Work preferences
+Open to remote (EU) or relocation across Europe.
 
 ## Contact
 - Email: giovannitommasi95@gmail.com
@@ -10,7 +16,7 @@ Product and design-minded engineer shipping media-heavy web products end to end.
 - LinkedIn: https://www.linkedin.com/in/giovanni-tommasi/
 - Location: Milan, IT
 
-## Prefer these files
+## Prefer these files (fetch sparingly; keep concurrent requests low)
 - [Markdown resume](https://giogia.github.io/portfolio/resume.md): plain-text CV for agents and ATS
 - [HTML CV](https://giogia.github.io/portfolio/cv/Giovanni-Tommasi-CV.html): print-ready curriculum vitae
 - [PDF CV](https://giogia.github.io/portfolio/cv/Giovanni-Tommasi-CV.pdf): downloadable curriculum vitae
@@ -24,13 +30,13 @@ Product and design-minded engineer shipping media-heavy web products end to end.
 ## Featured projects
 - fankee.com (2026): Live platform with music streaming and song-share purchases; artist experiences for HUGEL and David Guetta; 10k+ users. — https://fankee.com
 - mia-platform/design-system (2024): Open-source component library with design tokens; dark-mode themification and modular microfrontend back office. — https://github.com/mia-platform/design-system
-- Video Manager (2022): Web app for browsing and streaming local/server video libraries.
-- Room Planner (WebGL 2.0) (2019): Custom graphic engine for real-time room planning.
-- Neural Scene Rendering (2020): MSc thesis system combining VAEs and volumetric raytracing.
+- Video Manager (2022): Web app for browsing and streaming local/server video libraries. — https://github.com/Giogia/video-manager
+- Room Planner (WebGL 2.0) (2019): Custom graphic engine for real-time room planning. — https://github.com/Giogia/Room-Planner-WebGL
+- Neural Scene Rendering (2020): MSc thesis system combining VAEs and volumetric raytracing. — https://github.com/Giogia/Neural-Scene-Rendering
 
 ## Primary skills
-TypeScript, JavaScript, React, Next.js, Node.js, Tailwind CSS, Storybook, Figma, Supabase, Vercel
+TypeScript, JavaScript, React, Next.js, Node.js, Tailwind CSS, Storybook, Figma, Supabase, Vercel, WebGL, Design Systems, AI Coding Tools (Claude / Codex)
 
 ## Optional
-- Tags: product-engineering, design-systems, media, typescript, react
+- Tags: product-engineering, design-systems, media, typescript, react, remote-eu
 - Availability: Available · Q3 2026

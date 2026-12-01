@@ -83,11 +83,16 @@ const AboutSection = () => {
             Researched at <span className="accent">Shanghai Jiao Tong University</span> and graduated at <span className="accent">Politecnico di Milano</span>.
           </p>
           <p style={{ fontSize: '16px', fontFamily: 'var(--f-body)', color: 'var(--muted)', maxWidth: '52ch', marginTop: 32 }}>
-            Currently shipping product code in TypeScript and React. On the side, I make 3d renderings and explore image / video synthesis. The portfolio below is a near-exhaustive log — research projects, university work, side experiments and current work.
+            Product-minded, design-fluent engineer for media and creative tools — frontend-leaning full-stack, design systems, interactive web. I own delivery end to end: product decisions, UI systems, and coordinating partner teams and freelancers.
+          </p>
+          <p style={{ fontSize: '15px', fontFamily: 'var(--f-body)', color: 'var(--muted)', maxWidth: '52ch', marginTop: 20 }}>
+            Off hours I work with images and video, occasionally 3D. Open to remote (EU) or relocation across Europe. The portfolio below is a near-exhaustive log — research, university work, side experiments, and current builds.
           </p>
           <div className="about-tags">
+            <span className="tag" data-cursor="hover">#product</span>
+            <span className="tag" data-cursor="hover">#media</span>
             <span className="tag" data-cursor="hover">#ai</span>
-            <span className="tag" data-cursor="hover">#web</span>
+            <span className="tag" data-cursor="hover">#ui</span>
             <span className="tag" data-cursor="hover">#graphics</span>
           </div>
           <div className="about-cv">

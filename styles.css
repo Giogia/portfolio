@@ -365,9 +365,11 @@ h2.display {
   transition: background .28s ease, color .28s ease, border-color .28s ease, transform .28s cubic-bezier(.2,.8,.2,1);
 }
 .tag:hover { color: var(--ink); transform: translateY(-2px); }
-.about-tags .tag:nth-child(1):hover { background: #AED4F2; border-color: #AED4F2; }  /* #ai — light blue */
-.about-tags .tag:nth-child(2):hover { background: #F4C6D7; border-color: #F4C6D7; }  /* #web — pink */
-.about-tags .tag:nth-child(3):hover { background: #B8E6D2; border-color: #B8E6D2; }  /* #graphics — teal/mint */
+.about-tags .tag:nth-child(1):hover { background: #AED4F2; border-color: #AED4F2; }  /* #product — light blue */
+.about-tags .tag:nth-child(2):hover { background: #F4C6D7; border-color: #F4C6D7; }  /* #media — pink */
+.about-tags .tag:nth-child(3):hover { background: #D4C4F0; border-color: #D4C4F0; }  /* #ai — soft lilac */
+.about-tags .tag:nth-child(4):hover { background: #F5D9A8; border-color: #F5D9A8; }  /* #ui — warm sand */
+.about-tags .tag:nth-child(5):hover { background: #B8E6D2; border-color: #B8E6D2; }  /* #graphics — mint */
 .about-cv {
   display: flex;
   flex-wrap: wrap;
