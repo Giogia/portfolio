@@ -137,13 +137,16 @@ img { display: block; max-width: 100%; }
   color: var(--ink);
   transition: color .45s ease;
 }
-.sidenav.on-dark { color: var(--paper); }
+.sidenav.on-dark { color: rgba(255, 255, 255, 0.9); }
 .sidenav button {
   display: flex; align-items: center; gap: 10px;
   color: inherit;
   opacity: 0.4;
-  transition: opacity .25s ease;
+  transition: opacity .25s ease, color .25s ease;
   cursor: none;
+}
+.sidenav.on-dark button {
+  opacity: 0.82;
 }
 .sidenav button .bar {
   width: 18px; height: 1px;
@@ -152,6 +155,11 @@ img { display: block; max-width: 100%; }
 }
 .sidenav button:hover,
 .sidenav button.active { opacity: 1; }
+.sidenav.on-dark button:hover,
+.sidenav.on-dark button.active {
+  opacity: 1;
+  color: #F1F6D6;
+}
 .sidenav button.active .bar { width: 36px; }
 @media (max-width: 1140px) { .sidenav { display: none; } }
 
@@ -201,11 +209,11 @@ h2.display {
 
 /* ---------- HERO ---------- */
 .hero {
-  /* svh = visible height with mobile browser chrome shown (fixes Android 100vh overflow) */
+  /* svh keeps first paint within visible Android Chrome height */
   min-height: 100vh;
   min-height: 100dvh;
   min-height: 100svh;
-  padding: 120px var(--gutter) 40px;
+  padding: 72px var(--gutter) 88px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -230,25 +238,18 @@ h2.display {
     linear-gradient(180deg, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.18) 28%, rgba(10,10,10,0.28) 62%, rgba(10,10,10,0.72) 100%),
     radial-gradient(120% 80% at 50% 42%, rgba(10,10,10,0) 40%, rgba(10,10,10,0.5) 100%);
 }
-.hero-avail,
-.hero-main,
-.hero-scroll {
+.hero > *:not(.hero-bg):not(.hero-veil):not(.hero-scroll) {
   position: relative;
   z-index: 2;
 }
+.hero-main {
+  margin-top: auto;
+}
 .hero-avail {
-  margin-top: 60px;
+  margin-top: 8px;
 }
 .hero-avail-label {
-  margin-bottom: 24px;
   color: #F1F6D6;
-}
-.hero-main {
-  flex: 1 1 auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 0;
 }
 .hero .marquee-row {
   display: flex;
@@ -313,12 +314,16 @@ h2.display {
   color: var(--paper);
   font-style: italic;
 }
+@media (max-width: 720px) {
+  .hero-meta { grid-template-columns: 1fr; gap: 22px; }
+  .hero-meta .tagline { margin-top: 12px; }
+}
 
-/* Keep Scroll cue in normal flow (not absolute) so 100vh/Android chrome can't hide it */
 .hero-scroll {
-  margin-top: auto;
-  padding-top: 28px;
-  flex-shrink: 0;
+  position: absolute;
+  left: var(--gutter);
+  bottom: max(24px, env(safe-area-inset-bottom, 0px));
+  z-index: 2;
   font-family: var(--f-mono);
   font-size: 10px;
   letter-spacing: 0.2em;
@@ -339,40 +344,6 @@ h2.display {
 @keyframes scrollLine {
   0% { transform: translateX(-100%); }
   60%, 100% { transform: translateX(100%); }
-}
-
-@media (max-width: 720px) {
-  .hero {
-    padding: 88px var(--gutter) 24px;
-  }
-  .hero-avail {
-    margin-top: 12px;
-  }
-  .hero-avail-label {
-    margin-bottom: 16px;
-  }
-  .hero .marquee-row {
-    font-size: clamp(56px, 15vw, 88px);
-  }
-  .hero .marquee-track,
-  .hero .name {
-    gap: 28px;
-  }
-  .hero .marquee-track {
-    padding-right: 28px;
-  }
-  .hero-meta {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    margin-top: 28px;
-  }
-  .hero-meta .tagline {
-    margin-top: 4px;
-    font-size: clamp(18px, 5.2vw, 24px);
-  }
-  .hero-scroll {
-    padding-top: 20px;
-  }
 }
 
 /* ---------- ABOUT ---------- */

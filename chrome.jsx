@@ -15,7 +15,7 @@ function Cursor() {
       // detect dark section under cursor
       const el = document.elementFromPoint(dx, dy);
       if (el) {
-        const onDark = el.closest('.dark, .hero');
+        const onDark = el.closest('.dark, .hero, .sidenav.on-dark');
         setDark(!!onDark);
         const interactive = el.closest('a, button, .work-row, .track, [data-cursor="hover"]');
         setHover(!!interactive);
@@ -66,13 +66,20 @@ function Topbar() {
 }
 
 function SideNav({ sections, active, onJump, dark }) {
+  // Desktop anchors: only while on Index (hero). Commented out to show always:
+  // /* always-visible sidenav */
+  if (active !== 'top') return null;
+
   return (
     <nav className={`sidenav${dark ? ' on-dark' : ''}`}>
       {sections.map((s, i) => (
-        <button key={s.id} className={active === s.id ? 'active' : ''} onClick={() => onJump(s.id)} data-cursor="hover">
-          <span className="bar" />
-          <span>{String(i).padStart(2, '0')} / {s.label}</span>
-        </button>
+        // Hide Index anchor for now — restore with: remove this early return
+        s.id === 'top' ? null : (
+          <button key={s.id} className={active === s.id ? 'active' : ''} onClick={() => onJump(s.id)} data-cursor="hover">
+            <span className="bar" />
+            <span>{String(i).padStart(2, '0')} / {s.label}</span>
+          </button>
+        )
       ))}
     </nav>
   );

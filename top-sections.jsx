@@ -24,8 +24,8 @@ const HeroSection = () => {
       <div className="hero-bg" ref={bgRef} aria-hidden="true"></div>
       <div className="hero-veil" aria-hidden="true"></div>
       <div className="hero-avail">
-        <div className="muted mono hero-avail-label">
-          ●&nbsp;&nbsp;Available · Q3 2026
+        <div className="mono hero-avail-label">
+          ●&nbsp;&nbsp;Available · Now
         </div>
       </div>
 
@@ -45,15 +45,15 @@ const HeroSection = () => {
 
         <div className="hero-meta">
           <div className="col">
-            <strong>Full-Stack Engineer</strong>
-            Based in Milan, IT
+            <strong>Product &amp; Design Engineer</strong>
+            Milan, IT · Open to EU remote &amp; relocation
           </div>
           <div className="col">
             <strong>(01) Discipline</strong>
-            AI · Web · Graphics
+            Product · Media · AI · UI · Graphics
           </div>
           <div className="col tagline">
-            “Coding & media — turning hard problems into things you can enjoy.”
+            “Bridging product logic, design systems, and interactive media.”
           </div>
         </div>
       </div>
