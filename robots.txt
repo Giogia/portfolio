@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Prefer structured text for AI agents and crawlers
+Allow: /llms.txt
+Allow: /resume.md
+Allow: /content/profile.json
+Allow: /cv/

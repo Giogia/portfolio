@@ -113,60 +113,86 @@ const Track = ({ track, ix, isPlaying, onToggle, progress, cover, dur }) => {
 
 const InstagramSection = () => {
   React.useEffect(() => {
-    const HEADER = 54;   // top chrome to cut (avatar + @username row)
-    const FOOTER = 158;  // bottom chrome to cut (action bar + "view on Instagram")
+    const HEADER = 54;   // Instagram embed chrome above the photo
+    const FOOTER = 158;  // Instagram embed chrome below the photo
+    const cleanups = [];
+    let started = false;
 
     const cropAll = () => {
       document.querySelectorAll('.ig-crop').forEach((crop) => {
         const frame = crop.querySelector('iframe');
         if (!frame) return;
         const fh = frame.offsetHeight;
-        if (fh <= HEADER + FOOTER + 20) return;   // not resized yet
-        // keep full photo width & height — just cut header off top, footer off bottom
+        if (fh <= HEADER + FOOTER + 20) return;
         frame.style.transform = `translateY(-${HEADER}px)`;
         crop.style.height = (fh - HEADER - FOOTER) + 'px';
       });
     };
 
-    const process = () => {
-      if (window.instgrm && window.instgrm.Embeds) {
-        window.instgrm.Embeds.process();
-        return true;
+    const loadEmbedScript = () => new Promise((resolve) => {
+      if (window.instgrm) { resolve(); return; }
+      const existing = document.querySelector('script[data-ig-embed]');
+      if (existing) {
+        if (existing.dataset.loaded === '1' || window.instgrm) resolve();
+        else existing.addEventListener('load', () => resolve(), { once: true });
+        return;
       }
-      return false;
+      const s = document.createElement('script');
+      s.src = 'https://www.instagram.com/embed.js';
+      s.async = true;
+      s.dataset.igEmbed = '1';
+      s.onload = () => { s.dataset.loaded = '1'; resolve(); };
+      document.body.appendChild(s);
+    });
+
+    const startEmbeds = async () => {
+      if (started) return;
+      started = true;
+      await loadEmbedScript();
+
+      const ro = new ResizeObserver(cropAll);
+      cleanups.push(() => ro.disconnect());
+      const seen = new WeakSet();
+      const hookIframes = () => {
+        document.querySelectorAll('.ig-crop iframe').forEach((f) => {
+          if (!seen.has(f)) { seen.add(f); ro.observe(f); }
+        });
+      };
+
+      const mo = new MutationObserver(() => { hookIframes(); cropAll(); });
+      cleanups.push(() => mo.disconnect());
+      const embeds = document.querySelector('.ig-embeds');
+      if (embeds) mo.observe(embeds, { childList: true, subtree: true });
+
+      let tries = 0;
+      const id = setInterval(() => {
+        if (window.instgrm?.Embeds) window.instgrm.Embeds.process();
+        hookIframes();
+        cropAll();
+        const frames = document.querySelectorAll('.ig-crop iframe');
+        const done = frames.length >= window.IG_POSTS.length &&
+          [...frames].every((f) => f.style.transform && f.style.transform !== 'none');
+        if (done || ++tries > 120) clearInterval(id);
+      }, 250);
+      cleanups.push(() => clearInterval(id));
+
+      window.addEventListener('resize', cropAll);
+      cleanups.push(() => window.removeEventListener('resize', cropAll));
     };
 
-    // Observe every iframe for size changes; track which ones we've hooked up.
-    const ro = new ResizeObserver(cropAll);
-    const seen = new WeakSet();
-    const hookIframes = () => {
-      document.querySelectorAll('.ig-crop iframe').forEach((f) => {
-        if (!seen.has(f)) { seen.add(f); ro.observe(f); }
-      });
-    };
+    const section = document.getElementById('photos');
+    if (!section) return undefined;
 
-    // Catch iframes as embed.js injects them (they appear at different times).
-    const mo = new MutationObserver(() => { hookIframes(); cropAll(); });
-    const embeds = document.querySelector('.ig-embeds');
-    if (embeds) mo.observe(embeds, { childList: true, subtree: true });
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        startEmbeds();
+        io.disconnect();
+      }
+    }, { rootMargin: '400px 0px' });
+    io.observe(section);
+    cleanups.push(() => io.disconnect());
 
-    // Keep processing + re-cropping until all 8 iframes are transformed.
-    let tries = 0;
-    const id = setInterval(() => {
-      process();
-      hookIframes();
-      cropAll();
-      const frames = document.querySelectorAll('.ig-crop iframe');
-      const done = frames.length >= window.IG_POSTS.length &&
-        [...frames].every((f) => f.style.transform && f.style.transform !== 'none');
-      if (done || ++tries > 120) clearInterval(id);
-    }, 250);
-
-    window.addEventListener('resize', cropAll);
-    return () => {
-      clearInterval(id); ro.disconnect(); mo.disconnect();
-      window.removeEventListener('resize', cropAll);
-    };
+    return () => { cleanups.forEach((fn) => fn()); };
   }, []);
 
   return (

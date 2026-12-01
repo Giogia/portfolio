@@ -35,6 +35,10 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    h1, h2, h3, h4, p { margin: 0; font-weight: inherit; font-size: inherit; line-height: inherit; }
+    main { display: contents; }
+    article { display: block; }
+
     /* ---------- MASTHEAD ---------- */
     .eyebrow {
       font-family: var(--f-mono);
@@ -165,6 +169,7 @@
       letter-spacing: 0.01em;
     }
     .contact-bar .c a { color: var(--ink); text-decoration: none; }
+    address.contact-bar { font-style: normal; }
 
     /* ---------- SECTION ---------- */
     .sec { margin-top: 24px; }
@@ -431,46 +436,47 @@
 </head>
 <body>
   <doc-page size="a4" margin="0.55in">
+  <main>
 
-    <div class="eyebrow">
+    <p class="eyebrow">
       <span style="color: var(--accent);">Curriculum Vitae</span>
       <span>Full-Stack Engineer · Milan, IT</span>
-    </div>
+    </p>
 
     <!-- MASTHEAD -->
     <header class="masthead">
       <div>
         <h1 class="cv-name">Giovanni<br>Tommasi</h1>
-        <div class="cv-role">AI · Web · Graphics</div>
+        <p class="cv-role">AI · Web · Graphics</p>
         <p class="cv-summary">Computer Science Engineer working across full-stack web applications, artificial intelligence and computer graphics. Researched at Shanghai Jiao Tong University and graduated at Politecnico di Milano.</p>
       </div>
       <div class="portrait">
         <div class="pf">
           <div class="frame">
-            <img src="../assets/portrait.jpg" alt="Giovanni Tommasi" />
+            <img src="../assets/portrait.jpg" width="400" height="500" decoding="async" alt="Portrait of Giovanni Tommasi, Product and Design Engineer based in Milan" />
           </div>
         </div>
         <div class="cap"><span>G. Tommasi</span><span>MI / IT</span></div>
       </div>
     </header>
 
-    <div class="contact-bar">
-      <div class="c"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m2.5 6.5 9.5 7 9.5-7"/></svg>Email</span><span class="v"><a href="mailto:giovannitommasi95@gmail.com">giovannitommasi95@gmail.com</a></span></div>
-      <div class="c"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 005 5L20 13l2 5v3a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1z"/></svg>Phone</span><span class="v">+39 392 400 4397</span></div>
-      <div class="c"><span class="k"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12.3c0 5.2 3.4 9.6 8.1 11.2.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 5 18.3 5.3 18.3 5.3c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.7-1.6 8.1-6 8.1-11.2C23.5 5.7 18.3.5 12 .5z"/></svg>GitHub</span><span class="v"><a href="https://github.com/Giogia">github.com/Giogia</a></span></div>
-      <div class="c"><span class="k"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</span><span class="v"><a href="https://www.linkedin.com/in/giovanni-tommasi/">in/giovanni-tommasi</a></span></div>
-    </div>
+    <address class="contact-bar">
+      <div class="c"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m2.5 6.5 9.5 7 9.5-7"/></svg>Email</span><span class="v"><a href="mailto:giovannitommasi95@gmail.com">giovannitommasi95@gmail.com</a></span></div>
+      <div class="c"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 005 5L20 13l2 5v3a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1z"/></svg>Phone</span><span class="v"><a href="tel:+393924004397">+39 392 400 4397</a></span></div>
+      <div class="c"><span class="k"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12.3c0 5.2 3.4 9.6 8.1 11.2.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 5 18.3 5.3 18.3 5.3c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.7-1.6 8.1-6 8.1-11.2C23.5 5.7 18.3.5 12 .5z"/></svg>GitHub</span><span class="v"><a href="https://github.com/Giogia">github.com/Giogia</a></span></div>
+      <div class="c"><span class="k"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</span><span class="v"><a href="https://www.linkedin.com/in/giovanni-tommasi/">in/giovanni-tommasi</a></span></div>
+    </address>
 
     <!-- EXPERIENCE -->
-    <section class="sec">
-      <div class="sec-title"><span>Experience</span><span class="ix">01</span></div>
+    <section class="sec" aria-labelledby="cv-experience">
+      <h2 class="sec-title" id="cv-experience"><span>Experience</span><span class="ix">01</span></h2>
 
-      <div class="job">
+      <article class="job">
         <div class="job-side">
-          <div class="job-when">2024 — Present</div>
-          <div class="job-logo"><img src="../assets/logos/Fankee-badge.png" alt="Fankee" /></div>
-          <div class="job-co">Fankee</div>
-          <div class="job-role">Founding Engineer</div>
+          <div class="job-when"><time datetime="2024-01">2024 — Present</time></div>
+          <div class="job-logo"><img src="../assets/logos/Fankee-badge.png" alt="Fankee logo" /></div>
+          <h3 class="job-co">Fankee</h3>
+          <p class="job-role">Founding Engineer</p>
         </div>
         <div class="job-content">
           <ul class="pts">
@@ -481,7 +487,7 @@
             <li>Managing <b>external software houses</b>, teams and freelancers — choosing the right tools and aligning partner teams.</li>
             <li>Currently prototyping the <b>native mobile app</b>.</li>
           </ul>
-          <div class="logostrip">
+          <div class="logostrip" aria-label="Technologies used at Fankee">
             <span class="chip"><img src="../assets/tools/NextJS.svg" alt="">Next.js</span>
             <span class="chip"><img src="../assets/tools/ReactJS.png" alt="">React</span>
             <span class="chip"><img src="../assets/tools/TS.png" alt="">TypeScript</span>
@@ -490,14 +496,14 @@
             <span class="chip"><img src="../assets/tools/Vercel.svg" alt="">Vercel</span>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div class="job">
+      <article class="job">
         <div class="job-side">
-          <div class="job-when">2020 — 2024</div>
-          <div class="job-logo"><img src="../assets/logos/Mia-Platform-2x.png" alt="Mia-Platform" /></div>
-          <div class="job-co">Mia-Platform</div>
-          <div class="job-role">Full-Stack Dev · Expert</div>
+          <div class="job-when"><time datetime="2020">2020 — 2024</time></div>
+          <div class="job-logo"><img src="../assets/logos/Mia-Platform-2x.png" alt="Mia-Platform logo" /></div>
+          <h3 class="job-co">Mia-Platform</h3>
+          <p class="job-role">Full-Stack Dev · Expert</p>
         </div>
         <div class="job-content">
           <ul class="pts">
@@ -507,7 +513,7 @@
             <li>Built a <b>modular back office</b> — microfrontends, Web Components, StencilJS, micro-lc.</li>
             <li>Integrated Git providers (Azure DevOps, Bitbucket) · <b>trained and mentored</b> junior team members.</li>
           </ul>
-          <div class="logostrip">
+          <div class="logostrip" aria-label="Technologies used at Mia-Platform">
             <span class="chip"><img src="../assets/tools/ReactJS.png" alt="">React</span>
             <span class="chip"><img src="../assets/tools/ReduxJS.png" alt="">Redux</span>
             <span class="chip"><img src="../assets/tools/Ant.png" alt="">Ant</span>
@@ -519,12 +525,12 @@
             <span class="chip"><img src="../assets/tools/Kubernetes.png" alt="">K8s</span>
           </div>
         </div>
-      </div>
+      </article>
     </section>
 
     <!-- STACK & TOOLS -->
-    <section class="sec pagebreak">
-      <div class="sec-title"><span>Stack &amp; Tools</span><span class="ix">02</span></div>
+    <section class="sec pagebreak" aria-labelledby="cv-stack">
+      <h2 class="sec-title" id="cv-stack"><span>Stack &amp; Tools</span><span class="ix">02</span></h2>
       <div class="stack-grid">
         <div class="stack-cat full">
           <div class="lbl">Languages</div>
@@ -607,8 +613,8 @@
     </section>
 
     <!-- ACHIEVEMENTS & RESEARCH -->
-    <section class="sec sec-gap">
-      <div class="sec-title"><span>Achievements &amp; Research</span><span class="ix">03</span></div>
+    <section class="sec sec-gap" aria-labelledby="cv-research">
+      <h2 class="sec-title" id="cv-research"><span>Achievements &amp; Research</span><span class="ix">03</span></h2>
 
       <div class="highlight">
         <div>
@@ -653,67 +659,68 @@
     </section>
 
     <!-- EDUCATION -->
-    <section class="sec pagebreak">
-      <div class="sec-title"><span>Education</span><span class="ix">04</span></div>
-      <div class="edu">
-        <div class="edu-crest"><img src="../assets/logos/Politecnico-2x.png" alt="Politecnico di Milano" /></div>
+    <section class="sec pagebreak" aria-labelledby="cv-education">
+      <h2 class="sec-title" id="cv-education"><span>Education</span><span class="ix">04</span></h2>
+      <article class="edu">
+        <div class="edu-crest"><img src="../assets/logos/Politecnico-2x.png" alt="Politecnico di Milano crest" /></div>
         <div class="edu-main">
-          <div class="t">Politecnico di Milano</div>
+          <h3 class="t">Politecnico di Milano</h3>
           <div class="deg">MSc Computer Science &amp; Engineering</div>
           <div class="s"><span style="font-weight: 600;">Master 109/110</span> · Bachelor 99/110 · Thesis: Neural Scene Rendering</div>
         </div>
-        <div class="edu-when">2014 — 2020</div>
-      </div>
-      <div class="edu">
-        <div class="edu-crest"><img src="../assets/logos/JiaoTong-2x.png" alt="Shanghai Jiao Tong University" /></div>
+        <div class="edu-when"><time datetime="2014">2014 — 2020</time></div>
+      </article>
+      <article class="edu">
+        <div class="edu-crest"><img src="../assets/logos/JiaoTong-2x.png" alt="Shanghai Jiao Tong University crest" /></div>
         <div class="edu-main">
-          <div class="t">Shanghai Jiao Tong University</div>
+          <h3 class="t">Shanghai Jiao Tong University</h3>
           <div class="deg">Researcher</div>
           <div class="s">Digital Media &amp; Data Reconstruction Laboratory · <span style="font-weight: 600;">GPA 3.76 / 4.0</span></div>
         </div>
-        <div class="edu-when">2018 — 2019</div>
-      </div>
+        <div class="edu-when"><time datetime="2018">2018 — 2019</time></div>
+      </article>
     </section>
 
     <!-- SELECTED PROJECTS -->
-    <section class="sec sec-gap">
-      <div class="sec-title"><span>Selected Projects</span><span class="ix">05</span></div>
+    <section class="sec sec-gap" aria-labelledby="cv-projects">
+      <h2 class="sec-title" id="cv-projects"><span>Selected Projects</span><span class="ix">05</span></h2>
       <div class="two">
-        <div class="proj">
-          <div class="proj-head"><span class="proj-name">Video Manager</span><span class="proj-when">2022</span></div>
-          <div class="proj-desc">Web app to stream and organize video files in folders.</div>
-          <div class="proj-stack">MUI · Relay · GraphQL · GridFS</div>
-        </div>
-        <div class="proj">
-          <div class="proj-head"><span class="proj-name">Room Planner</span><span class="proj-when">2019</span></div>
-          <div class="proj-desc">Graphic engine rendering an interactive 3D room and placing furniture.</div>
-          <div class="proj-stack">WebGL 2.0</div>
-        </div>
-        <div class="proj">
-          <div class="proj-head"><span class="proj-name">Fashion-MNIST Classification</span><span class="proj-when">2019</span></div>
-          <div class="proj-desc">Comparison of machine-learning models categorizing clothes.</div>
-          <div class="proj-stack">Jupyter · scikit-learn</div>
-        </div>
-        <div class="proj">
-          <div class="proj-head"><span class="proj-name">Style Transfer</span><span class="proj-when">2018</span></div>
-          <div class="proj-desc">Optimizing the performance of the Gatys style-transfer architecture.</div>
-          <div class="proj-stack">Convolutional Neural Networks</div>
-        </div>
-        <div class="proj">
-          <div class="proj-head"><span class="proj-name">Room Reconstruction</span><span class="proj-when">2018</span></div>
-          <div class="proj-desc">Layout &amp; corner estimation, depth map, mesh extrusion from a single image.</div>
-          <div class="proj-stack">LayoutNet · OpenCV</div>
-        </div>
-        <div class="proj">
-          <div class="proj-head"><span class="proj-name">SiamFC Object Tracking</span><span class="proj-when">2019</span></div>
-          <div class="proj-desc">Implementation and hyperparameter tuning of a real-time object-tracking algorithm.</div>
-          <div class="proj-stack">Siamese Nets · TensorFlow</div>
-        </div>
+        <article class="proj">
+          <div class="proj-head"><h3 class="proj-name">Video Manager</h3><span class="proj-when">2022</span></div>
+          <p class="proj-desc">Web app to stream and organize video files in folders.</p>
+          <p class="proj-stack">MUI · Relay · GraphQL · GridFS</p>
+        </article>
+        <article class="proj">
+          <div class="proj-head"><h3 class="proj-name">Room Planner</h3><span class="proj-when">2019</span></div>
+          <p class="proj-desc">Graphic engine rendering an interactive 3D room and placing furniture.</p>
+          <p class="proj-stack">WebGL 2.0</p>
+        </article>
+        <article class="proj">
+          <div class="proj-head"><h3 class="proj-name">Fashion-MNIST Classification</h3><span class="proj-when">2019</span></div>
+          <p class="proj-desc">Comparison of machine-learning models categorizing clothes.</p>
+          <p class="proj-stack">Jupyter · scikit-learn</p>
+        </article>
+        <article class="proj">
+          <div class="proj-head"><h3 class="proj-name">Style Transfer</h3><span class="proj-when">2018</span></div>
+          <p class="proj-desc">Optimizing the performance of the Gatys style-transfer architecture.</p>
+          <p class="proj-stack">Convolutional Neural Networks</p>
+        </article>
+        <article class="proj">
+          <div class="proj-head"><h3 class="proj-name">Room Reconstruction</h3><span class="proj-when">2018</span></div>
+          <p class="proj-desc">Layout &amp; corner estimation, depth map, mesh extrusion from a single image.</p>
+          <p class="proj-stack">LayoutNet · OpenCV</p>
+        </article>
+        <article class="proj">
+          <div class="proj-head"><h3 class="proj-name">SiamFC Object Tracking</h3><span class="proj-when">2019</span></div>
+          <p class="proj-desc">Implementation and hyperparameter tuning of a real-time object-tracking algorithm.</p>
+          <p class="proj-stack">Siamese Nets · TensorFlow</p>
+        </article>
       </div>
     </section>
 
-    <div class="foot-note">Giovanni Tommasi · +39 392 400 4397 · giovannitommasi95@gmail.com</div>
+    <p class="foot-note">Giovanni Tommasi · +39 392 400 4397 · giovannitommasi95@gmail.com</p>
 
+  </main>
   </doc-page>
   <script src="doc-page.js"></script>
 </body>

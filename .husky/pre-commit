@@ -1,0 +1,11 @@
+#!/usr/bin/env sh
+
+# Keep agent artifacts + dist/ in sync with sources before every commit.
+npm run generate
+
+# Stage generated outputs so the commit cannot ship stale Pages assets.
+git add \
+  dist/*.js \
+  resume.md \
+  llms.txt \
+  index.html
