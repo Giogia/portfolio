@@ -13,7 +13,7 @@
   /* 0.62 keeps ~4.6:1 on --paper (Lighthouse color-contrast needs ≥4.5) */
   --muted: rgba(10, 10, 10, 0.62);
   --accent: #0a0a0a;
-  --hero-bg-fade: 560ms;
+  --hero-bg-fade: 1400ms;
 
   --f-display: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -295,6 +295,14 @@ h2.display {
   border-color: #F1F6D6;
   background: rgba(241, 246, 214, 0.06);
   outline: none;
+}
+/* Locked — same intensity as hover, Available yellowish accent */
+.hero-bg-toggle.is-locked,
+.hero-bg-toggle.is-locked:hover,
+.hero-bg-toggle.is-locked:focus-visible {
+  color: #F1F6D6;
+  border-color: #F1F6D6;
+  background: rgba(241, 246, 214, 0.06);
 }
 .hero-veil {
   position: absolute;

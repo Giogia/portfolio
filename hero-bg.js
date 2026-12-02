@@ -75,6 +75,16 @@
     } catch (_) {}
   }
 
+  function clearStoredMode() {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch (_) {}
+  }
+
+  function isLocked() {
+    return !!readStoredMode();
+  }
+
   function resolveDefaultMode() {
     const stored = readStoredMode();
     if (stored) return stored;
@@ -103,6 +113,8 @@
     isAllowedMode,
     readStoredMode,
     writeStoredMode,
+    clearStoredMode,
+    isLocked,
     resolveDefaultMode,
     nextMode,
     modeLabel,

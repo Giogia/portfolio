@@ -1,5 +1,5 @@
 // Hero + About + Services
-const HERO_BG_FADE_MS = 560;
+const HERO_BG_FADE_MS = 1400;
 
 const HeroSection = () => {
   const bgRef = React.useRef(null);
@@ -15,6 +15,9 @@ const HeroSection = () => {
   const [bgMode, setBgMode] = React.useState(() =>
     (api && api.resolveDefaultMode) ? api.resolveDefaultMode() : 'generative'
   );
+  const [locked, setLocked] = React.useState(() => !!(api && api.isLocked && api.isLocked()));
+  const lockedRef = React.useRef(locked);
+  lockedRef.current = locked;
   bgModeRef.current = bgMode;
 
   const pauseCleanup = (c, paused) => {
@@ -122,14 +125,9 @@ const HeroSection = () => {
 
     const applyPause = () => {
       const paused = offscreen || hidden;
-      if (transitioningRef.current) {
-        // Keep outgoing frozen for the whole crossfade; only gate the incoming loop.
-        pauseCleanup(cleanupRef.current, true);
-        pauseCleanup(incomingCleanupRef.current, paused);
-      } else {
-        pauseCleanup(cleanupRef.current, paused);
-        pauseCleanup(incomingCleanupRef.current, paused);
-      }
+      // Keep both outgoing + incoming animating during crossfade (avoids a frozen fade-out).
+      pauseCleanup(cleanupRef.current, paused);
+      pauseCleanup(incomingCleanupRef.current, paused);
     };
     applyPauseRef.current = applyPause;
 
@@ -164,26 +162,46 @@ const HeroSection = () => {
 
   const switchMode = React.useCallback((mode) => {
     if (!api || !api.isAllowedMode(mode)) return;
-    if (mode === bgModeRef.current || transitioningRef.current) return;
-    api.writeStoredMode(mode);
+    if (mode === bgModeRef.current) return;
+
+    // Persist only while locked — random auto-cycle must not write localStorage
+    if (lockedRef.current) api.writeStoredMode(mode);
+    // Advance immediately so the next click always targets the following mode
+    // (even if a crossfade is still running).
+    bgModeRef.current = mode;
+    setBgMode(mode);
+
+    const snapTo = () => {
+      if (fadeTimerRef.current) {
+        clearTimeout(fadeTimerRef.current);
+        fadeTimerRef.current = null;
+      }
+      if (incomingCleanupRef.current) {
+        incomingCleanupRef.current();
+        incomingCleanupRef.current = null;
+      }
+      hardSwap(mode);
+      transitioningRef.current = false;
+      applyPauseRef.current();
+    };
 
     const reduce = api.prefersReducedMotion && api.prefersReducedMotion();
     if (reduce) {
-      hardSwap(mode);
-      setBgMode(mode);
+      snapTo();
       return;
     }
 
     const container = bgRef.current;
     const veil = veilRef.current;
-    if (!container) {
-      setBgMode(mode);
+    if (!container) return;
+
+    // Click/auto during an in-flight fade: snap to the new mode (no dropped clicks)
+    if (transitioningRef.current) {
+      snapTo();
       return;
     }
 
     transitioningRef.current = true;
-    // Freeze outgoing WebGL during fade so we don't run two shaders at once
-    pauseCleanup(cleanupRef.current, true);
 
     const outgoingBg = container.querySelectorAll('.hero-bg-layer');
     const outgoingVeil = veil ? veil.querySelectorAll('.hero-veil-layer') : [];
@@ -191,6 +209,7 @@ const HeroSection = () => {
     incomingBg.className = 'hero-bg-layer is-incoming';
     container.appendChild(incomingBg);
     incomingCleanupRef.current = mountRenderer(incomingBg, mode, { pageLoadAnimation: false });
+    // Both shaders keep running through the fade — outgoing only stops when removed
     applyPauseRef.current();
 
     let incomingVeil = null;
@@ -217,16 +236,32 @@ const HeroSection = () => {
       incomingCleanupRef.current = null;
       incomingBg.classList.remove('is-incoming', 'is-visible');
       if (incomingVeil) incomingVeil.classList.remove('is-incoming', 'is-visible');
-      setBgMode(mode);
       transitioningRef.current = false;
       applyPauseRef.current();
     }, HERO_BG_FADE_MS);
   }, [api, hardSwap, mountRenderer]);
 
-  const cycleBg = (e) => {
+  // Auto-cycle every 6s while unlocked. Skip when reduced-motion.
+  React.useEffect(() => {
+    if (!api || locked) return undefined;
+    if (api.prefersReducedMotion && api.prefersReducedMotion()) return undefined;
+    const id = window.setInterval(() => {
+      if (transitioningRef.current) return;
+      switchMode(api.nextMode(bgModeRef.current));
+    }, 6000);
+    return () => clearInterval(id);
+  }, [api, locked, switchMode]);
+
+  const toggleLock = (e) => {
     e.stopPropagation();
     if (!api) return;
-    switchMode(api.nextMode(bgModeRef.current));
+    if (locked) {
+      api.clearStoredMode();
+      setLocked(false);
+    } else {
+      api.writeStoredMode(bgModeRef.current);
+      setLocked(true);
+    }
   };
 
   const onHeroBgClick = (e) => {
@@ -236,7 +271,9 @@ const HeroSection = () => {
   };
 
   const label = api ? api.modeLabel(bgMode) : 'BG · GEN';
-  const aria = api ? api.modeAria(bgMode) : 'Background mode';
+  const aria = locked
+    ? (label + ' — locked. Click to resume auto-cycle.')
+    : (label + ' — auto-cycling every 6 seconds. Click to lock this one.');
 
   return (
     <section id="top" className="hero" data-cursor="dark" ref={heroRef} onClick={onHeroBgClick}>
@@ -279,9 +316,10 @@ const HeroSection = () => {
 
       <button
         type="button"
-        className="hero-bg-toggle"
-        onClick={cycleBg}
+        className={`hero-bg-toggle${locked ? ' is-locked' : ''}`}
+        onClick={toggleLock}
         aria-label={aria}
+        aria-pressed={locked}
         data-cursor="hover"
       >
         {label}
