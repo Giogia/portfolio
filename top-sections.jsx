@@ -1,5 +1,8 @@
 // Hero + About + Services
 const HERO_BG_FADE_MS = 1400;
+const HERO_BG_CYCLE_MS_MOBILE = 4000;
+const HERO_BG_CYCLE_MS_DESKTOP = 5000;
+const HERO_BG_CYCLE_MQ = '(max-width: 720px)';
 
 const HeroSection = () => {
   const bgRef = React.useRef(null);
@@ -241,15 +244,29 @@ const HeroSection = () => {
     }, HERO_BG_FADE_MS);
   }, [api, hardSwap, mountRenderer]);
 
-  // Auto-cycle every 6s while unlocked. Skip when reduced-motion.
+  // Auto-cycle while unlocked: 4s mobile / 5s desktop. Skip when reduced-motion.
   React.useEffect(() => {
     if (!api || locked) return undefined;
     if (api.prefersReducedMotion && api.prefersReducedMotion()) return undefined;
-    const id = window.setInterval(() => {
-      if (transitioningRef.current) return;
-      switchMode(api.nextMode(bgModeRef.current));
-    }, 6000);
-    return () => clearInterval(id);
+    const mq = window.matchMedia(HERO_BG_CYCLE_MQ);
+    let id;
+    const start = () => {
+      if (id) clearInterval(id);
+      const ms = mq.matches ? HERO_BG_CYCLE_MS_MOBILE : HERO_BG_CYCLE_MS_DESKTOP;
+      id = window.setInterval(() => {
+        if (transitioningRef.current) return;
+        switchMode(api.nextMode(bgModeRef.current));
+      }, ms);
+    };
+    start();
+    const onChange = () => start();
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    else mq.addListener(onChange);
+    return () => {
+      clearInterval(id);
+      if (mq.removeEventListener) mq.removeEventListener('change', onChange);
+      else mq.removeListener(onChange);
+    };
   }, [api, locked, switchMode]);
 
   const toggleLock = (e) => {
@@ -271,9 +288,12 @@ const HeroSection = () => {
   };
 
   const label = api ? api.modeLabel(bgMode) : 'BG · GEN';
+  const cycleSec = (typeof window !== 'undefined' && window.matchMedia(HERO_BG_CYCLE_MQ).matches)
+    ? HERO_BG_CYCLE_MS_MOBILE / 1000
+    : HERO_BG_CYCLE_MS_DESKTOP / 1000;
   const aria = locked
     ? (label + ' — locked. Click to resume auto-cycle.')
-    : (label + ' — auto-cycling every 6 seconds. Click to lock this one.');
+    : (label + ` — auto-cycling every ${cycleSec} seconds. Click to lock this one.`);
 
   return (
     <section id="top" className="hero" data-cursor="dark" ref={heroRef} onClick={onHeroBgClick}>
