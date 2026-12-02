@@ -40,6 +40,100 @@ function Cursor() {
   );
 }
 
+// Born 12 Dec 1995, 00:12 Europe/Rome
+const BIRTH = { year: 1995, month: 12, day: 12, hour: 0, minute: 12, second: 0 };
+
+function romeDateTime(date) {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Rome',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  }).formatToParts(date);
+  const get = (t) => +parts.find((p) => p.type === t).value;
+  return {
+    year: get('year'),
+    month: get('month'),
+    day: get('day'),
+    hour: get('hour') % 24, // en-GB can yield 24 near midnight in some engines
+    minute: get('minute'),
+    second: get('second'),
+  };
+}
+
+function daysInMonth(year, month) {
+  return new Date(Date.UTC(year, month, 0)).getUTCDate();
+}
+
+function ageParts(now = new Date()) {
+  const pad = (n) => String(n).padStart(2, '0');
+  const n = romeDateTime(now);
+  let years = n.year - BIRTH.year;
+  let months = n.month - BIRTH.month;
+  let days = n.day - BIRTH.day;
+  let hours = n.hour - BIRTH.hour;
+  let minutes = n.minute - BIRTH.minute;
+  let seconds = n.second - BIRTH.second;
+
+  if (seconds < 0) { seconds += 60; minutes -= 1; }
+  if (minutes < 0) { minutes += 60; hours -= 1; }
+  if (hours < 0) { hours += 24; days -= 1; }
+  if (days < 0) {
+    months -= 1;
+    const pm = n.month === 1 ? 12 : n.month - 1;
+    const py = n.month === 1 ? n.year - 1 : n.year;
+    days += daysInMonth(py, pm);
+  }
+  if (months < 0) { months += 12; years -= 1; }
+
+  return {
+    date: [
+      [pad(years), 'y'],
+      [pad(months), 'm'],
+      [pad(days), 'd'],
+    ],
+    time: [
+      [pad(hours), 'h'],
+      [pad(minutes), 'm'],
+      [pad(seconds), 's'],
+    ],
+  };
+}
+
+function AgeRow({ parts }) {
+  return (
+    <span className="age-row">
+      {parts.map(([num, unit], i) => (
+        <React.Fragment key={i}>
+          {i > 0 ? <span className="age-sep">:</span> : null}
+          <span className="age-num">{num}</span>
+          <span className="age-unit">{unit}</span>
+        </React.Fragment>
+      ))}
+    </span>
+  );
+}
+
+function BirthAge({ className = '' }) {
+  const [parts, setParts] = useState(() => ageParts());
+  useEffect(() => {
+    const tick = () => setParts(ageParts());
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <span className={`age ${className}`.trim()} aria-label="Age since 12 Dec 1995, 00:12">
+      <AgeRow parts={parts.date} />
+      <AgeRow parts={parts.time} />
+    </span>
+  );
+}
+
 function Topbar() {
   const [time, setTime] = useState('');
   useEffect(() => {
@@ -91,3 +185,4 @@ function SideNav({ sections, active, onJump, dark }) {
 window.Cursor = Cursor;
 window.Topbar = Topbar;
 window.SideNav = SideNav;
+window.BirthAge = BirthAge;

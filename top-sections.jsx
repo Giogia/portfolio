@@ -309,7 +309,7 @@ const HeroSection = () => {
             Product · Media · AI · UI · Graphics
           </div>
           <div className="col tagline">
-            “Bridging product logic, design systems, and interactive media.”
+            “From system architecture to motion — building media products end to end.”
           </div>
         </div>
       </div>
@@ -334,33 +334,113 @@ const HeroSection = () => {
   );
 };
 
+const ABOUT_TAGS = [
+  { id: 'product', label: '#product' },
+  { id: 'media', label: '#media' },
+  { id: 'ai', label: '#ai' },
+  { id: 'ui', label: '#ui' },
+  { id: 'graphics', label: '#graphics' },
+];
+
 const AboutSection = () => {
+  const BirthAge = window.BirthAge;
+  const tagsRef = React.useRef(null);
+  const [pinnedTag, setPinnedTag] = React.useState(null);
+  const [hoverTag, setHoverTag] = React.useState(null);
+  const shownTag = pinnedTag || hoverTag;
+
+  const toggleTag = (id) => {
+    setHoverTag(null);
+    setPinnedTag((cur) => (cur === id ? null : id));
+  };
+  const canHover = () =>
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  React.useEffect(() => {
+    const onPointerDown = (e) => {
+      if (tagsRef.current && tagsRef.current.contains(e.target)) return;
+      setPinnedTag(null);
+      setHoverTag(null);
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
+  }, []);
+
   return (
     <section id="about" className="section">
       <div className="section-head">
         <span className="ix">(01) — About</span>
         <span className="ix">/01</span>
       </div>
+      {BirthAge ? <BirthAge className="about-age" /> : null}
       <div className="about-grid">
-        <div className="about-text">
-          <p>
-            I'm a <em>Computer Science Engineer</em> working across full-stack web applications, artificial intelligence, and computer graphics.
+        <div
+          className={`about-text${shownTag ? ' is-filtering' : ''}`}
+          data-active={shownTag || undefined}
+        >
+          <p className="about-lead">
+            <em>Software Engineer</em>
+            <span className="about-lead-sub">
+              specializing in{' '}
+              <mark className="hl" data-tags="media product">media intensive web and native applications</mark>
+              , with a research background in{' '}
+              <mark className="hl" data-tags="ai">AI</mark>
+              {' '}and{' '}
+              <mark className="hl" data-tags="graphics">computer graphics</mark>.
+            </span>
           </p>
-          <p>
-            Researched at <span className="accent">Shanghai Jiao Tong University</span> and graduated at <span className="accent">Politecnico di Milano</span>.
+          <p className="about-creds">
+            Researched at{' '}
+            <mark className="hl accent" data-tags="ai">Shanghai Jiao Tong University</mark>
+            {' '}and graduated at{' '}
+            <mark className="hl accent" data-tags="ai graphics">Politecnico di Milano</mark>.
           </p>
-          <p style={{ fontSize: '16px', fontFamily: 'var(--f-body)', color: 'var(--muted)', maxWidth: '52ch', marginTop: 32 }}>
-            Product-minded, design-fluent engineer for media and creative tools — frontend-leaning full-stack, design systems, interactive web. I own delivery end to end: product decisions, UI systems, and coordinating partner teams and freelancers.
+          <p className="about-body">
+            My work spans{' '}
+            <mark className="hl" data-tags="product">system architecture</mark>
+            ,{' '}
+            <mark className="hl" data-tags="product ui">product design</mark>
+            ,{' '}
+            <mark className="hl" data-tags="ui">interface engineering</mark>
+            , and{' '}
+            <mark className="hl" data-tags="graphics media">interactive motion</mark>.
           </p>
-          <p style={{ fontSize: '15px', fontFamily: 'var(--f-body)', color: 'var(--muted)', maxWidth: '52ch', marginTop: 20 }}>
-            Off hours I work with images and video, occasionally 3D. Open to remote (EU) or relocation across Europe. The portfolio below is a near-exhaustive log — research, university work, side experiments, and current builds.
+          <p className="about-body">
+            I own delivery end to end:{' '}
+            <mark className="hl" data-tags="product">product decisions</mark>
+            ,{' '}
+            <mark className="hl" data-tags="product">data modeling</mark>
+            ,{' '}
+            <mark className="hl" data-tags="ui">user experience and tracking</mark>
+            , and{' '}
+            <mark className="hl" data-tags="product">coordinating partner teams and freelancers</mark>.
           </p>
-          <div className="about-tags">
-            <span className="tag" data-cursor="hover">#product</span>
-            <span className="tag" data-cursor="hover">#media</span>
-            <span className="tag" data-cursor="hover">#ai</span>
-            <span className="tag" data-cursor="hover">#ui</span>
-            <span className="tag" data-cursor="hover">#graphics</span>
+          <p className="about-aside">
+            Off hours I work with{' '}
+            <mark className="hl" data-tags="media">images and video</mark>
+            , occasionally{' '}
+            <mark className="hl" data-tags="graphics">3D</mark>
+            . Open to remote (EU) or relocation across Europe.
+          </p>
+          <div className="about-tags" ref={tagsRef} role="group" aria-label="Highlight topics">
+            {ABOUT_TAGS.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                className={`tag${pinnedTag === t.id ? ' is-active' : ''}${hoverTag === t.id ? ' is-hot' : ''}`}
+                aria-pressed={pinnedTag === t.id}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  toggleTag(t.id);
+                }}
+                onPointerDown={(e) => e.stopPropagation()}
+                onMouseEnter={() => { if (canHover()) setHoverTag(t.id); }}
+                onMouseLeave={() => { if (canHover()) setHoverTag(null); }}
+                data-cursor="hover"
+              >
+                {t.label}
+              </button>
+            ))}
           </div>
           <div className="about-cv">
             <a
@@ -401,7 +481,7 @@ const AboutSection = () => {
           </div>
           <div className="corners" />
           <div className="caption">
-            <span>Giovanni Tommasi · 2026</span>
+            <span>Giovanni Tommasi · 1995</span>
             <span>MI / IT</span>
           </div>
         </div>
