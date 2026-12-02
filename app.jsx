@@ -1,10 +1,13 @@
 const SECTIONS = [
   { id: 'top', label: 'Index' },
   { id: 'about', label: 'About' },
-  { id: 'services', label: 'Services' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'services', label: 'What I Do' },
+  { id: 'archive', label: 'Archive' },
   { id: 'work', label: 'Work' },
-  { id: 'photos', label: 'Photos' },
+  { id: 'stack', label: 'Stack & Tools' },
   { id: 'video', label: 'Video' },
+  { id: 'photos', label: 'Photos' },
   { id: 'music', label: 'Music' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -43,8 +46,11 @@ function App() {
   const SideNav = window.SideNav;
   const HeroSection = window.HeroSection;
   const AboutSection = window.AboutSection;
+  const ExperienceSection = window.ExperienceSection;
   const ServicesSection = window.ServicesSection;
+  const ArchiveSection = window.ArchiveSection;
   const WorkSection = window.WorkSection;
+  const StackSection = window.StackSection;
   const InstagramSection = window.InstagramSection;
   const VideoSection = window.VideoSection;
   const MusicSection = window.MusicSection;
@@ -54,14 +60,22 @@ function App() {
     <React.Fragment>
       <Cursor />
       <Topbar />
-      <SideNav sections={SECTIONS} active={active} onJump={jump} dark={['top','work','video','contact'].includes(active)} />
+      <SideNav
+        sections={SECTIONS}
+        active={active}
+        onJump={jump}
+        dark={['top', 'services', 'work', 'video', 'music'].includes(active)}
+      />
       <main>
         <HeroSection />
         <AboutSection />
+        <ExperienceSection />
         <ServicesSection />
+        <ArchiveSection />
         <WorkSection />
-        <InstagramSection />
+        <StackSection />
         <VideoSection />
+        <InstagramSection />
         <MusicSection />
         <ContactSection />
       </main>

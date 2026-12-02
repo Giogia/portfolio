@@ -14,8 +14,8 @@ const WorkSection = () => {
   return (
     <section id="work" className="section dark">
       <div className="section-head">
-        <span className="ix">(03) — Selected Work</span>
-        <span className="ix">/03 · {filtered.length} of {window.PROJECTS.length}</span>
+        <span className="ix">(05) — Selected Work</span>
+        <span className="ix">/05 · {filtered.length} of {window.PROJECTS.length}</span>
       </div>
       <h2 className="display">The complete<br/>build log.</h2>
       <div className="work-controls">
@@ -86,7 +86,9 @@ const Track = ({ track, ix, isPlaying, onToggle, progress, cover, dur }) => {
 
       <div className="title-row">
         <a className="cover" href={track.spotify} target="_blank" rel="noreferrer" data-cursor="hover" aria-label={`/0${ix + 1} — ${track.title} cover`}>
-          {cover ? <img src={cover} alt="" /> : <span className="cover-ph" aria-hidden="true">/0{ix+1}</span>}
+          {cover
+            ? <img src={cover} alt="" width="72" height="72" loading="lazy" decoding="async" />
+            : <span className="cover-ph" aria-hidden="true">/0{ix+1}</span>}
         </a>
         <div>
           <div className="title">{track.title}</div>
@@ -205,8 +207,8 @@ const InstagramSection = () => {
   return (
     <section id="photos" className="section">
       <div className="section-head">
-        <span className="ix">(04) — Instagram</span>
-        <span className="ix">/04 · @giogia.s</span>
+        <span className="ix">(08) — Instagram</span>
+        <span className="ix">/08 · @giogia.s</span>
       </div>
       <div className="ig-top">
         <h2 className="display" style={{ marginBottom: 0 }}>Through<br/>the lens.</h2>
@@ -241,8 +243,8 @@ const VideoSection = () => {
   return (
     <section id="video" className="section dark">
       <div className="section-head">
-        <span className="ix">(05) — Motion</span>
-        <span className="ix">/05</span>
+        <span className="ix">(07) — Motion</span>
+        <span className="ix">/07</span>
       </div>
       <h2 className="display">Moving<br/>images.</h2>
       <div className="video-grid">
@@ -277,8 +279,15 @@ const MusicSection = () => {
   const audioRef = React.useRef(null);
   const timerRef = React.useRef(null);
 
-  // Pull real cover art + 30s preview from the iTunes API (JSONP, no CORS).
+  const sectionRef = React.useRef(null);
+
+  // Pull cover art + 30s preview from iTunes when the section nears the viewport.
+  // Artwork is requested at 400px (covers render ~56–72px); 1200px was ~1.5MB wasted.
   React.useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return undefined;
+
+    let started = false;
     const lookup = (term) => new Promise((resolve) => {
       const cb = 'itc_' + Math.random().toString(36).slice(2);
       const s = document.createElement('script');
@@ -290,16 +299,32 @@ const MusicSection = () => {
       document.body.appendChild(s);
       setTimeout(() => { if (window[cb]) done(null); }, 6000);
     });
-    window.TRACKS.forEach((t, i) => {
-      if (t.cover) setCovers((c) => ({ ...c, [i]: t.cover }));
-      if (t.preview) setPreviews((p) => ({ ...p, [i]: t.preview }));
-      if (t.cover && t.preview) return;
-      lookup(t.itunes || `${t.artist} ${t.title}`).then((r) => {
-        if (!r) return;
-        if (!t.cover && r.artworkUrl100) setCovers((c) => ({ ...c, [i]: r.artworkUrl100.replace('100x100bb', '1200x1200bb') }));
-        if (!t.preview && r.previewUrl) setPreviews((p) => ({ ...p, [i]: r.previewUrl }));
+
+    const startLookups = () => {
+      if (started) return;
+      started = true;
+      window.TRACKS.forEach((t, i) => {
+        if (t.cover) setCovers((c) => ({ ...c, [i]: t.cover }));
+        if (t.preview) setPreviews((p) => ({ ...p, [i]: t.preview }));
+        if (t.cover && t.preview) return;
+        lookup(t.itunes || `${t.artist} ${t.title}`).then((r) => {
+          if (!r) return;
+          if (!t.cover && r.artworkUrl100) {
+            setCovers((c) => ({ ...c, [i]: r.artworkUrl100.replace('100x100bb', '400x400bb') }));
+          }
+          if (!t.preview && r.previewUrl) setPreviews((p) => ({ ...p, [i]: r.previewUrl }));
+        });
       });
-    });
+    };
+
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        startLookups();
+        io.disconnect();
+      }
+    }, { rootMargin: '200px 0px' });
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
   const stopAudio = () => {
@@ -340,10 +365,10 @@ const MusicSection = () => {
   React.useEffect(() => () => stopAudio(), []);
 
   return (
-    <section id="music" className="section">
+    <section id="music" className="section dark" ref={sectionRef}>
       <div className="section-head">
-        <span className="ix">(06) — Listening Room</span>
-        <span className="ix">/06</span>
+        <span className="ix">(09) — Listening Room</span>
+        <span className="ix">/09</span>
       </div>
       <h2 className="display">Five featured<br/>tracks. Off-duty.</h2>
       <div className="music-grid">
@@ -384,10 +409,10 @@ const ContactSection = () => {
   ];
 
   return (
-    <section id="contact" className="section dark">
+    <section id="contact" className="section">
       <div className="section-head">
-        <span className="ix">(07) — Contact</span>
-        <span className="ix">/07</span>
+        <span className="ix">(10) — Contact</span>
+        <span className="ix">/10</span>
       </div>
       <div className="contact-wrap">
         <div>

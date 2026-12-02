@@ -7,8 +7,8 @@
     'dotted',
     'squircle',
     'retro',
-    'lightspeed',
     'neural',
+    'lightspeed',
     'mosaic',
     'grain',
   ];

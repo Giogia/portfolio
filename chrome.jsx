@@ -66,6 +66,9 @@ function Topbar() {
 }
 
 function SideNav({ sections, active, onJump, dark }) {
+  // Momentarily hide desktop Index-page anchors — restore by removing this return
+  return null;
+
   // Desktop anchors: only while on Index (hero). Commented out to show always:
   // /* always-visible sidenav */
   if (active !== 'top') return null;

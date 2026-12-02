@@ -359,7 +359,7 @@ const AboutSection = () => {
         </div>
         <div className="about-portrait">
           <div className="frame">
-            <img src="assets/portrait.jpg" alt="Giovanni Tommasi" />
+            <img src="assets/portrait.jpg" alt="Giovanni Tommasi" width="683" height="683" decoding="async" />
           </div>
           <div className="corners" />
           <div className="caption">
@@ -417,12 +417,27 @@ const ExperienceBlock = () => {
   );
 };
 
+const ExperienceSection = () => {
+  return (
+    <section id="experience" className="section">
+      <div className="section-head">
+        <span className="ix">(02) — Experience</span>
+        <span className="ix">/02</span>
+      </div>
+      <h2 className="display">Roles &amp;<br/>responsibilities.</h2>
+      <div className="stack">
+        <ExperienceBlock />
+      </div>
+    </section>
+  );
+};
+
 const ServicesSection = () => {
   return (
-    <section id="services" className="section">
+    <section id="services" className="section dark">
       <div className="section-head">
-        <span className="ix">(02) — What I Do</span>
-        <span className="ix">/02</span>
+        <span className="ix">(03) — What I Do</span>
+        <span className="ix">/03</span>
       </div>
       <h2 className="display">From idea<br/>to interface.</h2>
       <div className="services-list">
@@ -435,38 +450,19 @@ const ServicesSection = () => {
           </div>
         ))}
       </div>
+    </section>
+  );
+};
 
+const ArchiveSection = () => {
+  return (
+    <section id="archive" className="section">
+      <div className="section-head">
+        <span className="ix">(04) — Archive</span>
+        <span className="ix">/04</span>
+      </div>
+      <h2 className="display">Papers &amp;<br/>results.</h2>
       <div className="stack">
-        <div className="stack-head">
-          <span>Experience</span>
-          <span className="muted">Roles &amp; responsibilities</span>
-        </div>
-        <ExperienceBlock />
-
-        <div className="stack-head" style={{ marginTop: 72 }}>
-          <span>Stack &amp; Tools</span>
-          <span className="muted">Things I work with</span>
-        </div>
-        <div className="stack-groups">
-          {window.TOOL_GROUPS.map((g) => (
-            <div className="stack-group" key={g.label}>
-              <div className="stack-label">{g.label}</div>
-              <div className="stack-items">
-                {g.items.map((t) => (
-                  <a className="tool" key={t.name} href={t.url} target="_blank" rel="noreferrer" data-cursor="hover">
-                    <span className="tool-logo"><img src={`assets/tools/${t.file}`} alt={t.name} loading="lazy" width="20" height="20" /></span>
-                    <span className="tool-name">{t.name}</span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="stack-head" style={{ marginTop: 72 }}>
-          <span>Archive</span>
-          <span className="muted">Papers &amp; results</span>
-        </div>
         <div className="docs-list">
           {window.DOCS.map((d) => (
             <a
@@ -509,7 +505,39 @@ const ServicesSection = () => {
   );
 };
 
+const StackSection = () => {
+  return (
+    <section id="stack" className="section">
+      <div className="section-head">
+        <span className="ix">(06) — Stack &amp; Tools</span>
+        <span className="ix">/06</span>
+      </div>
+      <h2 className="display">Things I<br/>work with.</h2>
+      <div className="stack">
+        <div className="stack-groups">
+          {window.TOOL_GROUPS.map((g) => (
+            <div className="stack-group" key={g.label}>
+              <div className="stack-label">{g.label}</div>
+              <div className="stack-items">
+                {g.items.map((t) => (
+                  <a className="tool" key={t.name} href={t.url} target="_blank" rel="noreferrer" data-cursor="hover">
+                    <span className="tool-logo"><img src={`assets/tools/${t.file}`} alt={t.name} loading="lazy" width="20" height="20" /></span>
+                    <span className="tool-name">{t.name}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
 window.HeroSection = HeroSection;
 window.AboutSection = AboutSection;
 window.ExperienceBlock = ExperienceBlock;
+window.ExperienceSection = ExperienceSection;
 window.ServicesSection = ServicesSection;
+window.ArchiveSection = ArchiveSection;
+window.StackSection = StackSection;

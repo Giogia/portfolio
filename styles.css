@@ -581,6 +581,9 @@ h2.display {
 .services-list {
   border-top: 1px solid var(--line-strong);
 }
+.section.dark .services-list {
+  border-top-color: rgba(244, 241, 234, 0.22);
+}
 .service-row {
   display: grid;
   grid-template-columns: 80px 1fr 1.2fr 80px;
@@ -590,6 +593,9 @@ h2.display {
   border-bottom: 1px solid var(--line);
   position: relative;
   transition: padding .4s cubic-bezier(.2,.8,.2,1);
+}
+.section.dark .service-row {
+  border-bottom-color: rgba(244, 241, 234, 0.16);
 }
 .service-row:hover { padding-left: 24px; }
 .service-row:last-child { border-bottom: 0; }
@@ -601,6 +607,9 @@ h2.display {
   background: var(--ink);
   transition: width .4s cubic-bezier(.2,.8,.2,1);
   z-index: -1;
+}
+.section.dark .service-row::before {
+  background: rgba(244, 241, 234, 0.08);
 }
 .service-row .ix {
   font-family: var(--f-mono);
@@ -621,6 +630,14 @@ h2.display {
   line-height: 1.5;
   color: var(--muted);
   max-width: 38ch;
+}
+.section.dark .service-row .ix,
+.section.dark .service-row .desc {
+  color: rgba(244, 241, 234, 0.62);
+}
+.section.dark .service-row .name,
+.section.dark .service-row .arrow {
+  color: var(--paper);
 }
 .service-row .arrow {
   font-family: var(--f-display);
@@ -647,6 +664,9 @@ h2.display {
   .service-row .arrow { display: none; }
   .service-row:active {
     background: rgba(10, 10, 10, 0.04);
+  }
+  .section.dark .service-row:active {
+    background: rgba(244, 241, 234, 0.06);
   }
 }
 
@@ -1252,6 +1272,47 @@ h2.display {
   0%, 100% { height: 4px; }
   50% { height: 26px; }
 }
+
+/* Music on dark: fully invert cards + controls */
+.section.dark .music-grid {
+  border-top-color: rgba(244, 241, 234, 0.18);
+  border-left-color: rgba(244, 241, 234, 0.18);
+}
+.section.dark .track {
+  background: #111111;
+  color: var(--paper);
+  border-right-color: rgba(244, 241, 234, 0.18);
+  border-bottom-color: rgba(244, 241, 234, 0.18);
+}
+.section.dark .track:hover { background: #181818; }
+.section.dark .track .ix { color: rgba(244, 241, 234, 0.55); }
+.section.dark .track .open { color: rgba(244, 241, 234, 0.55); }
+.section.dark .track .open:hover { color: #F1F6D6; }
+.section.dark .track .cover {
+  background: #0a0a0a;
+  border-color: rgba(244, 241, 234, 0.28);
+  isolation: isolate;
+}
+.section.dark .track .cover img {
+  position: relative;
+  z-index: 1;
+  opacity: 1;
+  mix-blend-mode: normal;
+}
+.section.dark .track .cover .cover-ph { color: rgba(244, 241, 234, 0.55); }
+.section.dark .track .play {
+  border-color: var(--paper);
+  color: var(--paper);
+}
+.section.dark .track .play:hover,
+.section.dark .track.playing .play {
+  background: var(--paper);
+  color: var(--ink);
+}
+.section.dark .track .progress { background: rgba(244, 241, 234, 0.28); }
+.section.dark .track .progress .fill { background: var(--paper); }
+.section.dark .track .visualizer .bar { background: var(--paper); }
+.section.dark .track .artist { opacity: 0.65; }
 
 /* ---------- INSTAGRAM ---------- */
 .ig-top {
