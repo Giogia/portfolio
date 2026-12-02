@@ -320,27 +320,48 @@ h2.display {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   line-height: 1;
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(255, 255, 255, 0.9);
   background: transparent;
-  border: 1px solid rgba(241, 246, 214, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.5);
   padding: 0 10px;
   cursor: none;
-  transition: color .25s ease, border-color .25s ease, background .25s ease;
+  transform: scale(1);
+  transform-origin: center center;
+  transition: color .25s ease, border-color .25s ease, background .25s ease, transform .28s cubic-bezier(.2,.8,.2,1), mix-blend-mode .01s linear;
 }
+.hero-bg-toggle-label {
+  display: inline-block;
+  transform: scale(1);
+  transform-origin: center center;
+  transition: transform .28s cubic-bezier(.2,.8,.2,1);
+}
+/* Unlocked — outline only; hover brightens the border */
 .hero-bg-toggle:hover,
 .hero-bg-toggle:focus-visible {
-  color: #F1F6D6;
-  border-color: #F1F6D6;
-  background: rgba(241, 246, 214, 0.06);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.85);
+  background: transparent;
   outline: none;
 }
-/* Locked — same intensity as hover, Available yellowish accent */
-.hero-bg-toggle.is-locked,
+/* Locked — scale up from center; counter-scale label so growth reads as padding */
+.hero-bg-toggle.is-locked {
+  color: #000;
+  border-color: #fff;
+  background: #fff;
+  mix-blend-mode: difference;
+  transform: scale(1.14);
+}
+.hero-bg-toggle.is-locked .hero-bg-toggle-label {
+  /* Shrink more than the button zoom so padding reads larger */
+  transform: scale(0.82);
+}
+/* Locked hover — slightly softer fill so the state change reads */
 .hero-bg-toggle.is-locked:hover,
 .hero-bg-toggle.is-locked:focus-visible {
-  color: #F1F6D6;
-  border-color: #F1F6D6;
-  background: rgba(241, 246, 214, 0.06);
+  background: #e8e8e8;
+  border-color: #e8e8e8;
+  outline: none;
+  transform: scale(1.14);
 }
 .hero-veil {
   position: absolute;

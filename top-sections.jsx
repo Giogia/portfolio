@@ -342,7 +342,7 @@ const HeroSection = () => {
         aria-pressed={locked}
         data-cursor="hover"
       >
-        {label}
+        <span className="hero-bg-toggle-label">{label}</span>
       </button>
 
       <div className="hero-scroll">
