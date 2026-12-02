@@ -33,12 +33,17 @@ function App() {
     }, { threshold: 0.12 });
     document.querySelectorAll('.fade-in').forEach(el => fadeObs.observe(el));
 
-    return () => { obs.disconnect(); fadeObs.disconnect(); };
+    return () => {
+      obs.disconnect();
+      fadeObs.disconnect();
+    };
   }, []);
 
   const jump = (id) => {
     const el = document.getElementById(id);
-    if (el) window.scrollTo({ top: el.offsetTop, behavior: 'smooth' });
+    if (!el) return;
+    if (window.__lenis) window.__lenis.scrollTo(el, { offset: 0 });
+    else window.scrollTo({ top: el.offsetTop, behavior: 'smooth' });
   };
 
   const Cursor = window.Cursor;
@@ -64,7 +69,7 @@ function App() {
         sections={SECTIONS}
         active={active}
         onJump={jump}
-        dark={['top', 'services', 'work', 'video', 'music'].includes(active)}
+        dark={['top', 'services', 'work', 'video', 'music', 'contact'].includes(active)}
       />
       <main>
         <HeroSection />

@@ -41,6 +41,11 @@ body {
   overflow-x: hidden;
 }
 
+/* Keep embeds interactive — Lenis CSS disables iframe pointer-events while smooth. */
+.lenis.lenis-smooth iframe {
+  pointer-events: auto;
+}
+
 /* Crawlable profile for AI agents / ATS — visually hidden, remains in DOM & text extractors */
 .agent-profile {
   position: absolute;
@@ -1583,13 +1588,21 @@ h2.display {
 }
 
 /* ---------- CONTACT ---------- */
+#contact {
+  padding-bottom: clamp(96px, 12vw, 160px);
+}
 .contact-wrap {
   display: grid;
   grid-template-columns: 1.5fr 1fr;
   gap: 80px;
+  align-items: start;
 }
 @media (max-width: 900px) {
-  .contact-wrap { grid-template-columns: 1fr; gap: 48px; }
+  .contact-wrap { grid-template-columns: 1fr; gap: 56px; }
+}
+.contact-kicker {
+  color: rgba(244, 241, 234, 0.6);
+  margin-bottom: 24px;
 }
 .huge-mail {
   font-family: var(--f-display);
@@ -1599,7 +1612,9 @@ h2.display {
   line-height: 0.95;
   display: inline-block;
   position: relative;
-  word-break: break-all;
+  color: var(--paper);
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 .huge-mail::after {
   content: "";
@@ -1671,6 +1686,8 @@ h2.display {
   padding: 14px 24px;
   border: 1px solid var(--paper);
   border-radius: 999px;
+  background: transparent;
+  color: var(--paper);
   font-family: var(--f-mono);
   font-size: 11px;
   letter-spacing: 0.12em;

@@ -409,14 +409,14 @@ const ContactSection = () => {
   ];
 
   return (
-    <section id="contact" className="section">
+    <section id="contact" className="section dark">
       <div className="section-head">
         <span className="ix">(10) — Contact</span>
         <span className="ix">/10</span>
       </div>
       <div className="contact-wrap">
         <div>
-          <div className="mono" style={{ color: 'rgba(244,241,234,0.6)', marginBottom: 24 }}>Drop a line</div>
+          <div className="mono contact-kicker">Drop a line</div>
           <a className="huge-mail" href="mailto:giovannitommasi95@gmail.com" data-cursor="hover">
             giovannitommasi95<br/>@gmail.com
           </a>
