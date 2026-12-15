@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Design System — Giovanni Tommasi</title>
+  <meta name="description" content="Working design system for the portfolio redesign. Detached preview — not linked from the main site yet." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root, [data-theme="light"] {
+      --paper: #f3f0e8;
+      --paper-2: #e8e4da;
+      --ink: #141414;
+      --ink-soft: rgba(20, 20, 20, 0.58);
+      --line: rgba(20, 20, 20, 0.12);
+      --line-strong: rgba(20, 20, 20, 0.28);
+      --glass: rgba(243, 240, 232, 0.62);
+      --glass-edge: rgba(20, 20, 20, 0.14);
+      --tonal-1: #ebe7dd;
+      --tonal-2: #ddd8cc;
+      --tonal-3: #cfc9bb;
+      --focus: #141414;
+      --gutter: clamp(20px, 4vw, 64px);
+      --maxw: 1120px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --f-display: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    }
+
+    [data-theme="dark"] {
+      --paper: #161616;
+      --paper-2: #1f1f1f;
+      --ink: #f3f0e8;
+      --ink-soft: rgba(243, 240, 232, 0.58);
+      --line: rgba(243, 240, 232, 0.12);
+      --line-strong: rgba(243, 240, 232, 0.28);
+      --glass: rgba(22, 22, 22, 0.62);
+      --glass-edge: rgba(243, 240, 232, 0.16);
+      --tonal-1: #1f1f1f;
+      --tonal-2: #2a2a2a;
+      --tonal-3: #363636;
+      --focus: #f3f0e8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--f-display);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background 0.35s var(--ease), color 0.35s var(--ease);
+    }
+
+    body.has-cursor {
+      cursor: none;
+    }
+
+    body.has-cursor a,
+    body.has-cursor button {
+      cursor: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* —— Glass chrome —— */
+    .glass-bar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px 8px 16px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--glass-edge);
+      backdrop-filter: blur(18px) saturate(1.2);
+      -webkit-backdrop-filter: blur(18px) saturate(1.2);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset;
+    }
+
+    .glass-bar .mark {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-family: var(--f-mono);
+      opacity: 0.7;
+      margin-right: 8px;
+      white-space: nowrap;
+    }
+
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    .seg button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: var(--f-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      transition: background 0.25s var(--ease), color 0.25s var(--ease);
+    }
+
+    .seg button[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .seg button:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* —— Cursor —— */
+    .cursor-dot,
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0;
+      transition: opacity 0.2s ease, width 0.2s var(--ease), height 0.2s var(--ease), background 0.2s ease;
+    }
+
+    body.has-cursor .cursor-dot,
+    body.has-cursor .cursor-ring {
+      opacity: 1;
+    }
+
+    .cursor-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      transform: translate(-50%, -50%);
+    }
+
+    .cursor-ring {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--ink);
+      transform: translate(-50%, -50%);
+    }
+
+    body.has-cursor.is-hover .cursor-ring {
+      width: 52px;
+      height: 52px;
+    }
+
+    /* —— Layout —— */
+    main {
+      padding: 120px var(--gutter) 160px;
+    }
+
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+    }
+
+    .band {
+      padding: clamp(72px, 12vh, 140px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .band:last-child {
+      border-bottom: 0;
+    }
+
+    .mono {
+      font-family: var(--f-mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .soft { color: var(--ink-soft); }
+
+    .mast-kicker {
+      margin-bottom: 24px;
+    }
+
+    .mast-title {
+      font-size: clamp(56px, 12vw, 128px);
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      line-height: 0.92;
+      margin-bottom: 28px;
+      text-wrap: balance;
+    }
+
+    .mast-lead {
+      max-width: 36em;
+      font-size: clamp(18px, 2.2vw, 22px);
+      font-weight: 400;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    .band-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 40px;
+      color: var(--ink-soft);
+    }
+
+    h2.display {
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .prose {
+      max-width: 38em;
+      color: var(--ink-soft);
+      font-size: 17px;
+    }
+
+    .prose + .prose { margin-top: 12px; }
+
+    /* —— Reveal —— */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal-d1 { transition-delay: 0.06s; }
+    .reveal-d2 { transition-delay: 0.12s; }
+    .reveal-d3 { transition-delay: 0.18s; }
+    .reveal-d4 { transition-delay: 0.24s; }
+
+    /* —— Color —— */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-top: 40px;
+    }
+
+    .swatch {
+      border: 1px solid var(--line);
+      min-height: 120px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.35s var(--ease), border-color 0.25s ease;
+    }
+
+    .swatch:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-strong);
+    }
+
+    .swatch .name {
+      font-family: var(--f-mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .swatch.paper { background: var(--paper); color: var(--ink); }
+    .swatch.paper-2 { background: var(--paper-2); color: var(--ink); }
+    .swatch.ink { background: var(--ink); color: var(--paper); }
+    .swatch.tonal-1 { background: var(--tonal-1); color: var(--ink); }
+    .swatch.tonal-2 { background: var(--tonal-2); color: var(--ink); }
+    .swatch.tonal-3 { background: var(--tonal-3); color: var(--ink); }
+
+    /* —— Type —— */
+    .type-stack { margin-top: 36px; display: grid; gap: 28px; }
+
+    .type-row {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .type-row:last-child { border-bottom: 0; padding-bottom: 0; }
+
+    .type-sample-display {
+      font-size: clamp(40px, 7vw, 80px);
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      line-height: 0.95;
+    }
+
+    .type-sample-body {
+      font-size: 18px;
+      max-width: 34em;
+      color: var(--ink-soft);
+    }
+
+    .type-sample-mono {
+      font-family: var(--f-mono);
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* —— Space —— */
+    .space-demo {
+      margin-top: 36px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .space-bar {
+      height: 12px;
+      background: var(--tonal-2);
+      border-radius: 2px;
+    }
+
+    .space-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--f-mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+
+    /* —— Materials —— */
+    .mat-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .mat-grid { grid-template-columns: 1fr; }
+    }
+
+    .tonal-panel {
+      min-height: 140px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      border: 1px solid var(--line);
+    }
+
+    .tonal-panel.t1 { background: var(--tonal-1); }
+    .tonal-panel.t2 { background: var(--tonal-2); }
+    .tonal-panel.t3 { background: var(--tonal-3); }
+
+    .glass-panel {
+      margin-top: 12px;
+      min-height: 160px;
+      padding: 24px;
+      border-radius: 20px;
+      border: 1px solid var(--glass-edge);
+      background: var(--glass);
+      backdrop-filter: blur(22px) saturate(1.25);
+      -webkit-backdrop-filter: blur(22px) saturate(1.25);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-panel::before {
+      content: "";
+      position: absolute;
+      inset: -40% -20% auto auto;
+      width: 60%;
+      height: 80%;
+      background: radial-gradient(circle, var(--tonal-3), transparent 70%);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .glass-panel > * { position: relative; }
+
+    /* —— Motion playground —— */
+    .motion-row {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .motion-row { grid-template-columns: 1fr; }
+    }
+
+    .motion-tile {
+      border: 1px solid var(--line);
+      background: var(--paper-2);
+      min-height: 120px;
+      padding: 18px;
+      display: flex;
+      align-items: flex-end;
+      transition: transform 0.4s var(--ease), background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .motion-tile:hover {
+      transform: translateY(-4px);
+      border-color: var(--line-strong);
+      background: var(--tonal-2);
+    }
+
+    /* —— Components —— */
+    .comp-stack {
+      margin-top: 40px;
+      display: grid;
+      gap: 28px;
+    }
+
+    .specimen {
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+    }
+
+    .specimen-label {
+      margin-bottom: 16px;
+      color: var(--ink-soft);
+    }
+
+    .fake-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .fake-nav .links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .fake-nav a {
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s ease;
+    }
+
+    .fake-nav a:hover { color: var(--ink); }
+
+    .work-row {
+      display: grid;
+      grid-template-columns: 72px 1fr auto;
+      gap: 16px;
+      align-items: baseline;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      color: inherit;
+      transition: padding 0.35s var(--ease), background 0.3s ease;
+    }
+
+    .work-row:hover {
+      padding-left: 12px;
+      background: linear-gradient(90deg, var(--paper-2), transparent 60%);
+    }
+
+    .work-row .title {
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--f-display);
+      font-size: 14px;
+      padding: 12px 18px;
+      text-decoration: none;
+      transition: transform 0.3s var(--ease), background 0.25s ease, color 0.25s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn.ghost {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .btn.ghost:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .section-head-demo {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      color: var(--ink-soft);
+    }
+
+    .note {
+      margin-top: 48px;
+      padding: 20px;
+      border: 1px dashed var(--line-strong);
+      color: var(--ink-soft);
+      max-width: 40em;
+      font-size: 15px;
+    }
+
+    .foot-note {
+      margin-top: 24px;
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <div class="glass-bar" role="toolbar" aria-label="Design system controls">
+    <span class="mark">System</span>
+    <div class="seg" role="group" aria-label="Color theme">
+      <button type="button" id="themeLight" aria-pressed="true">Light</button>
+      <button type="button" id="themeDark" aria-pressed="false">Dark</button>
+    </div>
+    <div class="seg" role="group" aria-label="Custom cursor">
+      <button type="button" id="cursorOff" aria-pressed="true">Cursor off</button>
+      <button type="button" id="cursorOn" aria-pressed="false">Cursor on</button>
+    </div>
+  </div>
+
+  <main>
+    <div class="wrap">
+      <header class="band">
+        <p class="mono mast-kicker reveal">Portfolio · Working identity</p>
+        <h1 class="mast-title reveal reveal-d1">Design<br />system.</h1>
+        <p class="mast-lead reveal reveal-d2">
+          Foundations for a designer / product / software engineer portfolio —
+          warm paper, near-black ink, restrained glass, and motion that earns its place.
+          Detached preview; link from the site later.
+        </p>
+      </header>
+
+      <section class="band" id="principles">
+        <div class="band-label mono reveal">
+          <span>(01) — Principles</span>
+          <span>Role fit</span>
+        </div>
+        <h2 class="display reveal">Editorial product craft.</h2>
+        <p class="prose reveal reveal-d1">
+          Name and work lead. Type carries hierarchy. Color stays nearly monochrome —
+          warm paper white and very dark gray — so product imagery can be the only chroma.
+        </p>
+        <p class="prose reveal reveal-d2">
+          Materials borrow from Apple glass and Material tonal surfaces: blur for floating chrome,
+          stepped fills for elevation. No purple glow, no card soup, no decorative shader hero.
+        </p>
+      </section>
+
+      <section class="band" id="color">
+        <div class="band-label mono reveal">
+          <span>(02) — Color</span>
+          <span>Light / dark</span>
+        </div>
+        <h2 class="display reveal">Warm paper.<br />Very dark gray.</h2>
+        <p class="prose reveal reveal-d1">
+          Slight warmth beats pure #fff. Dark mode is charcoal, not pure black —
+          closer to device UI materials than a “neon night” theme.
+        </p>
+        <div class="swatch-grid">
+          <div class="swatch paper reveal"><span class="name">Paper</span><span class="name">--paper</span></div>
+          <div class="swatch paper-2 reveal reveal-d1"><span class="name">Paper 2</span><span class="name">--paper-2</span></div>
+          <div class="swatch ink reveal reveal-d2"><span class="name">Ink</span><span class="name">--ink</span></div>
+          <div class="swatch tonal-1 reveal reveal-d1"><span class="name">Tonal 1</span><span class="name">--tonal-1</span></div>
+          <div class="swatch tonal-2 reveal reveal-d2"><span class="name">Tonal 2</span><span class="name">--tonal-2</span></div>
+          <div class="swatch tonal-3 reveal reveal-d3"><span class="name">Tonal 3</span><span class="name">--tonal-3</span></div>
+        </div>
+      </section>
+
+      <section class="band" id="type">
+        <div class="band-label mono reveal">
+          <span>(03) — Typography</span>
+          <span>Space Grotesk · Mono</span>
+        </div>
+        <h2 class="display reveal">One display face.</h2>
+        <p class="prose reveal reveal-d1">
+          Space Grotesk for brand and UI. JetBrains Mono for indexes and meta.
+          No Inter — keep the voice intentional.
+        </p>
+        <div class="type-stack">
+          <div class="type-row reveal">
+            <p class="mono soft" style="margin-bottom:12px">Display</p>
+            <p class="type-sample-display">Giovanni Tommasi</p>
+          </div>
+          <div class="type-row reveal reveal-d1">
+            <p class="mono soft" style="margin-bottom:12px">Body</p>
+            <p class="type-sample-body">Product and design-minded engineering — shipping media-heavy experiences end to end.</p>
+          </div>
+          <div class="type-row reveal reveal-d2">
+            <p class="mono soft" style="margin-bottom:12px">Mono / meta</p>
+            <p class="type-sample-mono">Interactive · 2026 · Open ↗</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="space">
+        <div class="band-label mono reveal">
+          <span>(04) — Space</span>
+          <span>Rhythm</span>
+        </div>
+        <h2 class="display reveal">Wide breath.</h2>
+        <p class="prose reveal reveal-d1">
+          Editorial portfolios win on margin. Section padding tracks viewport height;
+          content max-width stays readable while imagery can go full-bleed later.
+        </p>
+        <div class="space-demo reveal">
+          <div>
+            <div class="space-meta"><span>Gutter</span><span>clamp(20px, 4vw, 64px)</span></div>
+            <div class="space-bar" style="width:40%"></div>
+          </div>
+          <div>
+            <div class="space-meta"><span>Section pad</span><span>clamp(72px, 12vh, 140px)</span></div>
+            <div class="space-bar" style="width:70%"></div>
+          </div>
+          <div>
+            <div class="space-meta"><span>Measure</span><span>~1120px / ~38em prose</span></div>
+            <div class="space-bar" style="width:100%"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="materials">
+        <div class="band-label mono reveal">
+          <span>(05) — Materials</span>
+          <span>Tonal · Glass</span>
+        </div>
+        <h2 class="display reveal">Surfaces, not shadows.</h2>
+        <p class="prose reveal reveal-d1">
+          Material-like tonal steps for elevation. Apple-like glass for floating chrome only —
+          blur + hairline + soft fill. Avoid frosting every block.
+        </p>
+        <div class="mat-grid">
+          <div class="tonal-panel t1 reveal"><span class="mono">Tonal 1</span></div>
+          <div class="tonal-panel t2 reveal reveal-d1"><span class="mono">Tonal 2</span></div>
+          <div class="tonal-panel t3 reveal reveal-d2"><span class="mono">Tonal 3</span></div>
+        </div>
+        <div class="glass-panel reveal reveal-d2">
+          <span class="mono soft">Glass panel</span>
+          <span style="font-size:22px;letter-spacing:-0.02em;font-weight:500;max-width:16em">
+            Use for floating bars and overlays — the control bar at the top of this page is the real example.
+          </span>
+        </div>
+      </section>
+
+      <section class="band" id="motion">
+        <div class="band-label mono reveal">
+          <span>(06) — Motion</span>
+          <span>Appear · Hover</span>
+        </div>
+        <h2 class="display reveal">Earn every move.</h2>
+        <p class="prose reveal reveal-d1">
+          Scroll reveals and light hover lifts. Respect reduced motion.
+          Good fit for product/design roles — shows craft without toy energy.
+        </p>
+        <div class="motion-row">
+          <div class="motion-tile reveal"><span class="mono">Hover lift</span></div>
+          <div class="motion-tile reveal reveal-d1"><span class="mono">Tonal shift</span></div>
+          <div class="motion-tile reveal reveal-d2"><span class="mono">Hairline edge</span></div>
+        </div>
+      </section>
+
+      <section class="band" id="secondary">
+        <div class="band-label mono reveal">
+          <span>(07) — Secondary</span>
+          <span>Decide with the toggle</span>
+        </div>
+        <h2 class="display reveal">Custom cursor?</h2>
+        <p class="prose reveal reveal-d1">
+          Common on editorial creative sites; optional for a product-engineer hire narrative.
+          Use the glass bar: <strong style="color:var(--ink);font-weight:500">Cursor on</strong> —
+          keep it only if it still feels like you after thirty seconds.
+        </p>
+        <div class="note reveal reveal-d2">
+          <strong style="color:var(--ink);font-weight:500">Recommendation:</strong>
+          default off for the public site; on for Studio / case pages if you want a more authored feel.
+          Theme glass bar: yes. Magnetic buttons / glow: no.
+        </div>
+      </section>
+
+      <section class="band" id="components">
+        <div class="band-label mono reveal">
+          <span>(08) — Starter components</span>
+          <span>New portfolio shells</span>
+        </div>
+        <h2 class="display reveal">What the site needs.</h2>
+        <p class="prose reveal reveal-d1">
+          Not a dump of today’s markup — the minimum set the redesign will lean on.
+        </p>
+
+        <div class="comp-stack">
+          <div class="specimen reveal">
+            <p class="mono specimen-label">Topnav</p>
+            <div class="fake-nav">
+              <strong style="letter-spacing:-0.02em">Giovanni Tommasi</strong>
+              <div class="links">
+                <a href="#" data-hover>Work</a>
+                <a href="#" data-hover>About</a>
+                <a href="#" data-hover>Studio</a>
+                <a href="#" data-hover>System</a>
+                <a href="#" data-hover>Contact</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="specimen reveal">
+            <p class="mono specimen-label">Section head</p>
+            <div class="section-head-demo mono">
+              <span>(02) — Selected</span>
+              <span>/02</span>
+            </div>
+            <p style="font-size:clamp(28px,4vw,44px);font-weight:500;letter-spacing:-0.03em;line-height:1">
+              Interactive work.
+            </p>
+          </div>
+
+          <div class="specimen reveal">
+            <p class="mono specimen-label">Work row</p>
+            <a class="work-row" href="#" data-hover>
+              <span class="mono soft">2026</span>
+              <span class="title">Fankee — Website</span>
+              <span class="mono soft">Interactive</span>
+            </a>
+            <a class="work-row" href="#" data-hover>
+              <span class="mono soft">2024</span>
+              <span class="title">Mia Design System</span>
+              <span class="mono soft">Interactive</span>
+            </a>
+          </div>
+
+          <div class="specimen reveal">
+            <p class="mono specimen-label">Buttons</p>
+            <div class="cta-row">
+              <a class="btn" href="#" data-hover>View work</a>
+              <a class="btn ghost" href="#" data-hover>Get in touch</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="foot-note reveal">
+          This file is <code style="font-family:var(--f-mono);font-size:12px">design-system.html</code> —
+          open it next to the portfolio; wiring into nav comes later.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var body = document.body;
+      var lightBtn = document.getElementById('themeLight');
+      var darkBtn = document.getElementById('themeDark');
+      var cursorOn = document.getElementById('cursorOn');
+      var cursorOff = document.getElementById('cursorOff');
+      var dot = document.getElementById('cursorDot');
+      var ring = document.getElementById('cursorRing');
+
+      function setTheme(mode) {
+        root.setAttribute('data-theme', mode);
+        lightBtn.setAttribute('aria-pressed', mode === 'light' ? 'true' : 'false');
+        darkBtn.setAttribute('aria-pressed', mode === 'dark' ? 'true' : 'false');
+        try { localStorage.setItem('ds-theme', mode); } catch (e) {}
+      }
+
+      function setCursor(on) {
+        body.classList.toggle('has-cursor', on);
+        cursorOn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        cursorOff.setAttribute('aria-pressed', on ? 'false' : 'true');
+        try { localStorage.setItem('ds-cursor', on ? '1' : '0'); } catch (e) {}
+      }
+
+      lightBtn.addEventListener('click', function () { setTheme('light'); });
+      darkBtn.addEventListener('click', function () { setTheme('dark'); });
+      cursorOn.addEventListener('click', function () { setCursor(true); });
+      cursorOff.addEventListener('click', function () { setCursor(false); });
+
+      try {
+        var savedTheme = localStorage.getItem('ds-theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') setTheme(savedTheme);
+        if (localStorage.getItem('ds-cursor') === '1') setCursor(true);
+      } catch (e) {}
+
+      var x = 0, y = 0, rx = 0, ry = 0;
+      window.addEventListener('mousemove', function (e) {
+        x = e.clientX;
+        y = e.clientY;
+        if (dot) {
+          dot.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%)';
+        }
+      });
+
+      (function tick() {
+        rx += (x - rx) * 0.18;
+        ry += (y - ry) * 0.18;
+        if (ring) {
+          ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px) translate(-50%,-50%)';
+        }
+        requestAnimationFrame(tick);
+      })();
+
+      document.querySelectorAll('[data-hover]').forEach(function (el) {
+        el.addEventListener('mouseenter', function () { body.classList.add('is-hover'); });
+        el.addEventListener('mouseleave', function () { body.classList.remove('is-hover'); });
+      });
+
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) entry.target.classList.add('in');
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+        document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+      } else {
+        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+      }
+    })();
+  </script>
+</body>
+</html>
