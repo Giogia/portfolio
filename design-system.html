@@ -24,9 +24,11 @@
       --focus: #141414;
       --gutter: clamp(20px, 4vw, 64px);
       --maxw: 1120px;
-      --radius-sm: 20px;
-      --radius-md: 32px;
-      --radius-lg: 48px;
+      /* Flexible radius scale — pick by element size, not one-size-fits-all */
+      --radius-2: 2px;
+      --radius-4: 4px;
+      --radius-32: 32px;
+      --radius-96: 96px;
       --radius-pill: 999px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --f-display: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -197,7 +199,7 @@
       transform: translate(18px, 18px);
       transition: opacity 0.2s ease, color 0.2s ease;
       padding: 4px 8px;
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-4);
       background: var(--glass);
       border: 1px solid var(--glass-edge);
       backdrop-filter: blur(10px);
@@ -400,7 +402,7 @@
 
     .swatch {
       border: 1px solid var(--glass-edge);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-96);
       min-height: 120px;
       padding: 16px;
       display: flex;
@@ -437,7 +439,7 @@
     .type-row {
       padding: 22px 20px;
       border: 1px solid var(--glass-edge);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-32);
       background: color-mix(in srgb, var(--paper-2) 72%, transparent);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -508,7 +510,7 @@
       flex-direction: column;
       justify-content: flex-end;
       border: 1px solid var(--glass-edge);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-96);
       box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset;
       overflow: hidden;
     }
@@ -521,7 +523,7 @@
       margin-top: 12px;
       min-height: 160px;
       padding: 24px;
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-96);
       border: 1px solid var(--glass-edge);
       background: var(--glass);
       backdrop-filter: blur(22px) saturate(1.25);
@@ -561,7 +563,7 @@
 
     .motion-tile {
       border: 1px solid var(--glass-edge);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-32);
       background: color-mix(in srgb, var(--paper-2) 85%, transparent);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -589,7 +591,7 @@
 
     .specimen {
       border: 1px solid var(--glass-edge);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-96);
       padding: 20px;
       background: color-mix(in srgb, var(--paper-2) 55%, transparent);
       backdrop-filter: blur(16px) saturate(1.15);
@@ -610,7 +612,7 @@
       gap: 16px;
       padding: 14px 16px;
       border: 1px solid var(--glass-edge);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-32);
       background: var(--glass);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -639,7 +641,7 @@
       padding: 18px 16px;
       margin-top: 8px;
       border: 1px solid var(--glass-edge);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-32);
       background: color-mix(in srgb, var(--paper) 70%, transparent);
       text-decoration: none;
       color: inherit;
@@ -694,7 +696,7 @@
       display: flex;
       justify-content: space-between;
       border: 1px solid var(--glass-edge);
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-4);
       padding: 12px 14px;
       margin-bottom: 16px;
       color: var(--ink-soft);
@@ -705,7 +707,7 @@
       margin-top: 48px;
       padding: 20px 22px;
       border: 1px solid var(--glass-edge);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-32);
       background: var(--glass);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
@@ -720,6 +722,33 @@
       color: var(--ink-soft);
       font-size: 13px;
     }
+
+    .radius-scale {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .radius-scale { grid-template-columns: 1fr 1fr; }
+    }
+
+    .radius-chip {
+      border: 1px solid var(--glass-edge);
+      background: var(--tonal-2);
+      min-height: 88px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+    }
+
+    .radius-chip.r2 { border-radius: var(--radius-2); }
+    .radius-chip.r4 { border-radius: var(--radius-4); }
+    .radius-chip.r32 { border-radius: var(--radius-32); }
+    .radius-chip.r96 { border-radius: var(--radius-96); }
   </style>
 </head>
 <body>
@@ -837,6 +866,13 @@
             <div class="space-bar" style="width:100%"></div>
           </div>
         </div>
+        <p class="mono soft reveal" style="margin-top:40px;margin-bottom:12px">Radius scale</p>
+        <div class="radius-scale">
+          <div class="radius-chip r2 reveal" data-cursor="surface" data-cursor-label="2px"><span class="mono">2</span><span class="mono soft">tight</span></div>
+          <div class="radius-chip r4 reveal reveal-d1" data-cursor="surface" data-cursor-label="4px"><span class="mono">4</span><span class="mono soft">meta</span></div>
+          <div class="radius-chip r32 reveal reveal-d2" data-cursor="surface" data-cursor-label="32px"><span class="mono">32</span><span class="mono soft">blocks</span></div>
+          <div class="radius-chip r96 reveal reveal-d3" data-cursor="surface" data-cursor-label="96px"><span class="mono">96</span><span class="mono soft">surfaces</span></div>
+        </div>
       </section>
 
       <section class="band" id="materials">
@@ -847,7 +883,8 @@
         <h2 class="display reveal" data-cursor="difference" data-cursor-label="Subtract">Surfaces, not shadows.</h2>
         <p class="prose reveal reveal-d1" data-cursor="lens" data-cursor-label="Lens">
           Material-like tonal steps for elevation. Apple-like glass for floating chrome only —
-          blur + hairline + soft fill. Avoid frosting every block. Corners are generous: 20 / 32 / 48px.
+          blur + hairline + soft fill. Avoid frosting every block.
+          Radius scale is flexible: <span class="mono" style="color:var(--ink)">2 · 4 · 32 · 96 · pill</span> — small chrome uses 2/4, mid blocks 32, large surfaces 96.
         </p>
         <div class="mat-grid">
           <div class="tonal-panel t1 reveal" data-cursor="surface" data-cursor-label="Surface"><span class="mono" data-cursor="lens" data-cursor-label="Lens">Tonal 1</span></div>
