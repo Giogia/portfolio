@@ -302,15 +302,15 @@
     }
     .prose + .prose { margin-top: 12px; }
 
-    /* Sticky scroll settle — stronger appear + stick */
+    /* Scroll settle — light blur */
     .reveal {
       opacity: 0;
-      transform: translateY(56px) scale(0.97);
-      filter: blur(4px);
+      transform: translateY(28px) scale(0.99);
+      filter: blur(1.5px);
       transition:
-        opacity 1s var(--ease),
-        transform 1.15s var(--ease),
-        filter 1s var(--ease);
+        opacity 0.75s var(--ease),
+        transform 0.85s var(--ease),
+        filter 0.75s var(--ease);
       will-change: transform, opacity, filter;
     }
     .reveal.in {
@@ -318,21 +318,10 @@
       transform: none;
       filter: none;
     }
-    .reveal-d1 { transition-delay: 0.1s; }
-    .reveal-d2 { transition-delay: 0.2s; }
-    .reveal-d3 { transition-delay: 0.3s; }
-    .reveal-d4 { transition-delay: 0.4s; }
-
-    .sticky-block {
-      position: sticky;
-      top: 88px;
-      z-index: 5;
-      padding: 16px 0 24px;
-      margin-bottom: 8px;
-      background: color-mix(in srgb, var(--paper) 92%, transparent);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
+    .reveal-d1 { transition-delay: 0.08s; }
+    .reveal-d2 { transition-delay: 0.16s; }
+    .reveal-d3 { transition-delay: 0.24s; }
+    .reveal-d4 { transition-delay: 0.32s; }
 
     /* Color — flatter, less round, more pad */
     .swatch-grid {
@@ -554,26 +543,24 @@
       100% { opacity: 0; transform: scale(1.08); }
     }
 
-    /* Components — flat, more pad */
-    .comp-stack { margin-top: 40px; display: grid; gap: 8px; }
+    /* Components — card specimens */
+    .comp-stack { margin-top: 40px; display: grid; gap: 20px; }
     .specimen {
-      border: 0;
-      border-top: 1px solid var(--line);
-      border-radius: 0;
-      padding: 32px 0 16px;
-      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-16);
+      padding: 28px;
+      background: var(--paper-2);
     }
-    .specimen:first-child { border-top: 0; padding-top: 8px; }
 
     .fake-nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      padding: 18px 0;
-      border: 0;
-      border-bottom: 1px solid var(--line);
-      background: transparent;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-8);
+      background: var(--paper);
     }
     .fake-nav .links { display: flex; gap: 20px; flex-wrap: wrap; }
     .fake-nav a {
@@ -589,7 +576,7 @@
       grid-template-columns: 72px 1fr auto;
       gap: 16px;
       align-items: baseline;
-      padding: 24px 0;
+      padding: 18px 4px;
       border: 0;
       border-bottom: 1px solid var(--line);
       background: transparent;
@@ -597,6 +584,7 @@
       color: inherit;
       transition: padding 0.35s var(--ease);
     }
+    .work-row:last-child { border-bottom: 0; }
     .work-row:hover { padding-left: 12px; }
     .work-row .title {
       font-size: clamp(22px, 3vw, 32px);
@@ -659,8 +647,8 @@
       <button type="button" id="themeDark" aria-pressed="false" data-cursor="chip">Dark</button>
     </div>
     <div class="seg cursor-seg" role="group" aria-label="Custom cursor">
-      <button type="button" id="cursorOff" aria-pressed="false" data-cursor="chip">Off</button>
-      <button type="button" id="cursorOn" aria-pressed="true" data-cursor="chip">On</button>
+      <button type="button" id="cursorOn" aria-pressed="true" data-cursor="chip">Cursor on</button>
+      <button type="button" id="cursorOff" aria-pressed="false" data-cursor="chip">Cursor off</button>
     </div>
   </div>
 
@@ -676,7 +664,7 @@
       </header>
 
       <section class="band" id="principles">
-        <div class="band-label mono sticky-block reveal">
+        <div class="band-label mono reveal">
           <span>(01) — Principles</span>
           <span>Role fit</span>
         </div>
@@ -692,7 +680,7 @@
       </section>
 
       <section class="band" id="color">
-        <div class="band-label mono sticky-block reveal">
+        <div class="band-label mono reveal">
           <span>(02) — Color</span>
           <span>Light / dark</span>
         </div>
@@ -712,7 +700,7 @@
       </section>
 
       <section class="band" id="type">
-        <div class="band-label mono sticky-block reveal">
+        <div class="band-label mono reveal">
           <span>(03) — Typography</span>
           <span>Space Grotesk · Mono</span>
         </div>
@@ -738,7 +726,7 @@
       </section>
 
       <section class="band" id="space">
-        <div class="band-label mono sticky-block reveal">
+        <div class="band-label mono reveal">
           <span>(04) — Space</span>
           <span>Rhythm</span>
         </div>
@@ -764,7 +752,7 @@
       </section>
 
       <section class="band" id="materials">
-        <div class="band-label mono sticky-block reveal">
+        <div class="band-label mono reveal">
           <span>(05) — Materials</span>
           <span>Tonal · Glass</span>
         </div>
@@ -787,7 +775,7 @@
       </section>
 
       <section class="band" id="motion">
-        <div class="band-label mono sticky-block reveal">
+        <div class="band-label mono reveal">
           <span>(06) — Motion</span>
           <span>Hover · Loop</span>
         </div>
@@ -814,7 +802,7 @@
       </section>
 
       <section class="band" id="secondary">
-        <div class="band-label mono sticky-block reveal">
+        <div class="band-label mono reveal">
           <span>(07) — Cursor modes</span>
           <span>Desktop only</span>
         </div>
@@ -826,7 +814,7 @@
       </section>
 
       <section class="band" id="components">
-        <div class="band-label mono sticky-block reveal">
+        <div class="band-label mono reveal">
           <span>(08) — Starter components</span>
           <span>New portfolio shells</span>
         </div>
