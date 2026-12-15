@@ -82,6 +82,7 @@
       body.has-cursor button { cursor: auto; }
       .cursor-dot, .cursor-ring { display: none !important; }
       .cursor-seg { display: none !important; }
+      #secondary { display: none !important; }
     }
 
     /* —— Glass chrome —— */
@@ -301,15 +302,15 @@
     }
     .prose + .prose { margin-top: 12px; }
 
-    /* Sticky scroll settle */
+    /* Sticky scroll settle — stronger appear + stick */
     .reveal {
       opacity: 0;
-      transform: translateY(36px) scale(0.985);
-      filter: blur(2px);
+      transform: translateY(56px) scale(0.97);
+      filter: blur(4px);
       transition:
-        opacity 0.85s var(--ease),
-        transform 0.95s var(--ease),
-        filter 0.85s var(--ease);
+        opacity 1s var(--ease),
+        transform 1.15s var(--ease),
+        filter 1s var(--ease);
       will-change: transform, opacity, filter;
     }
     .reveal.in {
@@ -317,19 +318,20 @@
       transform: none;
       filter: none;
     }
-    .reveal-d1 { transition-delay: 0.08s; }
-    .reveal-d2 { transition-delay: 0.16s; }
-    .reveal-d3 { transition-delay: 0.24s; }
-    .reveal-d4 { transition-delay: 0.32s; }
+    .reveal-d1 { transition-delay: 0.1s; }
+    .reveal-d2 { transition-delay: 0.2s; }
+    .reveal-d3 { transition-delay: 0.3s; }
+    .reveal-d4 { transition-delay: 0.4s; }
 
     .sticky-block {
       position: sticky;
-      top: 96px;
-      z-index: 2;
-      padding: 12px 0 20px;
-      background: color-mix(in srgb, var(--paper) 88%, transparent);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      top: 88px;
+      z-index: 5;
+      padding: 16px 0 24px;
+      margin-bottom: 8px;
+      background: color-mix(in srgb, var(--paper) 92%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
 
     /* Color — flatter, less round, more pad */
@@ -562,7 +564,6 @@
       background: transparent;
     }
     .specimen:first-child { border-top: 0; padding-top: 8px; }
-    .specimen-label { margin-bottom: 18px; color: var(--ink-soft); }
 
     .fake-nav {
       display: flex;
@@ -632,16 +633,6 @@
       margin-bottom: 18px;
       color: var(--ink-soft);
       background: transparent;
-    }
-
-    .note {
-      margin-top: 48px;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      color: var(--ink-soft);
-      max-width: 40em;
-      font-size: 15px;
     }
 
     .ds-footer {
@@ -829,13 +820,9 @@
         </div>
         <h2 class="display reveal" data-cursor="difference">Reactive cursor.</h2>
         <p class="prose reveal reveal-d1" data-cursor="lens">
-          On by default on desktop. Remaps per specimen — lens on small type, difference on titles
-          and wide surfaces, pill morph on buttons, slit on work rows. Hidden on touch devices.
+          On by default on desktop. Remaps as you move across type, titles, surfaces, buttons, and rows.
+          Hidden on touch devices — this section does not appear on mobile.
         </p>
-        <div class="note reveal reveal-d2" data-cursor="surface">
-          <strong style="color:var(--ink);font-weight:500">Live:</strong>
-          lens · subtract · surface · action · link · row · chip · magnetic CTAs · interactive pulse.
-        </div>
       </section>
 
       <section class="band" id="components">
@@ -850,7 +837,6 @@
 
         <div class="comp-stack">
           <div class="specimen reveal" data-cursor="surface">
-            <p class="mono specimen-label" data-cursor="lens">Topnav</p>
             <div class="fake-nav" data-cursor="surface">
               <strong style="letter-spacing:-0.02em" data-cursor="difference">Giovanni Tommasi</strong>
               <div class="links">
@@ -864,7 +850,6 @@
           </div>
 
           <div class="specimen reveal" data-cursor="surface">
-            <p class="mono specimen-label" data-cursor="lens">Section head</p>
             <div class="section-head-demo mono" data-cursor="lens">
               <span>(02) — Selected</span>
               <span>/02</span>
@@ -875,7 +860,6 @@
           </div>
 
           <div class="specimen reveal" data-cursor="surface">
-            <p class="mono specimen-label" data-cursor="lens">Work row</p>
             <a class="work-row" href="#" data-cursor="row">
               <span class="mono soft">2026</span>
               <span class="title">Fankee — Website</span>
@@ -889,7 +873,6 @@
           </div>
 
           <div class="specimen reveal" data-cursor="surface">
-            <p class="mono specimen-label" data-cursor="lens">Buttons</p>
             <div class="cta-row">
               <a class="btn interactive-pulse" href="#" data-cursor="action" data-magnetic>View work</a>
               <a class="btn ghost interactive-pulse" href="#" data-cursor="action" data-magnetic>Get in touch</a>
@@ -1011,7 +994,7 @@
           entries.forEach(function (entry) {
             if (entry.isIntersecting) entry.target.classList.add('in');
           });
-        }, { threshold: 0.14, rootMargin: '0px 0px -10% 0px' });
+        }, { threshold: 0.08, rootMargin: '0px 0px -18% 0px' });
         document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
       } else {
         document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
