@@ -24,23 +24,27 @@
       --focus: #141414;
       --gutter: clamp(20px, 4vw, 64px);
       --maxw: 1120px;
+      --radius-sm: 14px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --radius-pill: 999px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --f-display: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
       --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
     }
 
     [data-theme="dark"] {
-      --paper: #161616;
-      --paper-2: #1f1f1f;
+      --paper: #0a0a0a;
+      --paper-2: #121212;
       --ink: #f3f0e8;
       --ink-soft: rgba(243, 240, 232, 0.58);
       --line: rgba(243, 240, 232, 0.12);
       --line-strong: rgba(243, 240, 232, 0.28);
-      --glass: rgba(22, 22, 22, 0.62);
-      --glass-edge: rgba(243, 240, 232, 0.16);
-      --tonal-1: #1f1f1f;
-      --tonal-2: #2a2a2a;
-      --tonal-3: #363636;
+      --glass: rgba(10, 10, 10, 0.72);
+      --glass-edge: rgba(243, 240, 232, 0.14);
+      --tonal-1: #121212;
+      --tonal-2: #1a1a1a;
+      --tonal-3: #242424;
       --focus: #f3f0e8;
     }
 
@@ -276,18 +280,22 @@
     }
 
     .swatch {
-      border: 1px solid var(--line);
+      border: 1px solid var(--glass-edge);
+      border-radius: var(--radius-md);
       min-height: 120px;
-      padding: 14px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.35s var(--ease), border-color 0.25s ease;
+      overflow: hidden;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+      transition: transform 0.35s var(--ease), border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .swatch:hover {
       transform: translateY(-2px);
       border-color: var(--line-strong);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1) inset;
     }
 
     .swatch .name {
@@ -308,11 +316,15 @@
     .type-stack { margin-top: 36px; display: grid; gap: 28px; }
 
     .type-row {
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--line);
+      padding: 22px 20px;
+      border: 1px solid var(--glass-edge);
+      border-radius: var(--radius-md);
+      background: color-mix(in srgb, var(--paper-2) 72%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
 
-    .type-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .type-row + .type-row { margin-top: 12px; }
 
     .type-sample-display {
       font-size: clamp(40px, 7vw, 80px);
@@ -344,7 +356,7 @@
     .space-bar {
       height: 12px;
       background: var(--tonal-2);
-      border-radius: 2px;
+      border-radius: var(--radius-pill);
     }
 
     .space-meta {
@@ -376,7 +388,10 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      border: 1px solid var(--line);
+      border: 1px solid var(--glass-edge);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+      overflow: hidden;
     }
 
     .tonal-panel.t1 { background: var(--tonal-1); }
@@ -387,11 +402,12 @@
       margin-top: 12px;
       min-height: 160px;
       padding: 24px;
-      border-radius: 20px;
+      border-radius: var(--radius-lg);
       border: 1px solid var(--glass-edge);
       background: var(--glass);
       backdrop-filter: blur(22px) saturate(1.25);
       -webkit-backdrop-filter: blur(22px) saturate(1.25);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -425,12 +441,17 @@
     }
 
     .motion-tile {
-      border: 1px solid var(--line);
-      background: var(--paper-2);
+      border: 1px solid var(--glass-edge);
+      border-radius: var(--radius-md);
+      background: color-mix(in srgb, var(--paper-2) 85%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset;
       min-height: 120px;
       padding: 18px;
       display: flex;
       align-items: flex-end;
+      overflow: hidden;
       transition: transform 0.4s var(--ease), background 0.3s ease, border-color 0.3s ease;
     }
 
@@ -448,8 +469,14 @@
     }
 
     .specimen {
-      border-top: 1px solid var(--line);
-      padding-top: 20px;
+      border: 1px solid var(--glass-edge);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      background: color-mix(in srgb, var(--paper-2) 55%, transparent);
+      backdrop-filter: blur(16px) saturate(1.15);
+      -webkit-backdrop-filter: blur(16px) saturate(1.15);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07) inset;
+      overflow: hidden;
     }
 
     .specimen-label {
@@ -462,8 +489,12 @@
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--line);
+      padding: 14px 16px;
+      border: 1px solid var(--glass-edge);
+      border-radius: var(--radius-md);
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
 
     .fake-nav .links {
@@ -486,16 +517,21 @@
       grid-template-columns: 72px 1fr auto;
       gap: 16px;
       align-items: baseline;
-      padding: 22px 0;
-      border-bottom: 1px solid var(--line);
+      padding: 18px 16px;
+      margin-top: 8px;
+      border: 1px solid var(--glass-edge);
+      border-radius: var(--radius-md);
+      background: color-mix(in srgb, var(--paper) 70%, transparent);
       text-decoration: none;
       color: inherit;
-      transition: padding 0.35s var(--ease), background 0.3s ease;
+      transition: padding 0.35s var(--ease), background 0.3s ease, border-color 0.25s ease, transform 0.35s var(--ease);
     }
 
     .work-row:hover {
-      padding-left: 12px;
-      background: linear-gradient(90deg, var(--paper-2), transparent 60%);
+      padding-left: 22px;
+      border-color: var(--line-strong);
+      background: var(--paper-2);
+      transform: translateY(-1px);
     }
 
     .work-row .title {
@@ -518,7 +554,7 @@
       font-family: var(--f-display);
       font-size: 14px;
       padding: 12px 20px;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       text-decoration: none;
       transition: transform 0.3s var(--ease), background 0.25s ease, color 0.25s ease;
     }
@@ -538,16 +574,23 @@
     .section-head-demo {
       display: flex;
       justify-content: space-between;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 12px;
+      border: 1px solid var(--glass-edge);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
       margin-bottom: 16px;
       color: var(--ink-soft);
+      background: color-mix(in srgb, var(--paper-2) 65%, transparent);
     }
 
     .note {
       margin-top: 48px;
-      padding: 20px;
-      border: 1px dashed var(--line-strong);
+      padding: 20px 22px;
+      border: 1px solid var(--glass-edge);
+      border-radius: var(--radius-md);
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset;
       color: var(--ink-soft);
       max-width: 40em;
       font-size: 15px;
@@ -611,8 +654,8 @@
         </div>
         <h2 class="display reveal">Warm paper.<br />Very dark gray.</h2>
         <p class="prose reveal reveal-d1">
-          Slight warmth beats pure #fff. Dark mode is charcoal, not pure black —
-          closer to device UI materials than a “neon night” theme.
+          Slight warmth beats pure #fff. Dark mode sits near black (`#0a0a0a`) —
+          deeper than mid charcoal, still with soft tonal steps above it.
         </p>
         <div class="swatch-grid">
           <div class="swatch paper reveal"><span class="name">Paper</span><span class="name">--paper</span></div>
