@@ -24,9 +24,9 @@
       --focus: #141414;
       --gutter: clamp(20px, 4vw, 64px);
       --maxw: 1120px;
-      --radius-sm: 14px;
-      --radius-md: 20px;
-      --radius-lg: 28px;
+      --radius-sm: 2px;
+      --radius-md: 4px;
+      --radius-lg: 8px;
       --radius-pill: 999px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --f-display: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -145,14 +145,14 @@
 
     /* —— Cursor —— */
     .cursor-dot,
-    .cursor-ring {
+    .cursor-ring,
+    .cursor-label {
       position: fixed;
       top: 0;
       left: 0;
       pointer-events: none;
       z-index: 100;
       opacity: 0;
-      transition: opacity 0.2s ease, width 0.2s var(--ease), height 0.2s var(--ease), background 0.2s ease;
     }
 
     body.has-cursor .cursor-dot,
@@ -161,24 +161,143 @@
     }
 
     .cursor-dot {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       background: var(--ink);
       transform: translate(-50%, -50%);
+      transition: width 0.28s var(--ease), height 0.28s var(--ease), background 0.25s ease, opacity 0.2s ease, border-radius 0.28s var(--ease);
     }
 
     .cursor-ring {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       border: 1px solid var(--ink);
+      background: transparent;
       transform: translate(-50%, -50%);
+      transition:
+        width 0.32s var(--ease),
+        height 0.32s var(--ease),
+        border-radius 0.32s var(--ease),
+        border-color 0.25s ease,
+        background 0.25s ease,
+        backdrop-filter 0.25s ease,
+        opacity 0.2s ease,
+        mix-blend-mode 0.01s linear;
     }
 
-    body.has-cursor.is-hover .cursor-ring {
-      width: 52px;
-      height: 52px;
+    .cursor-label {
+      font-family: var(--f-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+      transform: translate(18px, 18px);
+      transition: opacity 0.2s ease, color 0.2s ease;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--glass);
+      border: 1px solid var(--glass-edge);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    body.has-cursor.has-label .cursor-label {
+      opacity: 1;
+    }
+
+    /* Lens — small / meta text */
+    body.has-cursor.cursor-lens .cursor-dot { opacity: 0; }
+    body.has-cursor.cursor-lens .cursor-ring {
+      width: 108px;
+      height: 108px;
+      border-width: 1.5px;
+      background: color-mix(in srgb, var(--paper) 18%, transparent);
+      backdrop-filter: contrast(1.15) saturate(1.2) brightness(1.06);
+      -webkit-backdrop-filter: contrast(1.15) saturate(1.2) brightness(1.06);
+      box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--ink) 20%, transparent),
+        inset 0 0 0 1px color-mix(in srgb, var(--paper) 35%, transparent);
+    }
+
+    /* Difference / subtract — titles, images, wide surfaces */
+    body.has-cursor.cursor-difference .cursor-dot,
+    body.has-cursor.cursor-difference .cursor-ring {
+      mix-blend-mode: difference;
+      border-color: #fff;
+      background: #fff;
+    }
+    body.has-cursor.cursor-difference .cursor-dot {
+      width: 8px;
+      height: 8px;
+      background: #fff;
+    }
+    body.has-cursor.cursor-difference .cursor-ring {
+      width: 72px;
+      height: 72px;
+      background: transparent;
+      border-width: 2px;
+    }
+    body.has-cursor.cursor-difference .cursor-label {
+      mix-blend-mode: difference;
+      color: #fff;
+      background: transparent;
+      border-color: #fff;
+    }
+
+    /* Surface — large soft subtract over panels/swatches */
+    body.has-cursor.cursor-surface .cursor-dot { opacity: 0; }
+    body.has-cursor.cursor-surface .cursor-ring {
+      width: 140px;
+      height: 140px;
+      mix-blend-mode: difference;
+      border-color: #fff;
+      border-width: 1px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Action — morph into pill over CTAs */
+    body.has-cursor.cursor-action .cursor-dot { opacity: 0; }
+    body.has-cursor.cursor-action .cursor-ring {
+      width: 96px;
+      height: 40px;
+      border-radius: var(--radius-pill);
+      background: var(--ink);
+      border-color: var(--ink);
+      mix-blend-mode: difference;
+    }
+
+    /* Link — tight expand */
+    body.has-cursor.cursor-link .cursor-ring {
+      width: 48px;
+      height: 48px;
+      background: color-mix(in srgb, var(--ink) 8%, transparent);
+    }
+    body.has-cursor.cursor-link .cursor-dot {
+      width: 4px;
+      height: 4px;
+    }
+
+    /* Row — horizontal slit over work rows */
+    body.has-cursor.cursor-row .cursor-dot { opacity: 0; }
+    body.has-cursor.cursor-row .cursor-ring {
+      width: 160px;
+      height: 3px;
+      border-radius: var(--radius-pill);
+      border: 0;
+      background: var(--ink);
+      mix-blend-mode: difference;
+    }
+
+    /* Chip — compact over segmented controls */
+    body.has-cursor.cursor-chip .cursor-dot { opacity: 0; }
+    body.has-cursor.cursor-chip .cursor-ring {
+      width: 28px;
+      height: 28px;
+      border-width: 2px;
+      background: color-mix(in srgb, var(--ink) 12%, transparent);
     }
 
     /* —— Layout —— */
@@ -606,16 +725,17 @@
 <body>
   <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <div class="cursor-label" id="cursorLabel" aria-hidden="true"></div>
 
   <div class="glass-bar" role="toolbar" aria-label="Design system controls">
     <span class="mark">System</span>
     <div class="seg" role="group" aria-label="Color theme">
-      <button type="button" id="themeLight" aria-pressed="true">Light</button>
-      <button type="button" id="themeDark" aria-pressed="false">Dark</button>
+      <button type="button" id="themeLight" aria-pressed="true" data-cursor="chip" data-cursor-label="Chip">Light</button>
+      <button type="button" id="themeDark" aria-pressed="false" data-cursor="chip" data-cursor-label="Chip">Dark</button>
     </div>
     <div class="seg" role="group" aria-label="Custom cursor">
-      <button type="button" id="cursorOff" aria-pressed="true">Cursor off</button>
-      <button type="button" id="cursorOn" aria-pressed="false">Cursor on</button>
+      <button type="button" id="cursorOff" aria-pressed="true" data-cursor="chip" data-cursor-label="Chip">Cursor off</button>
+      <button type="button" id="cursorOn" aria-pressed="false" data-cursor="chip" data-cursor-label="Chip">Cursor on</button>
     </div>
   </div>
 
@@ -623,8 +743,8 @@
     <div class="wrap">
       <header class="band">
         <p class="mono mast-kicker reveal">Portfolio · Working identity</p>
-        <h1 class="mast-title reveal reveal-d1">Design<br />system.</h1>
-        <p class="mast-lead reveal reveal-d2">
+        <h1 class="mast-title reveal reveal-d1" data-cursor="difference" data-cursor-label="Subtract">Design<br />system.</h1>
+        <p class="mast-lead reveal reveal-d2" data-cursor="lens" data-cursor-label="Lens">
           Foundations for a designer / product / software engineer portfolio —
           warm paper, near-black ink, restrained glass, and motion that earns its place.
           Detached preview; link from the site later.
@@ -636,12 +756,12 @@
           <span>(01) — Principles</span>
           <span>Role fit</span>
         </div>
-        <h2 class="display reveal">Editorial product craft.</h2>
-        <p class="prose reveal reveal-d1">
+        <h2 class="display reveal" data-cursor="difference" data-cursor-label="Subtract">Editorial product craft.</h2>
+        <p class="prose reveal reveal-d1" data-cursor="lens" data-cursor-label="Lens">
           Name and work lead. Type carries hierarchy. Color stays nearly monochrome —
           warm paper white and very dark gray — so product imagery can be the only chroma.
         </p>
-        <p class="prose reveal reveal-d2">
+        <p class="prose reveal reveal-d2" data-cursor="lens" data-cursor-label="Lens">
           Materials borrow from Apple glass and Material tonal surfaces: blur for floating chrome,
           stepped fills for elevation. No purple glow, no card soup, no decorative shader hero.
         </p>
@@ -652,18 +772,18 @@
           <span>(02) — Color</span>
           <span>Light / dark</span>
         </div>
-        <h2 class="display reveal">Warm paper.<br />Very dark gray.</h2>
-        <p class="prose reveal reveal-d1">
+        <h2 class="display reveal" data-cursor="difference" data-cursor-label="Subtract">Warm paper.<br />Very dark gray.</h2>
+        <p class="prose reveal reveal-d1" data-cursor="lens" data-cursor-label="Lens">
           Slight warmth beats pure #fff. Dark mode sits near black (`#0a0a0a`) —
           deeper than mid charcoal, still with soft tonal steps above it.
         </p>
         <div class="swatch-grid">
-          <div class="swatch paper reveal"><span class="name">Paper</span><span class="name">--paper</span></div>
-          <div class="swatch paper-2 reveal reveal-d1"><span class="name">Paper 2</span><span class="name">--paper-2</span></div>
-          <div class="swatch ink reveal reveal-d2"><span class="name">Ink</span><span class="name">--ink</span></div>
-          <div class="swatch tonal-1 reveal reveal-d1"><span class="name">Tonal 1</span><span class="name">--tonal-1</span></div>
-          <div class="swatch tonal-2 reveal reveal-d2"><span class="name">Tonal 2</span><span class="name">--tonal-2</span></div>
-          <div class="swatch tonal-3 reveal reveal-d3"><span class="name">Tonal 3</span><span class="name">--tonal-3</span></div>
+          <div class="swatch paper reveal" data-cursor="surface" data-cursor-label="Surface"><span class="name">Paper</span><span class="name">--paper</span></div>
+          <div class="swatch paper-2 reveal reveal-d1" data-cursor="surface" data-cursor-label="Surface"><span class="name">Paper 2</span><span class="name">--paper-2</span></div>
+          <div class="swatch ink reveal reveal-d2" data-cursor="surface" data-cursor-label="Surface"><span class="name">Ink</span><span class="name">--ink</span></div>
+          <div class="swatch tonal-1 reveal reveal-d1" data-cursor="surface" data-cursor-label="Surface"><span class="name">Tonal 1</span><span class="name">--tonal-1</span></div>
+          <div class="swatch tonal-2 reveal reveal-d2" data-cursor="surface" data-cursor-label="Surface"><span class="name">Tonal 2</span><span class="name">--tonal-2</span></div>
+          <div class="swatch tonal-3 reveal reveal-d3" data-cursor="surface" data-cursor-label="Surface"><span class="name">Tonal 3</span><span class="name">--tonal-3</span></div>
         </div>
       </section>
 
@@ -672,23 +792,23 @@
           <span>(03) — Typography</span>
           <span>Space Grotesk · Mono</span>
         </div>
-        <h2 class="display reveal">One display face.</h2>
-        <p class="prose reveal reveal-d1">
+        <h2 class="display reveal" data-cursor="difference" data-cursor-label="Subtract">One display face.</h2>
+        <p class="prose reveal reveal-d1" data-cursor="lens" data-cursor-label="Lens">
           Space Grotesk for brand and UI. JetBrains Mono for indexes and meta.
           No Inter — keep the voice intentional.
         </p>
         <div class="type-stack">
-          <div class="type-row reveal">
-            <p class="mono soft" style="margin-bottom:12px">Display</p>
-            <p class="type-sample-display">Giovanni Tommasi</p>
+          <div class="type-row reveal" data-cursor="surface" data-cursor-label="Type block">
+            <p class="mono soft" style="margin-bottom:12px" data-cursor="lens" data-cursor-label="Lens">Display</p>
+            <p class="type-sample-display" data-cursor="difference" data-cursor-label="Subtract">Giovanni Tommasi</p>
           </div>
-          <div class="type-row reveal reveal-d1">
-            <p class="mono soft" style="margin-bottom:12px">Body</p>
-            <p class="type-sample-body">Product and design-minded engineering — shipping media-heavy experiences end to end.</p>
+          <div class="type-row reveal reveal-d1" data-cursor="surface" data-cursor-label="Type block">
+            <p class="mono soft" style="margin-bottom:12px" data-cursor="lens" data-cursor-label="Lens">Body</p>
+            <p class="type-sample-body" data-cursor="lens" data-cursor-label="Lens">Product and design-minded engineering — shipping media-heavy experiences end to end.</p>
           </div>
-          <div class="type-row reveal reveal-d2">
-            <p class="mono soft" style="margin-bottom:12px">Mono / meta</p>
-            <p class="type-sample-mono">Interactive · 2026 · Open ↗</p>
+          <div class="type-row reveal reveal-d2" data-cursor="surface" data-cursor-label="Type block">
+            <p class="mono soft" style="margin-bottom:12px" data-cursor="lens" data-cursor-label="Lens">Mono / meta</p>
+            <p class="type-sample-mono" data-cursor="lens" data-cursor-label="Lens">Interactive · 2026 · Open ↗</p>
           </div>
         </div>
       </section>
@@ -698,8 +818,8 @@
           <span>(04) — Space</span>
           <span>Rhythm</span>
         </div>
-        <h2 class="display reveal">Wide breath.</h2>
-        <p class="prose reveal reveal-d1">
+        <h2 class="display reveal" data-cursor="difference" data-cursor-label="Subtract">Wide breath.</h2>
+        <p class="prose reveal reveal-d1" data-cursor="lens" data-cursor-label="Lens">
           Editorial portfolios win on margin. Section padding tracks viewport height;
           content max-width stays readable while imagery can go full-bleed later.
         </p>
@@ -724,19 +844,19 @@
           <span>(05) — Materials</span>
           <span>Tonal · Glass</span>
         </div>
-        <h2 class="display reveal">Surfaces, not shadows.</h2>
-        <p class="prose reveal reveal-d1">
+        <h2 class="display reveal" data-cursor="difference" data-cursor-label="Subtract">Surfaces, not shadows.</h2>
+        <p class="prose reveal reveal-d1" data-cursor="lens" data-cursor-label="Lens">
           Material-like tonal steps for elevation. Apple-like glass for floating chrome only —
-          blur + hairline + soft fill. Avoid frosting every block.
+          blur + hairline + soft fill. Avoid frosting every block. Corners stay tight: 2 / 4 / 8px.
         </p>
         <div class="mat-grid">
-          <div class="tonal-panel t1 reveal"><span class="mono">Tonal 1</span></div>
-          <div class="tonal-panel t2 reveal reveal-d1"><span class="mono">Tonal 2</span></div>
-          <div class="tonal-panel t3 reveal reveal-d2"><span class="mono">Tonal 3</span></div>
+          <div class="tonal-panel t1 reveal" data-cursor="surface" data-cursor-label="Surface"><span class="mono" data-cursor="lens" data-cursor-label="Lens">Tonal 1</span></div>
+          <div class="tonal-panel t2 reveal reveal-d1" data-cursor="surface" data-cursor-label="Surface"><span class="mono" data-cursor="lens" data-cursor-label="Lens">Tonal 2</span></div>
+          <div class="tonal-panel t3 reveal reveal-d2" data-cursor="surface" data-cursor-label="Surface"><span class="mono" data-cursor="lens" data-cursor-label="Lens">Tonal 3</span></div>
         </div>
-        <div class="glass-panel reveal reveal-d2">
-          <span class="mono soft">Glass panel</span>
-          <span style="font-size:22px;letter-spacing:-0.02em;font-weight:500;max-width:16em">
+        <div class="glass-panel reveal reveal-d2" data-cursor="surface" data-cursor-label="Glass">
+          <span class="mono soft" data-cursor="lens" data-cursor-label="Lens">Glass panel</span>
+          <span style="font-size:22px;letter-spacing:-0.02em;font-weight:500;max-width:16em" data-cursor="difference" data-cursor-label="Subtract">
             Use for floating bars and overlays — the control bar at the top of this page is the real example.
           </span>
         </div>
@@ -747,33 +867,36 @@
           <span>(06) — Motion</span>
           <span>Appear · Hover</span>
         </div>
-        <h2 class="display reveal">Earn every move.</h2>
-        <p class="prose reveal reveal-d1">
+        <h2 class="display reveal" data-cursor="difference" data-cursor-label="Subtract">Earn every move.</h2>
+        <p class="prose reveal reveal-d1" data-cursor="lens" data-cursor-label="Lens">
           Scroll reveals and light hover lifts. Respect reduced motion.
           Good fit for product/design roles — shows craft without toy energy.
         </p>
         <div class="motion-row">
-          <div class="motion-tile reveal"><span class="mono">Hover lift</span></div>
-          <div class="motion-tile reveal reveal-d1"><span class="mono">Tonal shift</span></div>
-          <div class="motion-tile reveal reveal-d2"><span class="mono">Hairline edge</span></div>
+          <div class="motion-tile reveal" data-cursor="surface" data-cursor-label="Surface"><span class="mono" data-cursor="lens" data-cursor-label="Lens">Hover lift</span></div>
+          <div class="motion-tile reveal reveal-d1" data-cursor="surface" data-cursor-label="Surface"><span class="mono" data-cursor="lens" data-cursor-label="Lens">Tonal shift</span></div>
+          <div class="motion-tile reveal reveal-d2" data-cursor="surface" data-cursor-label="Surface"><span class="mono" data-cursor="lens" data-cursor-label="Lens">Hairline edge</span></div>
         </div>
       </section>
 
       <section class="band" id="secondary">
         <div class="band-label mono reveal">
-          <span>(07) — Secondary</span>
-          <span>Decide with the toggle</span>
+          <span>(07) — Cursor modes</span>
+          <span>Turn Cursor on ↑</span>
         </div>
-        <h2 class="display reveal">Custom cursor?</h2>
-        <p class="prose reveal reveal-d1">
-          Common on editorial creative sites; optional for a product-engineer hire narrative.
-          Use the glass bar: <strong style="color:var(--ink);font-weight:500">Cursor on</strong> —
-          keep it only if it still feels like you after thirty seconds.
+        <h2 class="display reveal" data-cursor="difference" data-cursor-label="Subtract">Reactive cursor.</h2>
+        <p class="prose reveal reveal-d1" data-cursor="lens" data-cursor-label="Lens">
+          Enable <strong style="color:var(--ink);font-weight:500">Cursor on</strong>, then roam the page.
+          The pointer remaps per specimen — lens on small type, difference on titles and wide surfaces,
+          pill morph on buttons, slit on work rows.
         </p>
-        <div class="note reveal reveal-d2">
-          <strong style="color:var(--ink);font-weight:500">Recommendation:</strong>
-          default off for the public site; on for Studio / case pages if you want a more authored feel.
-          Theme glass bar: yes. Magnetic buttons / glow: no.
+        <div class="note reveal reveal-d2" data-cursor="surface" data-cursor-label="Modes">
+          <strong style="color:var(--ink);font-weight:500">Live now:</strong>
+          lens · subtract/difference · surface · action (pill) · link · row · chip.
+          <br /><br />
+          <strong style="color:var(--ink);font-weight:500">Ideas — say yes/no:</strong>
+          magnetic snap to CTAs · label that spells the component name · crosshair on code blocks ·
+          image “crop frame” on media · trail/afterimage on fast moves · audio-reactive pulse on music pages.
         </div>
       </section>
 
@@ -782,56 +905,56 @@
           <span>(08) — Starter components</span>
           <span>New portfolio shells</span>
         </div>
-        <h2 class="display reveal">What the site needs.</h2>
-        <p class="prose reveal reveal-d1">
+        <h2 class="display reveal" data-cursor="difference" data-cursor-label="Subtract">What the site needs.</h2>
+        <p class="prose reveal reveal-d1" data-cursor="lens" data-cursor-label="Lens">
           Not a dump of today’s markup — the minimum set the redesign will lean on.
         </p>
 
         <div class="comp-stack">
-          <div class="specimen reveal">
-            <p class="mono specimen-label">Topnav</p>
-            <div class="fake-nav">
-              <strong style="letter-spacing:-0.02em">Giovanni Tommasi</strong>
+          <div class="specimen reveal" data-cursor="surface" data-cursor-label="Specimen">
+            <p class="mono specimen-label" data-cursor="lens" data-cursor-label="Lens">Topnav</p>
+            <div class="fake-nav" data-cursor="surface" data-cursor-label="Nav">
+              <strong style="letter-spacing:-0.02em" data-cursor="difference" data-cursor-label="Subtract">Giovanni Tommasi</strong>
               <div class="links">
-                <a href="#" data-hover>Work</a>
-                <a href="#" data-hover>About</a>
-                <a href="#" data-hover>Studio</a>
-                <a href="#" data-hover>System</a>
-                <a href="#" data-hover>Contact</a>
+                <a href="#" data-cursor="link" data-cursor-label="Link">Work</a>
+                <a href="#" data-cursor="link" data-cursor-label="Link">About</a>
+                <a href="#" data-cursor="link" data-cursor-label="Link">Studio</a>
+                <a href="#" data-cursor="link" data-cursor-label="Link">System</a>
+                <a href="#" data-cursor="link" data-cursor-label="Link">Contact</a>
               </div>
             </div>
           </div>
 
-          <div class="specimen reveal">
-            <p class="mono specimen-label">Section head</p>
-            <div class="section-head-demo mono">
+          <div class="specimen reveal" data-cursor="surface" data-cursor-label="Specimen">
+            <p class="mono specimen-label" data-cursor="lens" data-cursor-label="Lens">Section head</p>
+            <div class="section-head-demo mono" data-cursor="lens" data-cursor-label="Lens">
               <span>(02) — Selected</span>
               <span>/02</span>
             </div>
-            <p style="font-size:clamp(28px,4vw,44px);font-weight:500;letter-spacing:-0.03em;line-height:1">
+            <p style="font-size:clamp(28px,4vw,44px);font-weight:500;letter-spacing:-0.03em;line-height:1" data-cursor="difference" data-cursor-label="Subtract">
               Interactive work.
             </p>
           </div>
 
-          <div class="specimen reveal">
-            <p class="mono specimen-label">Work row</p>
-            <a class="work-row" href="#" data-hover>
+          <div class="specimen reveal" data-cursor="surface" data-cursor-label="Specimen">
+            <p class="mono specimen-label" data-cursor="lens" data-cursor-label="Lens">Work row</p>
+            <a class="work-row" href="#" data-cursor="row" data-cursor-label="Row">
               <span class="mono soft">2026</span>
               <span class="title">Fankee — Website</span>
               <span class="mono soft">Interactive</span>
             </a>
-            <a class="work-row" href="#" data-hover>
+            <a class="work-row" href="#" data-cursor="row" data-cursor-label="Row">
               <span class="mono soft">2024</span>
               <span class="title">Mia Design System</span>
               <span class="mono soft">Interactive</span>
             </a>
           </div>
 
-          <div class="specimen reveal">
-            <p class="mono specimen-label">Buttons</p>
+          <div class="specimen reveal" data-cursor="surface" data-cursor-label="Specimen">
+            <p class="mono specimen-label" data-cursor="lens" data-cursor-label="Lens">Buttons</p>
             <div class="cta-row">
-              <a class="btn" href="#" data-hover>View work</a>
-              <a class="btn ghost" href="#" data-hover>Get in touch</a>
+              <a class="btn" href="#" data-cursor="action" data-cursor-label="Action">View work</a>
+              <a class="btn ghost" href="#" data-cursor="action" data-cursor-label="Action">Get in touch</a>
             </div>
           </div>
         </div>
@@ -854,6 +977,8 @@
       var cursorOff = document.getElementById('cursorOff');
       var dot = document.getElementById('cursorDot');
       var ring = document.getElementById('cursorRing');
+      var label = document.getElementById('cursorLabel');
+      var MODES = ['lens', 'difference', 'surface', 'action', 'link', 'row', 'chip'];
 
       function setTheme(mode) {
         root.setAttribute('data-theme', mode);
@@ -862,10 +987,27 @@
         try { localStorage.setItem('ds-theme', mode); } catch (e) {}
       }
 
+      function clearCursorModes() {
+        MODES.forEach(function (m) { body.classList.remove('cursor-' + m); });
+        body.classList.remove('has-label');
+        if (label) label.textContent = '';
+      }
+
+      function setCursorMode(mode, text) {
+        clearCursorModes();
+        if (!mode) return;
+        body.classList.add('cursor-' + mode);
+        if (text && label) {
+          label.textContent = text;
+          body.classList.add('has-label');
+        }
+      }
+
       function setCursor(on) {
         body.classList.toggle('has-cursor', on);
         cursorOn.setAttribute('aria-pressed', on ? 'true' : 'false');
         cursorOff.setAttribute('aria-pressed', on ? 'false' : 'true');
+        if (!on) clearCursorModes();
         try { localStorage.setItem('ds-cursor', on ? '1' : '0'); } catch (e) {}
       }
 
@@ -880,28 +1022,36 @@
         if (localStorage.getItem('ds-cursor') === '1') setCursor(true);
       } catch (e) {}
 
-      var x = 0, y = 0, rx = 0, ry = 0;
+      var x = 0, y = 0, rx = 0, ry = 0, lx = 0, ly = 0;
       window.addEventListener('mousemove', function (e) {
         x = e.clientX;
         y = e.clientY;
         if (dot) {
           dot.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%)';
         }
+        if (!body.classList.contains('has-cursor')) return;
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var host = el && el.closest ? el.closest('[data-cursor]') : null;
+        if (host) {
+          setCursorMode(host.getAttribute('data-cursor'), host.getAttribute('data-cursor-label') || '');
+        } else {
+          setCursorMode(null);
+        }
       });
 
       (function tick() {
-        rx += (x - rx) * 0.18;
-        ry += (y - ry) * 0.18;
+        rx += (x - rx) * 0.2;
+        ry += (y - ry) * 0.2;
+        lx += (x - lx) * 0.28;
+        ly += (y - ly) * 0.28;
         if (ring) {
           ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px) translate(-50%,-50%)';
         }
+        if (label) {
+          label.style.transform = 'translate(' + (lx + 18) + 'px,' + (ly + 18) + 'px)';
+        }
         requestAnimationFrame(tick);
       })();
-
-      document.querySelectorAll('[data-hover]').forEach(function (el) {
-        el.addEventListener('mouseenter', function () { body.classList.add('is-hover'); });
-        el.addEventListener('mouseleave', function () { body.classList.remove('is-hover'); });
-      });
 
       if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (entries) {
