@@ -3,6 +3,8 @@ const HERO_BG_FADE_MS = 1400;
 const HERO_BG_CYCLE_MS_MOBILE = 4000;
 const HERO_BG_CYCLE_MS_DESKTOP = 5000;
 const HERO_BG_CYCLE_MQ = '(max-width: 720px)';
+/* Temporarily disabled hero backgrounds */
+const HERO_BG_ENABLED = false;
 
 const HeroSection = () => {
   const bgRef = React.useRef(null);
@@ -100,6 +102,7 @@ const HeroSection = () => {
   }, [mountRenderer, resetVeil]);
 
   React.useEffect(() => {
+    if (!HERO_BG_ENABLED) return undefined;
     hardSwap(bgMode);
     return () => {
       if (fadeTimerRef.current) {
@@ -121,6 +124,7 @@ const HeroSection = () => {
 
   // Pause animated backgrounds when hero is off-screen or tab is hidden
   React.useEffect(() => {
+    if (!HERO_BG_ENABLED) return undefined;
     const hero = heroRef.current;
     if (!hero) return;
     let offscreen = false;
@@ -246,6 +250,7 @@ const HeroSection = () => {
 
   // Auto-cycle while unlocked: 4s mobile / 5s desktop. Skip when reduced-motion.
   React.useEffect(() => {
+    if (!HERO_BG_ENABLED) return undefined;
     if (!api || locked) return undefined;
     if (api.prefersReducedMotion && api.prefersReducedMotion()) return undefined;
     const mq = window.matchMedia(HERO_BG_CYCLE_MQ);
@@ -296,9 +301,11 @@ const HeroSection = () => {
     : (label + ` — auto-cycling every ${cycleSec} seconds. Click to lock this one.`);
 
   return (
-    <section id="top" className="hero" data-cursor="dark" ref={heroRef} onClick={onHeroBgClick}>
+    <section id="top" className="hero" data-cursor="dark" ref={heroRef} /* onClick={onHeroBgClick} */>
+      {/* Temporarily disabled hero backgrounds
       <div className="hero-bg" ref={bgRef} aria-hidden="true"></div>
       <div className="hero-veil" ref={veilRef} aria-hidden="true"></div>
+      */}
       <div className="hero-avail">
         <div className="mono hero-avail-label">
           ●&nbsp;&nbsp;Available · Now
@@ -334,6 +341,7 @@ const HeroSection = () => {
         </div>
       </div>
 
+      {/* Temporarily disabled hero backgrounds
       <button
         type="button"
         className={`hero-bg-toggle${locked ? ' is-locked' : ''}`}
@@ -344,6 +352,7 @@ const HeroSection = () => {
       >
         <span className="hero-bg-toggle-label">{label}</span>
       </button>
+      */}
 
       <div className="hero-scroll">
         <span>Scroll</span>
