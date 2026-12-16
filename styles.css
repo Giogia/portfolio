@@ -398,46 +398,45 @@ h2.display {
     linear-gradient(180deg, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.18) 28%, rgba(10,10,10,0.28) 62%, rgba(10,10,10,0.72) 100%),
     radial-gradient(120% 80% at 50% 42%, rgba(10,10,10,0) 40%, rgba(10,10,10,0.5) 100%);
 }
-/* Soft corner pools for colorful / busy shader modes */
+/*
+ * Soft side/edge veil for busy shaders — left/right + top/bottom bands
+ * that reach deep toward center (not corner-only pools).
+ */
 .hero-veil-layer[data-bg="generative"],
 .hero-veil-layer[data-bg="mosaic"],
 .hero-veil-layer[data-bg="lightspeed"],
 .hero-veil-layer[data-bg="dotted"],
 .hero-veil-layer[data-bg="squircle"],
+.hero-veil-layer[data-bg="neural"],
 .hero-veil-layer[data-bg="grain"] {
-  background:
-    radial-gradient(ellipse 48% 42% at 0% 0%, rgba(10,10,10,0.74) 0%, transparent 72%),
-    radial-gradient(ellipse 48% 42% at 100% 0%, rgba(10,10,10,0.74) 0%, transparent 72%),
-    radial-gradient(ellipse 52% 46% at 0% 100%, rgba(10,10,10,0.8) 0%, transparent 74%),
-    radial-gradient(ellipse 52% 46% at 100% 100%, rgba(10,10,10,0.8) 0%, transparent 74%),
-    linear-gradient(180deg, rgba(10,10,10,0.22) 0%, transparent 14%, transparent 78%, rgba(10,10,10,0.28) 100%);
-}
-/* Neural: soft side/edge veil — full left/right + top/bottom, not corner pools */
-.hero-veil-layer[data-bg="neural"] {
   background:
     linear-gradient(
       to right,
-      rgba(10, 10, 10, 0.48) 0%,
-      rgba(10, 10, 10, 0.32) 10%,
-      rgba(10, 10, 10, 0.16) 24%,
-      rgba(10, 10, 10, 0.06) 36%,
-      transparent 46%,
-      transparent 54%,
-      rgba(10, 10, 10, 0.06) 64%,
-      rgba(10, 10, 10, 0.16) 76%,
-      rgba(10, 10, 10, 0.32) 90%,
-      rgba(10, 10, 10, 0.48) 100%
+      rgba(10, 10, 10, 0.52) 0%,
+      rgba(10, 10, 10, 0.4) 8%,
+      rgba(10, 10, 10, 0.28) 18%,
+      rgba(10, 10, 10, 0.16) 30%,
+      rgba(10, 10, 10, 0.07) 40%,
+      transparent 48%,
+      transparent 52%,
+      rgba(10, 10, 10, 0.07) 60%,
+      rgba(10, 10, 10, 0.16) 70%,
+      rgba(10, 10, 10, 0.28) 82%,
+      rgba(10, 10, 10, 0.4) 92%,
+      rgba(10, 10, 10, 0.52) 100%
     ),
     linear-gradient(
       to bottom,
-      rgba(10, 10, 10, 0.4) 0%,
-      rgba(10, 10, 10, 0.18) 12%,
-      rgba(10, 10, 10, 0.06) 24%,
-      transparent 36%,
-      transparent 68%,
-      rgba(10, 10, 10, 0.08) 82%,
-      rgba(10, 10, 10, 0.22) 92%,
-      rgba(10, 10, 10, 0.4) 100%
+      rgba(10, 10, 10, 0.45) 0%,
+      rgba(10, 10, 10, 0.28) 10%,
+      rgba(10, 10, 10, 0.14) 22%,
+      rgba(10, 10, 10, 0.05) 34%,
+      transparent 44%,
+      transparent 58%,
+      rgba(10, 10, 10, 0.06) 70%,
+      rgba(10, 10, 10, 0.16) 82%,
+      rgba(10, 10, 10, 0.3) 92%,
+      rgba(10, 10, 10, 0.48) 100%
     );
 }
 .hero > *:not(.hero-bg):not(.hero-veil):not(.hero-scroll):not(.hero-bg-toggle) {
