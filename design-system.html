@@ -1148,13 +1148,17 @@
         }
         frame.addEventListener('load', function () { settled = true; });
         frame.addEventListener('error', showFallback);
+        // Apple App Store sends X-Frame-Options: DENY — show fallback immediately
+        if ((frame.getAttribute('src') || '').indexOf('apps.apple.com') !== -1) {
+          showFallback();
+          return;
+        }
         // Cross-origin frames won't throw; if still not loaded after 8s, keep iframe but leave chrome link as primary exit
         setTimeout(function () {
           try {
-            // Same-origin only — will throw for remote demos (expected)
             void frame.contentDocument;
           } catch (e) {
-            settled = true; // remote content likely loaded (opaque)
+            settled = true;
           }
         }, 8000);
       });
