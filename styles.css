@@ -580,8 +580,10 @@ h2.display {
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   margin-top: 32px;
+  width: 100%;
+  min-width: 0;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
@@ -589,10 +591,10 @@ h2.display {
 .about-tags::-webkit-scrollbar { display: none; }
 .about-tags .tag {
   font-family: var(--f-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
+  font-size: 10px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  padding: 8px 14px;
+  padding: 7px 10px;
   border: 1px solid var(--ink);
   border-radius: 999px;
   background: transparent;
@@ -603,6 +605,18 @@ h2.display {
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   transition: background .28s ease, color .28s ease, border-color .28s ease, transform .28s cubic-bezier(.2,.8,.2,1);
+}
+@media (min-width: 901px) {
+  .about-tags {
+    overflow: visible;
+  }
+  .about-tags .tag {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+    padding: 7px 8px;
+    letter-spacing: 0.04em;
+  }
 }
 .about-tags .tag.is-active,
 .about-tags .tag.is-hot { color: var(--ink); }
