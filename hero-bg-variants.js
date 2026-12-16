@@ -377,12 +377,12 @@ void main() {
   float fill = smoothstep(0.25, -0.02, d) * 0.12;
 
   // Darker mint / ice — keep hero text readable
-  // Warm charcoal grid — soft sand / ember edge (no teal / steel)
-  vec3 tint = vec3(0.62, 0.48, 0.32);
-  vec3 tint2 = vec3(0.48, 0.28, 0.22);
+  // Darker mint / ice — keep hero text readable
+  vec3 tint = vec3(0.22, 0.48, 0.42);
+  vec3 tint2 = vec3(0.28, 0.38, 0.55);
   vec3 col = vec3(0.0);
   col += mix(tint, tint2, 0.5 + 0.5 * sin(t + cell.x * 0.2)) * line * 1.15;
-  col += tint * fill * 0.55;
+  col += tint * fill * 0.7;
   col.r += line * 0.06 * sin(t * 1.3 + length(ru) * 5.0);
   float fall = exp(-length(ru) * 1.45);
   col *= 0.28 + 0.75 * fall;
@@ -391,7 +391,7 @@ void main() {
 }
 `;
 
-  // --- Neural tunnel: warm sand/ember filaments ---
+  // --- Neural tunnel: subdued graphite filaments ---
   const NEURAL_FS = `
 #ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
@@ -437,12 +437,13 @@ void main() {
 
   float bands = 0.5 + 0.5 * sin(dAcc * 4.5 + t * 2.0);
   vec3 filament = mix(uHot, uHot2, bands);
-  // Stronger contribution so palette changes actually read on-screen
-  vec3 col = uBase + filament * glow * 0.22 * (0.75 + 0.55 * bands);
-  col += filament * glow * glow * 0.04;
-  col = pow(max(col, 0.0), vec3(0.95));
-  float vig = smoothstep(1.25, 0.12, length(uv));
-  col *= mix(0.35, 1.0, vig);
+  // Keep glow subdued so hero type stays readable
+  vec3 col = uBase + filament * glow * 0.055 * (0.7 + 0.45 * bands);
+  col = pow(max(col, 0.0), vec3(1.08));
+  float vig = smoothstep(1.2, 0.15, length(uv));
+  col *= mix(0.45, 1.0, vig);
+  // Soft lift under text region stays dark
+  col = min(col, vec3(0.22));
   gl_FragColor = vec4(col, 1.0);
 }
 `;
@@ -505,10 +506,10 @@ void main() {
     return createPass(container, opts, SQUIRCLE_FS);
   };
   window.initNeuralTunnelBg = function (container, opts) {
-    // High-contrast warm filaments on near-black (clearly different from old cool hues)
-    const base = [0.015, 0.012, 0.01];
-    const hot = [0.98, 0.82, 0.48];   // bright sand-gold
-    const hot2 = [0.92, 0.42, 0.28];  // coral ember
+    // Quiet graphite / pewter filaments — readable, not loud
+    const base = [0.03, 0.03, 0.035];
+    const hot = [0.42, 0.46, 0.52];
+    const hot2 = [0.55, 0.52, 0.48];
     return createPass(container, opts, NEURAL_FS, (gl, prog, U) => {
       gl.uniform3fv(U('uBase'), new Float32Array(base));
       gl.uniform3fv(U('uHot'), new Float32Array(hot));
