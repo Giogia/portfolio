@@ -440,8 +440,11 @@ void main() {
   // Original contribution — dark field, readable type, accents carry the hue
   vec3 col = uBase + filament * glow * 0.048 * (0.7 + 0.5 * bands);
   col = pow(col, vec3(1.05));
-  float vig = smoothstep(1.2, 0.15, length(uv));
-  col *= mix(0.4, 1.0, vig);
+  // Wide, eased vignette — center stays open, edges melt into near-black
+  float r = length(uv);
+  float vig = smoothstep(1.45, 0.0, r);
+  vig = vig * vig * (3.0 - 2.0 * vig);
+  col *= mix(0.05, 1.0, vig);
   gl_FragColor = vec4(col, 1.0);
 }
 `;
