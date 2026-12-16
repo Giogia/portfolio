@@ -470,58 +470,8 @@
       .motion-tile.loop-pulse { animation: none; }
     }
 
-    /* Interactive pulse demos */
-    .pulse-row {
-      margin-top: 28px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
     @media (max-width: 720px) { .pulse-row { grid-template-columns: 1fr; } }
 
-    .pulse-card {
-      border: 0;
-      border-radius: var(--radius-16);
-      background: var(--paper-2);
-      min-height: 120px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      gap: 10px;
-      position: relative;
-      overflow: hidden;
-    }
-    .pulse-card.audio::after {
-      content: "";
-      position: absolute;
-      left: 24px; right: 24px; bottom: 52px;
-      height: 2px;
-      background: var(--ink);
-      transform-origin: left center;
-      animation: audioPulse 1.6s ease-in-out infinite;
-      opacity: 0.35;
-    }
-    .pulse-card.video::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 30% 40%, color-mix(in srgb, var(--ink) 12%, transparent), transparent 55%);
-      animation: videoPulse 2.8s var(--ease) infinite;
-      pointer-events: none;
-    }
-    @keyframes audioPulse {
-      0%, 100% { transform: scaleX(0.35); opacity: 0.25; }
-      50% { transform: scaleX(1); opacity: 0.55; }
-    }
-    @keyframes videoPulse {
-      0%, 100% { opacity: 0.35; transform: scale(1); }
-      50% { opacity: 0.7; transform: scale(1.08); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .pulse-card.audio::after,
-      .pulse-card.video::before { animation: none; }
-    }
 
     .interactive-pulse {
       position: relative;
@@ -997,23 +947,12 @@
         </div>
         <h2 class="display reveal" data-cursor="difference">Earn every move.</h2>
         <p class="prose reveal reveal-d1" data-cursor="lens">
-          Each tile owns one effect — hover lift, tonal shift, or a quiet loop pulse.
-          Interactive pulse variants below for audio vs video.
+          Three motion verbs only: lift on hover, a tonal fill shift on hover, and a soft ambient scale that loops while idle.
         </p>
         <div class="motion-row">
           <div class="motion-tile lift reveal"><span class="mono">Hover lift</span></div>
           <div class="motion-tile shift reveal reveal-d1"><span class="mono">Tonal shift</span></div>
-          <div class="motion-tile loop-pulse reveal reveal-d2"><span class="mono">Loop pulse</span></div>
-        </div>
-        <div class="pulse-row">
-          <div class="pulse-card audio reveal">
-            <span class="mono">Audio pulse</span>
-            <span class="soft" style="font-size:14px">Wave-like scale on the baseline</span>
-          </div>
-          <div class="pulse-card video reveal reveal-d1">
-            <span class="mono">Video pulse</span>
-            <span class="soft" style="font-size:14px">Soft radial bloom over the frame</span>
-          </div>
+          <div class="motion-tile loop-pulse reveal reveal-d2"><span class="mono">Ambient loop</span></div>
         </div>
       </section>
 
