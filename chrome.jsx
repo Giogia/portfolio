@@ -1,15 +1,47 @@
 // Cursor + Topbar + Side nav
 const { useState, useEffect, useRef, useMemo } = React;
 
+const CURSOR_MQ = '(hover: hover) and (pointer: fine)';
+
 function Cursor() {
   const dotRef = useRef(null);
   const ringRef = useRef(null);
   const [hover, setHover] = useState(false);
   const [dark, setDark] = useState(false);
+  const [enabled, setEnabled] = useState(() => {
+    try {
+      return window.matchMedia(CURSOR_MQ).matches;
+    } catch (_) {
+      return false;
+    }
+  });
 
   useEffect(() => {
+    let mq;
+    try {
+      mq = window.matchMedia(CURSOR_MQ);
+    } catch (_) {
+      setEnabled(false);
+      return undefined;
+    }
+    const sync = () => setEnabled(mq.matches);
+    sync();
+    if (mq.addEventListener) mq.addEventListener('change', sync);
+    else mq.addListener(sync);
+    return () => {
+      if (mq.removeEventListener) mq.removeEventListener('change', sync);
+      else mq.removeListener(sync);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!enabled) return undefined;
     let rx = 0, ry = 0, dx = 0, dy = 0;
+    let raf = 0;
     const onMove = (e) => {
+      // Ignore synthetic mouse after touch — never show cursor on tap
+      if (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
+      if (e.pointerType && e.pointerType !== 'mouse') return;
       dx = e.clientX; dy = e.clientY;
       if (dotRef.current) dotRef.current.style.transform = `translate(${dx}px, ${dy}px) translate(-50%,-50%)`;
       // detect dark section under cursor
@@ -25,12 +57,17 @@ function Cursor() {
       rx += (dx - rx) * 0.18;
       ry += (dy - ry) * 0.18;
       if (ringRef.current) ringRef.current.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%)`;
-      requestAnimationFrame(tick);
+      raf = requestAnimationFrame(tick);
     };
-    window.addEventListener('mousemove', onMove);
-    const id = requestAnimationFrame(tick);
-    return () => { window.removeEventListener('mousemove', onMove); cancelAnimationFrame(id); };
-  }, []);
+    window.addEventListener('mousemove', onMove, { passive: true });
+    raf = requestAnimationFrame(tick);
+    return () => {
+      window.removeEventListener('mousemove', onMove);
+      cancelAnimationFrame(raf);
+    };
+  }, [enabled]);
+
+  if (!enabled) return null;
 
   return (
     <React.Fragment>
