@@ -412,26 +412,26 @@ h2.display {
     radial-gradient(ellipse 52% 46% at 100% 100%, rgba(10,10,10,0.8) 0%, transparent 74%),
     linear-gradient(180deg, rgba(10,10,10,0.22) 0%, transparent 14%, transparent 78%, rgba(10,10,10,0.28) 100%);
 }
-/* Neural: deeper smooth radial falloff into darkness (no hard corner pools) */
+/* Neural: soft vignette reaches center; borders muted, not crushed black */
 .hero-veil-layer[data-bg="neural"] {
   background:
     radial-gradient(
-      ellipse 78% 72% at 50% 46%,
+      ellipse 58% 52% at 50% 46%,
       rgba(10, 10, 10, 0) 0%,
-      rgba(10, 10, 10, 0.1) 28%,
-      rgba(10, 10, 10, 0.32) 52%,
-      rgba(10, 10, 10, 0.62) 72%,
-      rgba(10, 10, 10, 0.86) 88%,
-      rgba(10, 10, 10, 0.96) 100%
+      rgba(10, 10, 10, 0.12) 22%,
+      rgba(10, 10, 10, 0.28) 44%,
+      rgba(10, 10, 10, 0.42) 66%,
+      rgba(10, 10, 10, 0.52) 84%,
+      rgba(10, 10, 10, 0.58) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(10, 10, 10, 0.42) 0%,
-      rgba(10, 10, 10, 0.08) 16%,
-      transparent 28%,
-      transparent 70%,
-      rgba(10, 10, 10, 0.18) 86%,
-      rgba(10, 10, 10, 0.52) 100%
+      rgba(10, 10, 10, 0.28) 0%,
+      rgba(10, 10, 10, 0.08) 14%,
+      transparent 26%,
+      transparent 72%,
+      rgba(10, 10, 10, 0.12) 88%,
+      rgba(10, 10, 10, 0.32) 100%
     );
 }
 .hero > *:not(.hero-bg):not(.hero-veil):not(.hero-scroll):not(.hero-bg-toggle) {
