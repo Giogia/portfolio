@@ -625,16 +625,12 @@
     }
 
 
-    /* Live embeds — desktop + mobile frames */
-    .embed-row {
-      margin-top: 40px;
-      display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: 28px;
-      align-items: end;
-    }
-    @media (max-width: 900px) {
-      .embed-row { grid-template-columns: 1fr; justify-items: center; }
+    /* Live embeds — stacked, spaced */
+    .embed-stack {
+      margin-top: 72px;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(72px, 12vh, 140px);
     }
     .device {
       width: 100%;
@@ -650,7 +646,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 14px;
+      padding: 12px 16px;
       border-bottom: 1px solid var(--line);
       background: var(--paper);
     }
@@ -678,19 +674,33 @@
       border: 0;
       background: var(--paper);
     }
-    .device.desktop iframe { height: min(62vh, 520px); }
+    /* Desktop: full width, keep landscape aspect */
+    .device.desktop .device-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--paper);
+    }
+    .device.desktop .device-stage iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    /* Mobile: fixed height phone */
     .device.phone {
-      max-width: 320px;
+      max-width: 360px;
+      width: 100%;
       margin-inline: auto;
       border-radius: 28px;
-      padding: 10px;
+      padding: 12px;
       background: var(--ink);
       border-color: var(--ink);
     }
     .device.phone .device-chrome {
       border: 0;
       background: transparent;
-      padding: 4px 8px 10px;
+      padding: 6px 8px 12px;
       justify-content: center;
     }
     .device.phone .device-chrome .url { text-align: center; color: var(--paper); opacity: 0.72; }
@@ -700,8 +710,12 @@
       overflow: hidden;
       background: var(--paper);
       position: relative;
+      height: 640px;
     }
-    .device.phone iframe { height: min(68vh, 560px); }
+    .device.phone iframe {
+      width: 100%;
+      height: 100%;
+    }
     .embed-fallback {
       position: absolute;
       inset: 0;
@@ -724,7 +738,7 @@
       text-underline-offset: 3px;
     }
     .embed-note {
-      margin-top: 16px;
+      margin-top: 48px;
       max-width: 40em;
       color: var(--ink-soft);
       font-size: 14px;
@@ -921,63 +935,9 @@
       </section>
 
 
-      <section class="band" id="embeds">
-        <div class="band-label mono">
-          <span>(08) — Live frames</span>
-          <span>Desktop · Mobile</span>
-        </div>
-        <h2 class="display reveal" data-cursor="difference">Real product chrome.</h2>
-        <p class="prose reveal reveal-d1" data-cursor="lens">
-          One desktop and one mobile viewport against live work — Fankee on desktop,
-          Mia Platform design system on mobile.
-        </p>
-        <div class="embed-row reveal">
-          <div class="device desktop" data-embed>
-            <div class="device-chrome">
-              <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <a class="url" href="https://fankee.com" target="_blank" rel="noreferrer">fankee.com</a>
-            </div>
-            <iframe
-              title="Fankee website — desktop preview"
-              src="https://fankee.com"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              data-embed-frame
-            ></iframe>
-            <div class="embed-fallback" data-embed-fallback>
-              <span class="mono">Embed blocked</span>
-              <span>This host refuses iframes (X-Frame-Options / CSP).</span>
-              <a href="https://fankee.com" target="_blank" rel="noreferrer">Open fankee.com ↗</a>
-            </div>
-          </div>
-          <div class="device phone" data-embed>
-            <div class="device-chrome">
-              <a class="url" href="https://mia-platform.github.io/design-system/" target="_blank" rel="noreferrer">mia-platform.github.io</a>
-            </div>
-            <div class="phone-screen">
-              <iframe
-                title="Mia Platform design system — mobile preview"
-                src="https://mia-platform.github.io/design-system/"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                data-embed-frame
-              ></iframe>
-              <div class="embed-fallback" data-embed-fallback>
-                <span class="mono">Embed blocked</span>
-                <span>Open the Storybook directly if the frame stays blank.</span>
-                <a href="https://mia-platform.github.io/design-system/" target="_blank" rel="noreferrer">Open Mia DS ↗</a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <p class="embed-note mono reveal reveal-d1">
-          Fallback shows if the host blocks embedding. Headers currently allow both demos.
-        </p>
-      </section>
-
       <section class="band" id="components">
         <div class="band-label mono">
-          <span>(09) — Starter components</span>
+          <span>(08) — Starter components</span>
           <span>New portfolio shells</span>
         </div>
         <h2 class="display reveal" data-cursor="difference">What the site needs.</h2>
@@ -1029,6 +989,62 @@
             </div>
           </div>
         </div>
+      </section>
+
+      <section class="band" id="embeds">
+        <div class="band-label mono">
+          <span>(09) — Live frames</span>
+          <span>Desktop · Mobile</span>
+        </div>
+        <h2 class="display reveal" data-cursor="difference">Real product chrome.</h2>
+        <p class="prose reveal reveal-d1" data-cursor="lens">
+          One desktop and one mobile viewport against live work — Fankee on desktop,
+          Mia Platform design system on mobile.
+        </p>
+        <div class="embed-stack reveal">
+          <div class="device desktop" data-embed>
+            <div class="device-chrome">
+              <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <a class="url" href="https://fankee.com" target="_blank" rel="noreferrer">fankee.com</a>
+            </div>
+            <div class="device-stage">
+              <iframe
+                title="Fankee website — desktop preview"
+                src="https://fankee.com"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                data-embed-frame
+              ></iframe>
+              <div class="embed-fallback" data-embed-fallback>
+                <span class="mono">Embed blocked</span>
+                <span>This host refuses iframes (X-Frame-Options / CSP).</span>
+                <a href="https://fankee.com" target="_blank" rel="noreferrer">Open fankee.com ↗</a>
+              </div>
+            </div>
+          </div>
+          <div class="device phone" data-embed>
+            <div class="device-chrome">
+              <a class="url" href="https://mia-platform.github.io/design-system/" target="_blank" rel="noreferrer">mia-platform.github.io</a>
+            </div>
+            <div class="phone-screen">
+              <iframe
+                title="Mia Platform design system — mobile preview"
+                src="https://mia-platform.github.io/design-system/"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                data-embed-frame
+              ></iframe>
+              <div class="embed-fallback" data-embed-fallback>
+                <span class="mono">Embed blocked</span>
+                <span>Open the Storybook directly if the frame stays blank.</span>
+                <a href="https://mia-platform.github.io/design-system/" target="_blank" rel="noreferrer">Open Mia DS ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="embed-note mono reveal reveal-d1">
+          Fallback shows if the host blocks embedding. Headers currently allow both demos.
+        </p>
       </section>
 
       <footer class="ds-footer reveal">
