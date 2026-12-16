@@ -16,7 +16,7 @@
       --ink-soft: rgba(20, 20, 20, 0.58);
       --line: rgba(20, 20, 20, 0.12);
       --line-strong: rgba(20, 20, 20, 0.28);
-      --glass: rgba(247, 245, 240, 0.62);
+      --glass: rgba(228, 224, 214, 0.55);
       --glass-edge: rgba(20, 20, 20, 0.14);
       --tonal-1: #f0ede6;
       --tonal-2: #e5e1d6;
@@ -41,7 +41,7 @@
       --ink-soft: rgba(243, 240, 232, 0.58);
       --line: rgba(243, 240, 232, 0.12);
       --line-strong: rgba(243, 240, 232, 0.28);
-      --glass: rgba(10, 10, 10, 0.72);
+      --glass: color-mix(in srgb, var(--paper) 70%, rgba(243, 240, 232, 0.1));
       --glass-edge: rgba(243, 240, 232, 0.14);
       --tonal-1: #121212;
       --tonal-2: #1a1a1a;
@@ -99,8 +99,9 @@
       border-radius: 999px;
       background: var(--glass);
       border: 1px solid var(--glass-edge);
-      backdrop-filter: blur(18px) saturate(1.2);
-      -webkit-backdrop-filter: blur(18px) saturate(1.2);
+      box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 5%, transparent);
+      backdrop-filter: blur(18px) saturate(1.15);
+      -webkit-backdrop-filter: blur(18px) saturate(1.15);
     }
 
     .glass-bar .mark {
@@ -623,6 +624,112 @@
       background: transparent;
     }
 
+
+    /* Live embeds — desktop + mobile frames */
+    .embed-row {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 28px;
+      align-items: end;
+    }
+    @media (max-width: 900px) {
+      .embed-row { grid-template-columns: 1fr; justify-items: center; }
+    }
+    .device {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-16);
+      background: var(--paper-2);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .device-chrome {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+    }
+    .device-chrome .dots { display: flex; gap: 6px; flex-shrink: 0; }
+    .device-chrome .dots span {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--tonal-3);
+    }
+    .device-chrome .url {
+      flex: 1;
+      min-width: 0;
+      font-family: var(--f-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-decoration: none;
+    }
+    .device-chrome .url:hover { color: var(--ink); }
+    .device iframe {
+      display: block;
+      width: 100%;
+      border: 0;
+      background: var(--paper);
+    }
+    .device.desktop iframe { height: min(62vh, 520px); }
+    .device.phone {
+      max-width: 320px;
+      margin-inline: auto;
+      border-radius: 28px;
+      padding: 10px;
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+    .device.phone .device-chrome {
+      border: 0;
+      background: transparent;
+      padding: 4px 8px 10px;
+      justify-content: center;
+    }
+    .device.phone .device-chrome .url { text-align: center; color: var(--paper); opacity: 0.72; }
+    .device.phone .device-chrome .dots { display: none; }
+    .device.phone .phone-screen {
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--paper);
+      position: relative;
+    }
+    .device.phone iframe { height: min(68vh, 560px); }
+    .embed-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      padding: 24px;
+      text-align: center;
+      background: var(--paper-2);
+      color: var(--ink-soft);
+      z-index: 2;
+    }
+    .embed-fallback.is-on { display: flex; }
+    .embed-fallback a {
+      color: var(--ink);
+      font-size: 14px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .embed-note {
+      margin-top: 16px;
+      max-width: 40em;
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+
     .ds-footer {
       margin-top: 96px;
       padding: 56px 0 32px;
@@ -664,7 +771,7 @@
       </header>
 
       <section class="band" id="principles">
-        <div class="band-label mono reveal">
+        <div class="band-label mono">
           <span>(01) — Principles</span>
           <span>Role fit</span>
         </div>
@@ -680,7 +787,7 @@
       </section>
 
       <section class="band" id="color">
-        <div class="band-label mono reveal">
+        <div class="band-label mono">
           <span>(02) — Color</span>
           <span>Light / dark</span>
         </div>
@@ -700,7 +807,7 @@
       </section>
 
       <section class="band" id="type">
-        <div class="band-label mono reveal">
+        <div class="band-label mono">
           <span>(03) — Typography</span>
           <span>Space Grotesk · Mono</span>
         </div>
@@ -726,7 +833,7 @@
       </section>
 
       <section class="band" id="space">
-        <div class="band-label mono reveal">
+        <div class="band-label mono">
           <span>(04) — Space</span>
           <span>Rhythm</span>
         </div>
@@ -752,7 +859,7 @@
       </section>
 
       <section class="band" id="materials">
-        <div class="band-label mono reveal">
+        <div class="band-label mono">
           <span>(05) — Materials</span>
           <span>Tonal · Glass</span>
         </div>
@@ -775,34 +882,34 @@
       </section>
 
       <section class="band" id="motion">
-        <div class="band-label mono reveal">
+        <div class="band-label mono">
           <span>(06) — Motion</span>
           <span>Hover · Loop</span>
         </div>
         <h2 class="display reveal" data-cursor="difference">Earn every move.</h2>
         <p class="prose reveal reveal-d1" data-cursor="lens">
           Each tile owns one effect — hover lift, tonal shift, or a quiet loop pulse.
-          Sticky section labels settle as you scroll; cards rise into place.
+          Interactive pulse variants below for audio vs video.
         </p>
         <div class="motion-row">
-          <div class="motion-tile lift reveal" data-cursor="surface"><span class="mono" data-cursor="lens">Hover lift</span></div>
-          <div class="motion-tile shift reveal reveal-d1" data-cursor="surface"><span class="mono" data-cursor="lens">Tonal shift</span></div>
-          <div class="motion-tile loop-pulse reveal reveal-d2" data-cursor="surface"><span class="mono" data-cursor="lens">Loop pulse</span></div>
+          <div class="motion-tile lift reveal"><span class="mono">Hover lift</span></div>
+          <div class="motion-tile shift reveal reveal-d1"><span class="mono">Tonal shift</span></div>
+          <div class="motion-tile loop-pulse reveal reveal-d2"><span class="mono">Loop pulse</span></div>
         </div>
         <div class="pulse-row">
-          <div class="pulse-card audio reveal" data-cursor="surface">
-            <span class="mono" data-cursor="lens">Audio pulse</span>
+          <div class="pulse-card audio reveal">
+            <span class="mono">Audio pulse</span>
             <span class="soft" style="font-size:14px">Wave-like scale on the baseline</span>
           </div>
-          <div class="pulse-card video reveal reveal-d1" data-cursor="surface">
-            <span class="mono" data-cursor="lens">Video pulse</span>
+          <div class="pulse-card video reveal reveal-d1">
+            <span class="mono">Video pulse</span>
             <span class="soft" style="font-size:14px">Soft radial bloom over the frame</span>
           </div>
         </div>
       </section>
 
       <section class="band" id="secondary">
-        <div class="band-label mono reveal">
+        <div class="band-label mono">
           <span>(07) — Cursor modes</span>
           <span>Desktop only</span>
         </div>
@@ -813,9 +920,64 @@
         </p>
       </section>
 
+
+      <section class="band" id="embeds">
+        <div class="band-label mono">
+          <span>(08) — Live frames</span>
+          <span>Desktop · Mobile</span>
+        </div>
+        <h2 class="display reveal" data-cursor="difference">Real product chrome.</h2>
+        <p class="prose reveal reveal-d1" data-cursor="lens">
+          One desktop and one mobile viewport against live work — Fankee on desktop,
+          Mia Platform design system on mobile.
+        </p>
+        <div class="embed-row reveal">
+          <div class="device desktop" data-embed>
+            <div class="device-chrome">
+              <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <a class="url" href="https://fankee.com" target="_blank" rel="noreferrer">fankee.com</a>
+            </div>
+            <iframe
+              title="Fankee website — desktop preview"
+              src="https://fankee.com"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              data-embed-frame
+            ></iframe>
+            <div class="embed-fallback" data-embed-fallback>
+              <span class="mono">Embed blocked</span>
+              <span>This host refuses iframes (X-Frame-Options / CSP).</span>
+              <a href="https://fankee.com" target="_blank" rel="noreferrer">Open fankee.com ↗</a>
+            </div>
+          </div>
+          <div class="device phone" data-embed>
+            <div class="device-chrome">
+              <a class="url" href="https://mia-platform.github.io/design-system/" target="_blank" rel="noreferrer">mia-platform.github.io</a>
+            </div>
+            <div class="phone-screen">
+              <iframe
+                title="Mia Platform design system — mobile preview"
+                src="https://mia-platform.github.io/design-system/"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                data-embed-frame
+              ></iframe>
+              <div class="embed-fallback" data-embed-fallback>
+                <span class="mono">Embed blocked</span>
+                <span>Open the Storybook directly if the frame stays blank.</span>
+                <a href="https://mia-platform.github.io/design-system/" target="_blank" rel="noreferrer">Open Mia DS ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="embed-note mono reveal reveal-d1">
+          Fallback shows if the host blocks embedding. Headers currently allow both demos.
+        </p>
+      </section>
+
       <section class="band" id="components">
-        <div class="band-label mono reveal">
-          <span>(08) — Starter components</span>
+        <div class="band-label mono">
+          <span>(09) — Starter components</span>
           <span>New portfolio shells</span>
         </div>
         <h2 class="display reveal" data-cursor="difference">What the site needs.</h2>
@@ -976,6 +1138,32 @@
         }
         requestAnimationFrame(tick);
       })();
+
+
+      // Live embed fallback: hosts that refuse framing leave a blank pane — offer open link after delay if no paint signal
+      document.querySelectorAll('[data-embed]').forEach(function (wrap) {
+        var frame = wrap.querySelector('[data-embed-frame]');
+        var fallback = wrap.querySelector('[data-embed-fallback]');
+        if (!frame || !fallback) return;
+        var settled = false;
+        function showFallback() {
+          if (settled) return;
+          settled = true;
+          fallback.classList.add('is-on');
+          frame.style.visibility = 'hidden';
+        }
+        frame.addEventListener('load', function () { settled = true; });
+        frame.addEventListener('error', showFallback);
+        // Cross-origin frames won't throw; if still not loaded after 8s, keep iframe but leave chrome link as primary exit
+        setTimeout(function () {
+          try {
+            // Same-origin only — will throw for remote demos (expected)
+            void frame.contentDocument;
+          } catch (e) {
+            settled = true; // remote content likely loaded (opaque)
+          }
+        }, 8000);
+      });
 
       if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (entries) {
