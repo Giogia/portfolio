@@ -577,9 +577,16 @@ h2.display {
 .about-text[data-active="graphics"] mark.hl[data-tags~="graphics"] { background: #B8E6D2; }
 
 .about-tags {
-  display: flex; flex-wrap: wrap; gap: 8px;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
   margin-top: 32px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 }
+.about-tags::-webkit-scrollbar { display: none; }
 .about-tags .tag {
   font-family: var(--f-mono);
   font-size: 11px;
@@ -591,6 +598,8 @@ h2.display {
   background: transparent;
   color: inherit;
   cursor: none;
+  flex: 0 0 auto;
+  white-space: nowrap;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   transition: background .28s ease, color .28s ease, border-color .28s ease, transform .28s cubic-bezier(.2,.8,.2,1);
