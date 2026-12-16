@@ -391,7 +391,7 @@ void main() {
 }
 `;
 
-  // --- Neural tunnel: subdued graphite filaments ---
+  // --- Neural tunnel: cool complementary filaments on near-black ---
   const NEURAL_FS = `
 #ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
@@ -437,13 +437,11 @@ void main() {
 
   float bands = 0.5 + 0.5 * sin(dAcc * 4.5 + t * 2.0);
   vec3 filament = mix(uHot, uHot2, bands);
-  // Keep glow subdued so hero type stays readable
-  vec3 col = uBase + filament * glow * 0.055 * (0.7 + 0.45 * bands);
-  col = pow(max(col, 0.0), vec3(1.08));
+  // Original contribution — dark field, readable type, accents carry the hue
+  vec3 col = uBase + filament * glow * 0.048 * (0.7 + 0.5 * bands);
+  col = pow(col, vec3(1.05));
   float vig = smoothstep(1.2, 0.15, length(uv));
-  col *= mix(0.45, 1.0, vig);
-  // Soft lift under text region stays dark
-  col = min(col, vec3(0.22));
+  col *= mix(0.4, 1.0, vig);
   gl_FragColor = vec4(col, 1.0);
 }
 `;
@@ -506,10 +504,10 @@ void main() {
     return createPass(container, opts, SQUIRCLE_FS);
   };
   window.initNeuralTunnelBg = function (container, opts) {
-    // Quiet graphite / pewter filaments — readable, not loud
-    const base = [0.03, 0.03, 0.035];
-    const hot = [0.42, 0.46, 0.52];
-    const hot2 = [0.55, 0.52, 0.48];
+    // Near-black base (original contrast) + teal / orchid accents (~0.55 hue apart)
+    const base = [0.02, 0.025, 0.04];
+    const hot = [0.32, 0.78, 0.74];   // teal-cyan
+    const hot2 = [0.72, 0.42, 0.68];  // soft orchid
     return createPass(container, opts, NEURAL_FS, (gl, prog, U) => {
       gl.uniform3fv(U('uBase'), new Float32Array(base));
       gl.uniform3fv(U('uHot'), new Float32Array(hot));
