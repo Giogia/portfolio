@@ -3,8 +3,7 @@ const HERO_BG_FADE_MS = 1400;
 const HERO_BG_CYCLE_MS_MOBILE = 4000;
 const HERO_BG_CYCLE_MS_DESKTOP = 5000;
 const HERO_BG_CYCLE_MQ = '(max-width: 720px)';
-/* Temporarily disabled hero backgrounds */
-const HERO_BG_ENABLED = false;
+const HERO_BG_ENABLED = true;
 
 const HeroSection = () => {
   const bgRef = React.useRef(null);
@@ -274,85 +273,42 @@ const HeroSection = () => {
     };
   }, [api, locked, switchMode]);
 
-  const toggleLock = (e) => {
-    e.stopPropagation();
-    if (!api) return;
-    if (locked) {
-      api.clearStoredMode();
-      setLocked(false);
-    } else {
-      api.writeStoredMode(bgModeRef.current);
-      setLocked(true);
-    }
-  };
-
   const onHeroBgClick = (e) => {
     if (e.target.closest('button, a, input, textarea, label, .hero-scroll')) return;
     if (!api) return;
     switchMode(api.nextMode(bgModeRef.current));
   };
 
-  const label = api ? api.modeLabel(bgMode) : 'BG · GEN';
-  const cycleSec = (typeof window !== 'undefined' && window.matchMedia(HERO_BG_CYCLE_MQ).matches)
-    ? HERO_BG_CYCLE_MS_MOBILE / 1000
-    : HERO_BG_CYCLE_MS_DESKTOP / 1000;
-  const aria = locked
-    ? (label + ' — locked. Click to resume auto-cycle.')
-    : (label + ` — auto-cycling every ${cycleSec} seconds. Click to lock this one.`);
-
   return (
-    <section id="top" className="hero" data-cursor="dark" ref={heroRef} /* onClick={onHeroBgClick} */>
-      {/* Temporarily disabled hero backgrounds
+    <section id="top" className="hero" data-cursor="dark" ref={heroRef} onClick={onHeroBgClick}>
       <div className="hero-bg" ref={bgRef} aria-hidden="true"></div>
       <div className="hero-veil" ref={veilRef} aria-hidden="true"></div>
-      */}
-      <div className="hero-avail">
-        <div className="mono hero-avail-label">
-          ●&nbsp;&nbsp;Available · Now
-        </div>
-      </div>
 
       <div className="hero-main">
-        <div className="marquee-row">
+        <div className="marquee-row" aria-label="Giovanni Tommasi">
           <div className="marquee-track">
             <span className="name">Giovanni Tommasi</span>
-            <span className="star">●</span>
-            <span className="name">Coding & Media</span>
-            <span className="star">●</span>
+            <span className="star" aria-hidden="true">●</span>
             <span className="name">Giovanni Tommasi</span>
-            <span className="star">●</span>
-            <span className="name">Coding & Media</span>
-            <span className="star">●</span>
+            <span className="star" aria-hidden="true">●</span>
+            <span className="name">Giovanni Tommasi</span>
+            <span className="star" aria-hidden="true">●</span>
+            <span className="name">Giovanni Tommasi</span>
+            <span className="star" aria-hidden="true">●</span>
           </div>
         </div>
 
         <div className="hero-meta">
           <div className="col">
             <strong>Product &amp; Design Engineer</strong>
-            Milan, IT · Open to EU remote &amp; relocation
+            Milan, IT
           </div>
           <div className="col">
             <strong>(01) Discipline</strong>
             Product · Media · AI · UI · Graphics
           </div>
-          <div className="col tagline">
-            “From system architecture to motion — building media products end to end.”
-          </div>
         </div>
       </div>
-
-      {/* Temporarily disabled hero backgrounds
-      <button
-        type="button"
-        className={`hero-bg-toggle${locked ? ' is-locked' : ''}`}
-        onClick={toggleLock}
-        aria-label={aria}
-        aria-pressed={locked}
-        data-cursor="hover"
-      >
-        <span className="hero-bg-toggle-label">{label}</span>
-      </button>
-      */}
 
       <div className="hero-scroll">
         <span>Scroll</span>

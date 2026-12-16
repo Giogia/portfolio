@@ -152,7 +152,7 @@ function Topbar() {
         <span className="mark">Giovanni Tommasi<span style={{opacity:0.5,marginLeft:8}}>©'26</span></span>
       </div>
       <div className="clock">
-        <span className="hideSm">Milan, IT — 45.46°N / 9.19°E</span>
+        <span className="hideSm">Milan, IT</span>
         <span>{time} CET</span>
       </div>
     </header>
