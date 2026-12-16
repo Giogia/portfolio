@@ -754,6 +754,63 @@
       width: 100%;
       height: 100%;
     }
+
+    .store-card {
+      height: 100%;
+      min-height: 640px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 28px 22px 24px;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .store-card .store-kicker {
+      font-family: var(--f-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .store-card .store-title {
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-top: 8px;
+    }
+    .store-card .store-sub {
+      margin-top: 10px;
+      color: var(--ink-soft);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+    .store-card .store-meta {
+      display: grid;
+      gap: 8px;
+      margin-top: 28px;
+      font-family: var(--f-mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .store-card .store-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--ink);
+      color: var(--paper);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    @media (min-width: 980px) {
+      .embed-stack .device.phone .store-card { min-height: 0; }
+    }
+
     .embed-fallback {
       position: absolute;
       inset: 0;
@@ -1040,22 +1097,23 @@
           Fankee App Store on mobile.
         </p>
         <div class="embed-stack reveal">
-          <div class="device phone" data-embed>
+          <div class="device phone">
             <div class="device-chrome">
               <a class="url" href="https://apps.apple.com/app/fankee/id6814910294" target="_blank" rel="noreferrer">apps.apple.com/app/fankee</a>
             </div>
             <div class="phone-screen">
-              <iframe
-                title="Fankee App Store — mobile preview"
-                src="https://apps.apple.com/app/fankee/id6814910294"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                data-embed-frame
-              ></iframe>
-              <div class="embed-fallback" data-embed-fallback>
-                <span class="mono">Embed blocked</span>
-                <span>App Store pages often block iframes — open the listing directly.</span>
-                <a href="https://apps.apple.com/app/fankee/id6814910294" target="_blank" rel="noreferrer">Open Fankee on the App Store ↗</a>
+              <div class="store-card">
+                <div>
+                  <p class="store-kicker">App Store · Music</p>
+                  <h3 class="store-title">FANKEE</h3>
+                  <p class="store-sub">The community-driven label. Discover tracks, share early, and grow with the artists you believe in.</p>
+                  <div class="store-meta">
+                    <span>Free · iPhone</span>
+                    <span>Requires iOS 16.4+</span>
+                    <span>Makehit s.r.l.</span>
+                  </div>
+                </div>
+                <a class="store-cta" href="https://apps.apple.com/app/fankee/id6814910294" target="_blank" rel="noreferrer">View on the App Store ↗</a>
               </div>
             </div>
           </div>
