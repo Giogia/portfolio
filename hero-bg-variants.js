@@ -440,11 +440,12 @@ void main() {
   // Original contribution — dark field, readable type, accents carry the hue
   vec3 col = uBase + filament * glow * 0.048 * (0.7 + 0.5 * bands);
   col = pow(col, vec3(1.05));
-  // Soft vignette that creeps toward center; edges stay muted, not crushed
-  float r = length(uv);
-  float vig = smoothstep(0.95, 0.08, r);
+  // Soft box vignette — darkens left/right/top/bottom evenly (not corners-only)
+  float ax = 1.0 - smoothstep(0.06, 0.62, abs(uv.x));
+  float ay = 1.0 - smoothstep(0.1, 0.72, abs(uv.y));
+  float vig = ax * ay;
   vig = vig * vig * (3.0 - 2.0 * vig);
-  col *= mix(0.22, 1.0, vig);
+  col *= mix(0.28, 1.0, vig);
   gl_FragColor = vec4(col, 1.0);
 }
 `;
