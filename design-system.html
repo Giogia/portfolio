@@ -630,7 +630,30 @@
       margin-top: 72px;
       display: flex;
       flex-direction: column;
-      gap: clamp(72px, 12vh, 140px);
+      gap: clamp(56px, 10vh, 120px);
+      align-items: stretch;
+    }
+    /* Side-by-side when both fit: mobile left, desktop right */
+    @media (min-width: 980px) {
+      .embed-stack {
+        flex-direction: row;
+        align-items: end;
+        gap: 40px;
+      }
+      .embed-stack .device.phone {
+        flex: 0 0 320px;
+        max-width: 320px;
+        margin-inline: 0;
+      }
+      .embed-stack .device.desktop {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+    }
+    /* Narrow: keep only the mobile frame */
+    @media (max-width: 979px) {
+      .embed-stack .device.desktop { display: none; }
+      .embed-stack .device.phone { margin-inline: auto; }
     }
     .device {
       width: 100%;
@@ -994,7 +1017,7 @@
       <section class="band" id="embeds">
         <div class="band-label mono">
           <span>(09) — Live frames</span>
-          <span>Desktop · Mobile</span>
+          <span>Mobile · Desktop</span>
         </div>
         <h2 class="display reveal" data-cursor="difference">Real product chrome.</h2>
         <p class="prose reveal reveal-d1" data-cursor="lens">
@@ -1002,6 +1025,25 @@
           Fankee on mobile.
         </p>
         <div class="embed-stack reveal">
+          <div class="device phone" data-embed>
+            <div class="device-chrome">
+              <a class="url" href="https://fankee.com" target="_blank" rel="noreferrer">fankee.com</a>
+            </div>
+            <div class="phone-screen">
+              <iframe
+                title="Fankee website — mobile preview"
+                src="https://fankee.com"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                data-embed-frame
+              ></iframe>
+              <div class="embed-fallback" data-embed-fallback>
+                <span class="mono">Embed blocked</span>
+                <span>Open the site directly if the frame stays blank.</span>
+                <a href="https://fankee.com" target="_blank" rel="noreferrer">Open fankee.com ↗</a>
+              </div>
+            </div>
+          </div>
           <div class="device desktop" data-embed>
             <div class="device-chrome">
               <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -1019,25 +1061,6 @@
                 <span class="mono">Embed blocked</span>
                 <span>This host refuses iframes (X-Frame-Options / CSP).</span>
                 <a href="https://mia-platform.github.io/design-system/" target="_blank" rel="noreferrer">Open Mia DS ↗</a>
-              </div>
-            </div>
-          </div>
-          <div class="device phone" data-embed>
-            <div class="device-chrome">
-              <a class="url" href="https://fankee.com" target="_blank" rel="noreferrer">fankee.com</a>
-            </div>
-            <div class="phone-screen">
-              <iframe
-                title="Fankee website — mobile preview"
-                src="https://fankee.com"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                data-embed-frame
-              ></iframe>
-              <div class="embed-fallback" data-embed-fallback>
-                <span class="mono">Embed blocked</span>
-                <span>Open the site directly if the frame stays blank.</span>
-                <a href="https://fankee.com" target="_blank" rel="noreferrer">Open fankee.com ↗</a>
               </div>
             </div>
           </div>
