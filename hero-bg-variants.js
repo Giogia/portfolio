@@ -391,7 +391,7 @@ void main() {
 }
 `;
 
-  // --- Neural tunnel: randomized filament palette per mount ---
+  // --- Neural tunnel: warm sand/ember filaments ---
   const NEURAL_FS = `
 #ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
@@ -437,10 +437,12 @@ void main() {
 
   float bands = 0.5 + 0.5 * sin(dAcc * 4.5 + t * 2.0);
   vec3 filament = mix(uHot, uHot2, bands);
-  vec3 col = uBase + filament * glow * 0.048 * (0.7 + 0.5 * bands);
-  col = pow(col, vec3(1.05));
-  float vig = smoothstep(1.2, 0.15, length(uv));
-  col *= mix(0.4, 1.0, vig);
+  // Stronger contribution so palette changes actually read on-screen
+  vec3 col = uBase + filament * glow * 0.22 * (0.75 + 0.55 * bands);
+  col += filament * glow * glow * 0.04;
+  col = pow(max(col, 0.0), vec3(0.95));
+  float vig = smoothstep(1.25, 0.12, length(uv));
+  col *= mix(0.35, 1.0, vig);
   gl_FragColor = vec4(col, 1.0);
 }
 `;
@@ -503,10 +505,10 @@ void main() {
     return createPass(container, opts, SQUIRCLE_FS);
   };
   window.initNeuralTunnelBg = function (container, opts) {
-    // Fixed warm editorial palette (paper / ember / rose) — no random cool hues
-    const base = [0.04, 0.035, 0.03];
-    const hot = [0.86, 0.62, 0.38];
-    const hot2 = [0.72, 0.36, 0.32];
+    // High-contrast warm filaments on near-black (clearly different from old cool hues)
+    const base = [0.015, 0.012, 0.01];
+    const hot = [0.98, 0.82, 0.48];   // bright sand-gold
+    const hot2 = [0.92, 0.42, 0.28];  // coral ember
     return createPass(container, opts, NEURAL_FS, (gl, prog, U) => {
       gl.uniform3fv(U('uBase'), new Float32Array(base));
       gl.uniform3fv(U('uHot'), new Float32Array(hot));
