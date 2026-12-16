@@ -633,21 +633,36 @@
       gap: clamp(56px, 10vh, 120px);
       align-items: stretch;
     }
-    /* Side-by-side when both fit: mobile left, desktop right */
+    /* Side-by-side when both fit: mobile left, desktop right, matched height */
     @media (min-width: 980px) {
       .embed-stack {
         flex-direction: row;
-        align-items: end;
+        align-items: stretch;
         gap: 40px;
+        height: min(72vh, 720px);
       }
       .embed-stack .device.phone {
         flex: 0 0 320px;
         max-width: 320px;
         margin-inline: 0;
+        height: 100%;
+        box-sizing: border-box;
       }
       .embed-stack .device.desktop {
         flex: 1 1 auto;
         min-width: 0;
+        height: 100%;
+      }
+      .embed-stack .device.desktop .device-stage {
+        aspect-ratio: auto;
+        flex: 1 1 auto;
+        min-height: 0;
+        height: auto;
+      }
+      .embed-stack .device.phone .phone-screen {
+        height: auto;
+        flex: 1 1 auto;
+        min-height: 0;
       }
     }
     /* Narrow: keep only the mobile frame */
