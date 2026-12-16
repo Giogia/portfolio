@@ -436,16 +436,20 @@ h2.display {
 
 .hero-meta {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
+  grid-template-columns: auto auto;
+  gap: 48px;
   align-items: end;
   margin-top: 60px;
-  max-width: 42em;
+  width: max-content;
+  max-width: 100%;
   font-family: var(--f-mono);
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: rgba(244, 241, 234, 0.7);
+}
+.hero-meta .col {
+  white-space: nowrap;
 }
 .hero-meta .col strong {
   display: block;
