@@ -88,6 +88,7 @@ svg {
 .mono {
   font-family: var(--f-mono);
   font-size: var(--text-xs);
+  font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -104,29 +105,32 @@ svg {
   z-index: 40;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 10px 8px 16px;
+  gap: 8px;
+  padding: 6px 8px 6px 14px;
   border-radius: var(--radius-pill);
   background: var(--glass);
-  border: 1px solid var(--glass-edge);
   backdrop-filter: blur(18px) saturate(1.15);
   -webkit-backdrop-filter: blur(18px) saturate(1.15);
 }
 
 .seg {
   display: inline-flex;
-  border: 1px solid var(--line);
   border-radius: var(--radius-pill);
+  background: var(--tonal-1);
   overflow: hidden;
+  padding: 2px;
+  gap: 2px;
 }
 
 .seg button,
 .seg a {
   font-family: var(--f-mono);
   font-size: 11px;
+  font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 7px 12px;
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
   color: var(--muted);
   transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
@@ -148,69 +152,59 @@ svg {
 }
 
 .ds-band {
-  padding: clamp(56px, 9vh, 96px) 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.ds-band:last-of-type {
-  border-bottom: 0;
+  padding: clamp(64px, 10vh, 112px) 0;
 }
 
 .ds-band-label {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
   color: var(--muted);
 }
 
 .ds-hero-title {
   font-size: var(--text-hero);
-  font-weight: 500;
-  letter-spacing: -0.04em;
-  line-height: 0.94;
+  font-weight: 700;
+  letter-spacing: var(--tracking-display);
+  line-height: 0.96;
   margin: 16px 0 24px;
 }
 
 .ds-display {
   font-size: var(--text-display);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.02;
-  margin-bottom: 16px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-display);
+  margin-bottom: 18px;
 }
 
 .ds-lead {
-  max-width: 38em;
+  max-width: var(--measure-prose);
   font-size: var(--text-xl);
+  font-weight: 400;
   color: var(--muted);
-  line-height: 1.45;
+  line-height: 1.55;
 }
 
 .ds-swatch-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
   gap: 12px;
-  margin-top: 28px;
+  margin-top: 32px;
 }
 
 .ds-swatch {
   min-height: 132px;
   padding: 18px;
   border-radius: var(--radius-8);
-  border: 1px solid var(--line);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
 .ds-type-row {
-  padding: 24px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.ds-type-row:last-child {
-  border-bottom: 0;
+  padding: 20px 0;
 }
 
 .ds-meta-grid {
@@ -227,4 +221,44 @@ svg {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+}
+
+/* Koto Editorial Utilities — Borderless */
+.koto-stat {
+  font-family: var(--f-display);
+  font-size: var(--text-stat);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.koto-stat-caption {
+  font-family: var(--f-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.koto-tag {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  padding: 5px 8px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.koto-photo-slot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
 }

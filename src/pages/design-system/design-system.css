@@ -147,12 +147,14 @@ body.has-cursor.cursor-chip .cursor-ring {
 
 /* Prose & swatches */
 .ds-prose {
-  max-width: 38em;
+  max-width: var(--measure-prose);
   color: var(--muted);
   font-size: 17px;
+  font-weight: 400;
+  line-height: var(--leading-body);
 }
 .ds-prose + .ds-prose {
-  margin-top: 12px;
+  margin-top: 14px;
 }
 .ds-swatch {
   transition: transform 0.35s var(--ease);
@@ -262,33 +264,29 @@ body.has-cursor.cursor-chip .cursor-ring {
   100% { opacity: 0; transform: scale(1.08); }
 }
 
-/* Starter component specimens */
-.comp-stack { margin-top: 36px; display: grid; gap: 20px; }
+/* Starter component specimens — borderless, separated by spacing & tonal fills */
+.comp-stack { margin-top: 44px; display: grid; gap: 48px; }
 .specimen {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-16);
-  padding: 28px;
-  background: var(--paper-2);
+  padding: 0;
+  background: transparent;
 }
 .fake-nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding: 16px 18px;
-  border: 1px solid var(--line);
+  padding: 16px 20px;
   border-radius: var(--radius-8);
-  background: var(--paper);
+  background: var(--paper-2);
 }
 .fake-nav .links { display: flex; gap: 20px; flex-wrap: wrap; }
-.fake-nav a { color: var(--muted); font-size: 14px; transition: color 0.2s ease; }
+.fake-nav a { color: var(--muted); font-size: 14px; font-weight: 500; transition: color 0.2s ease; }
 .fake-nav a:hover { color: var(--ink); }
 
 .section-head-demo {
   display: flex;
   justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  padding: 0 0 16px;
+  padding: 0;
   margin-bottom: 18px;
   color: var(--muted);
 }
@@ -297,16 +295,16 @@ body.has-cursor.cursor-chip .cursor-ring {
   grid-template-columns: 72px 1fr auto;
   gap: 16px;
   align-items: baseline;
-  padding: 18px 4px;
-  border-bottom: 1px solid var(--line);
-  transition: padding 0.35s var(--ease);
+  padding: 16px 14px;
+  margin-inline: -14px;
+  border-radius: var(--radius-8);
+  transition: padding-left 0.35s var(--ease), background 0.25s var(--ease);
 }
-.work-row:last-child { border-bottom: 0; }
-.work-row:hover { padding-left: 12px; }
+.work-row:hover { padding-left: 22px; background: var(--paper-2); }
 .work-row .title {
   font-size: clamp(22px, 3vw, 32px);
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
 .btn {
@@ -348,7 +346,6 @@ body.has-cursor.cursor-chip .cursor-ring {
 }
 .device {
   width: 100%;
-  border: 1px solid var(--line);
   border-radius: var(--radius-16);
   background: var(--paper-2);
   overflow: hidden;
@@ -360,8 +357,7 @@ body.has-cursor.cursor-chip .cursor-ring {
   align-items: center;
   gap: 8px;
   padding: 12px 16px;
-  border-bottom: 1px solid var(--line);
-  background: var(--paper);
+  background: var(--tonal-1);
 }
 .device-chrome .dots { display: flex; gap: 6px; flex-shrink: 0; }
 .device-chrome .dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--tonal-3); }
@@ -409,12 +405,11 @@ body.has-cursor.cursor-chip .cursor-ring {
 .embed-fallback a { color: var(--ink); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 
 .ds-footer {
-  margin-top: 80px;
-  padding: 48px 0 24px;
-  border-top: 1px solid var(--line);
+  margin-top: 96px;
+  padding: 40px 0 24px;
   color: var(--muted);
   display: grid;
   gap: 10px;
-  max-width: 36em;
+  max-width: var(--measure-prose);
 }
 .ds-footer .mono { color: var(--ink); }

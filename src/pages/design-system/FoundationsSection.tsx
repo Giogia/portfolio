@@ -1,3 +1,5 @@
+import { TechBricksSection } from './TechBricksSection';
+
 const EDITORIAL_SWATCHES = [
   { name: 'Paper', token: '--paper', bg: 'var(--paper)', fg: 'var(--ink)', delay: '' },
   { name: 'Paper 2', token: '--paper-2', bg: 'var(--paper-2)', fg: 'var(--ink)', delay: 'reveal-d1' },
@@ -18,7 +20,7 @@ const BRICK_SWATCHES = [
 
 const RADII = [
   { label: 'radius-4', value: '4px' },
-  { label: 'radius-8 (brick)', value: '8px' },
+  { label: 'radius-8 (control)', value: '8px' },
   { label: 'radius-16 (panel)', value: '16px' },
   { label: 'radius-32 (feature)', value: '32px' },
   { label: 'radius-pill', value: '999px' },
@@ -106,6 +108,8 @@ export function FoundationsSection() {
           ))}
         </div>
       </section>
+
+      <TechBricksSection />
 
       <section className="ds-band" id="type">
         <div className="ds-band-label mono">

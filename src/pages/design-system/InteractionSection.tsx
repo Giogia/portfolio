@@ -81,9 +81,9 @@ export function InteractionSection() {
             <p
               style={{
                 fontSize: 'clamp(28px, 4vw, 44px)',
-                fontWeight: 500,
-                letterSpacing: '-0.03em',
-                lineHeight: 1,
+                fontWeight: 700,
+                letterSpacing: '-0.035em',
+                lineHeight: 1.02,
               }}
               data-cursor="difference"
             >

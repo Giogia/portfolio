@@ -29,14 +29,19 @@
   --f-body: var(--f-display);
   --f-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
-  /* Type Scale */
+  /* Type Scale & Rhythm */
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-lg: 1.125rem;
   --text-xl: clamp(1.25rem, 2.2vw, 1.5rem);
-  --text-display: clamp(2.25rem, 6vw, 4rem);
+  --text-display: clamp(2.25rem, 5.8vw, 4rem);
   --text-hero: clamp(3.25rem, 11vw, 7.5rem);
+  --text-stat: clamp(2.75rem, 6.5vw, 5.25rem);
+  --measure-prose: 62ch;
+  --tracking-display: -0.035em;
+  --leading-display: 0.98;
+  --leading-body: 1.58;
 
   /* Layout, Spacing & Radii */
   --gutter: clamp(20px, 4vw, 64px);
@@ -64,22 +69,62 @@
 
   /* Koto-inspired Tech Brick Categories (all >= 4.5:1 WCAG AA contrast) */
   --brick-frontend-bg: #1d4ed8;
-  --brick-frontend-fg: #ffffff;
-  --brick-graphics-bg: #c2410c;
-  --brick-graphics-fg: #ffffff;
+  --brick-frontend-fg: #f7f5f0;
+  --brick-graphics-bg: #ff7a1a;
+  --brick-graphics-fg: #0b0b0b;
   --brick-systems-bg: #047857;
-  --brick-systems-fg: #ffffff;
-  --brick-ai-bg: #6d28d9;
-  --brick-ai-fg: #ffffff;
-  --brick-design-bg: #be185d;
-  --brick-design-fg: #ffffff;
-  --brick-mobile-bg: #f59e0b;
-  --brick-mobile-fg: #141414;
+  --brick-systems-fg: #f7f5f0;
+  --brick-ai-bg: #b89cff;
+  --brick-ai-fg: #0b0b0b;
+  --brick-design-bg: #ff96d6;
+  --brick-design-fg: #0b0b0b;
+  --brick-mobile-bg: #ffd23f;
+  --brick-mobile-fg: #0b0b0b;
+
+  /* 10-Token Koto AWS Spectrum (ink-first contrast on high-luminance tiles) */
+  --brick-volt-lime-bg: #7ce85b;
+  --brick-volt-lime-fg: #0b0b0b;
+  --brick-bubble-pink-bg: #ff96d6;
+  --brick-bubble-pink-fg: #0b0b0b;
+  --brick-aws-tangerine-bg: #ff7a1a;
+  --brick-aws-tangerine-fg: #0b0b0b;
+  --brick-electric-violet-bg: #b89cff;
+  --brick-electric-violet-fg: #0b0b0b;
+  --brick-cyan-pulse-bg: #5ce1e6;
+  --brick-cyan-pulse-fg: #0b0b0b;
+  --brick-sun-amber-bg: #ffd23f;
+  --brick-sun-amber-fg: #0b0b0b;
+  --brick-cobalt-ink-bg: #1d4ed8;
+  --brick-cobalt-ink-fg: #f7f5f0;
+  --brick-crimson-core-bg: #c81e3a;
+  --brick-crimson-core-fg: #f7f5f0;
+  --brick-obsidian-bg: #0a0a0a;
+  --brick-obsidian-fg: #f7f5f0;
+  --brick-chalk-bg: #f7f5f0;
+  --brick-chalk-fg: #0b0b0b;
+
+  /* Optional Koto Canvas Accent */
+  --canvas-olive: #4a4e2a;
+  --canvas-olive-fg: #f7f5f0;
+
+  /* Named Koto Triad Variables */
+  --triad-aws-1: var(--brick-aws-tangerine-bg);
+  --triad-aws-2: var(--brick-bubble-pink-bg);
+  --triad-aws-3: var(--brick-volt-lime-bg);
+  --triad-terminal-1: var(--brick-obsidian-bg);
+  --triad-terminal-2: var(--brick-cyan-pulse-bg);
+  --triad-terminal-3: var(--brick-electric-violet-bg);
+  --triad-swiss-1: var(--brick-chalk-bg);
+  --triad-swiss-2: var(--brick-cobalt-ink-bg);
+  --triad-swiss-3: var(--brick-sun-amber-bg);
+  --triad-signal-1: var(--brick-crimson-core-bg);
+  --triad-signal-2: var(--brick-obsidian-bg);
+  --triad-signal-3: var(--brick-volt-lime-bg);
 
   --brick-size-sm: 32px;
   --brick-size-md: 48px;
   --brick-size-lg: 64px;
-  --brick-radius: var(--radius-8);
+  --brick-radius: 0px;
 }
 
 [data-theme='dark'] {

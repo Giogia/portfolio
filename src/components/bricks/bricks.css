@@ -1,0 +1,275 @@
+/* ==========================================================================
+   Tech Brick Library — Koto AWS-inspired 1:1 modular tiles
+   Uses category tokens from src/styles/tokens.css
+   ========================================================================== */
+
+.tech-brick {
+  display: inline-grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--brick-radius);
+  flex-shrink: 0;
+  position: relative;
+  user-select: none;
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease),
+    filter var(--dur-fast) var(--ease);
+}
+
+.tech-brick svg {
+  width: 60%;
+  height: 60%;
+  display: block;
+}
+
+.tech-brick--sm {
+  width: var(--brick-size-sm);
+  height: var(--brick-size-sm);
+  border-radius: 0;
+}
+
+.tech-brick--md {
+  width: var(--brick-size-md);
+  height: var(--brick-size-md);
+  border-radius: 0;
+}
+
+.tech-brick--lg {
+  width: var(--brick-size-lg);
+  height: var(--brick-size-lg);
+  border-radius: 0;
+}
+
+.tech-brick--inline {
+  display: inline-grid;
+  place-items: center;
+  width: 0.78em;
+  height: 0.78em;
+  border-radius: 0;
+  vertical-align: baseline;
+  margin-inline: 0.08em;
+}
+
+@supports (height: 1cap) {
+  .tech-brick--inline {
+    width: 1cap;
+    height: 1cap;
+  }
+}
+
+.tech-brick--inline svg {
+  width: 60%;
+  height: 60%;
+}
+
+.tech-brick--interactive {
+  cursor: pointer;
+}
+
+.tech-brick--interactive:hover {
+  transform: translateY(-3px) scale(1.04);
+  filter: brightness(1.06);
+}
+
+.tech-brick--interactive:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.tech-brick--active {
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink);
+  transform: translateY(-2px) scale(1.04);
+  z-index: 3;
+}
+
+.tech-brick--edged {
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.tech-brick--edged.tech-brick--active {
+  box-shadow: inset 0 0 0 1px var(--line-strong), 0 0 0 2px var(--paper), 0 0 0 4px var(--ink);
+}
+
+/* Inline typographic letter-swap */
+.brick-word {
+  display: inline;
+}
+
+.brick-word__visual {
+  display: inline;
+}
+
+/* Responsive Mosaic / Wave */
+.brick-mosaic {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+  padding: 6px 2px;
+}
+
+.brick-mosaic__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.brick-mosaic--wave .brick-mosaic__row:nth-child(2) {
+  padding-left: 26px;
+}
+
+.brick-mosaic--wave .brick-mosaic__row:nth-child(3) {
+  padding-left: 52px;
+}
+
+@media (max-width: 640px) {
+  .brick-mosaic--wave .brick-mosaic__row:nth-child(2) {
+    padding-left: 14px;
+  }
+  .brick-mosaic--wave .brick-mosaic__row:nth-child(3) {
+    padding-left: 28px;
+  }
+}
+
+.brick-mosaic__cell {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.28s var(--ease);
+}
+
+.brick-mosaic__cell--near {
+  transform: translateY(-4px) scale(1.03);
+  z-index: 2;
+}
+
+.brick-mosaic__cell--top {
+  z-index: 4;
+}
+
+.brick-mosaic--seam-bleed {
+  gap: 0;
+}
+.brick-mosaic--seam-bleed .brick-mosaic__row {
+  gap: 0;
+}
+
+.brick-mosaic--seam-overlap {
+  gap: 0;
+  padding: 8px 6px;
+}
+.brick-mosaic--seam-overlap .brick-mosaic__row {
+  gap: 0;
+}
+.brick-mosaic--seam-overlap .brick-mosaic__row + .brick-mosaic__row {
+  margin-top: -4px;
+}
+.brick-mosaic--seam-overlap .brick-mosaic__cell + .brick-mosaic__cell,
+.brick-mosaic--seam-overlap .brick-mosaic__cell + .brick-mosaic__spacer,
+.brick-mosaic--seam-overlap .brick-mosaic__spacer + .brick-mosaic__cell {
+  margin-left: -4px;
+}
+
+.brick-mosaic__spacer {
+  display: inline-grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--brick-radius);
+  background: var(--tonal-2);
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+
+.brick-mosaic__spacer--ascii {
+  background: transparent;
+  opacity: 0.72;
+  color: var(--ink-soft);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  line-height: 1.1;
+  letter-spacing: 0.14em;
+  text-align: center;
+  word-break: break-all;
+  padding: 4px;
+}
+
+.brick-mosaic__spacer--sm {
+  width: var(--brick-size-sm);
+  height: var(--brick-size-sm);
+  border-radius: 0;
+}
+
+.brick-mosaic__spacer--md {
+  width: var(--brick-size-md);
+  height: var(--brick-size-md);
+  border-radius: 0;
+}
+
+.brick-mosaic__spacer--lg {
+  width: var(--brick-size-lg);
+  height: var(--brick-size-lg);
+  border-radius: 0;
+}
+
+/* Morphing geometric icon */
+.morph-brick {
+  overflow: visible;
+}
+
+.morph-brick__piece {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 420ms var(--ease), rx 420ms var(--ease);
+}
+
+/* Multi-tile morphing compositions */
+.morph-grid {
+  display: inline-grid;
+  width: fit-content;
+}
+
+.morph-grid--1x2 {
+  grid-template-columns: repeat(2, auto);
+}
+
+.morph-grid--2x2 {
+  grid-template-columns: repeat(2, auto);
+}
+
+.morph-grid--3x2 {
+  grid-template-columns: repeat(3, auto);
+}
+
+.morph-grid--bleed {
+  gap: 0;
+}
+
+.morph-grid--spaced {
+  gap: 8px;
+}
+
+/* Coarse pixel-art / dither frame */
+.pixel-frame {
+  width: 100%;
+  overflow: hidden;
+  background: var(--brick-obsidian-bg);
+}
+
+.pixel-frame__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-brick,
+  .tech-brick--interactive:hover,
+  .tech-brick--interactive:active,
+  .tech-brick--active,
+  .brick-mosaic__cell,
+  .brick-mosaic__cell--near,
+  .morph-brick__piece {
+    transform: none !important;
+    transition: none !important;
+  }
+}
