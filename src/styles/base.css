@@ -1,0 +1,230 @@
+/* ==========================================================================
+   Base Reset, Accessibility & Editorial Primitives
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
+}
+
+body {
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Visually hidden crawler / agent profile block in index.html */
+.agent-profile {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Shared Editorial Primitives */
+.mono {
+  font-family: var(--f-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.soft {
+  color: var(--muted);
+}
+
+.glass-bar {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 8px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+}
+
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.seg button,
+.seg a {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 7px 12px;
+  color: var(--muted);
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.seg button[aria-pressed='true'],
+.seg a[aria-current='page'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Design System Page Layout */
+.ds-main {
+  padding: 112px var(--gutter) 128px;
+}
+
+.ds-wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+
+.ds-band {
+  padding: clamp(56px, 9vh, 96px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ds-band:last-of-type {
+  border-bottom: 0;
+}
+
+.ds-band-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+  color: var(--muted);
+}
+
+.ds-hero-title {
+  font-size: var(--text-hero);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 0.94;
+  margin: 16px 0 24px;
+}
+
+.ds-display {
+  font-size: var(--text-display);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  margin-bottom: 16px;
+}
+
+.ds-lead {
+  max-width: 38em;
+  font-size: var(--text-xl);
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.ds-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.ds-swatch {
+  min-height: 132px;
+  padding: 18px;
+  border-radius: var(--radius-8);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ds-type-row {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ds-type-row:last-child {
+  border-bottom: 0;
+}
+
+.ds-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.ds-panel {
+  min-height: 120px;
+  padding: 20px;
+  border-radius: var(--radius-16);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}

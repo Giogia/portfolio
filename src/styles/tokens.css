@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Design Tokens — Giovanni Tommasi Portfolio
+   Preserves warm paper / near-black editorial tokens from design-system.html
+   and adds WCAG AA Koto-inspired Tech Brick category tokens.
+   ========================================================================== */
+
+:root,
+[data-theme='light'] {
+  /* Editorial Surfaces & Ink */
+  --paper: #f7f5f0;
+  --paper-2: #efece5;
+  --ink: #141414;
+  --ink-deep: #0a0a0a;
+  --ink-soft: rgba(20, 20, 20, 0.58);
+  --muted: rgba(20, 20, 20, 0.62);
+  --line: rgba(20, 20, 20, 0.12);
+  --line-strong: rgba(20, 20, 20, 0.28);
+
+  /* Tonal Steps & Glass Chrome */
+  --tonal-1: #f0ede6;
+  --tonal-2: #e5e1d6;
+  --tonal-3: #d8d3c7;
+  --glass: rgba(228, 224, 214, 0.55);
+  --glass-edge: rgba(20, 20, 20, 0.14);
+  --focus: #141414;
+
+  /* Typography */
+  --f-display: 'Space Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --f-body: var(--f-display);
+  --f-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 2.2vw, 1.5rem);
+  --text-display: clamp(2.25rem, 6vw, 4rem);
+  --text-hero: clamp(3.25rem, 11vw, 7.5rem);
+
+  /* Layout, Spacing & Radii */
+  --gutter: clamp(20px, 4vw, 64px);
+  --maxw: 1120px;
+  --maxw-wide: 1440px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-4: 4px;
+  --radius-8: 8px;
+  --radius-16: 16px;
+  --radius-32: 32px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 650ms;
+
+  /* Koto-inspired Tech Brick Categories (all >= 4.5:1 WCAG AA contrast) */
+  --brick-frontend-bg: #1d4ed8;
+  --brick-frontend-fg: #ffffff;
+  --brick-graphics-bg: #c2410c;
+  --brick-graphics-fg: #ffffff;
+  --brick-systems-bg: #047857;
+  --brick-systems-fg: #ffffff;
+  --brick-ai-bg: #6d28d9;
+  --brick-ai-fg: #ffffff;
+  --brick-design-bg: #be185d;
+  --brick-design-fg: #ffffff;
+  --brick-mobile-bg: #f59e0b;
+  --brick-mobile-fg: #141414;
+
+  --brick-size-sm: 32px;
+  --brick-size-md: 48px;
+  --brick-size-lg: 64px;
+  --brick-radius: var(--radius-8);
+}
+
+[data-theme='dark'] {
+  --paper: #0a0a0a;
+  --paper-2: #121212;
+  --ink: #f3f0e8;
+  --ink-soft: rgba(243, 240, 232, 0.64);
+  --muted: rgba(243, 240, 232, 0.68);
+  --line: rgba(243, 240, 232, 0.14);
+  --line-strong: rgba(243, 240, 232, 0.3);
+  --tonal-1: #121212;
+  --tonal-2: #1a1a1a;
+  --tonal-3: #242424;
+  --glass: color-mix(in srgb, var(--paper) 72%, rgba(243, 240, 232, 0.1));
+  --glass-edge: rgba(243, 240, 232, 0.16);
+  --focus: #f3f0e8;
+}

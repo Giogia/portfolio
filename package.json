@@ -3,11 +3,13 @@
   "version": "1.0.0",
   "description": "Personal portfolio site for Giovanni Tommasi — Product & Design Engineer (Milan, IT).",
   "private": true,
+  "type": "module",
   "scripts": {
     "generate": "node scripts/generate.mjs",
-    "build": "npm run generate",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 8080",
     "serve": "python3 -m http.server 8080",
-    "dev": "npm run generate && npm run serve",
     "pdf": "\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless=new --disable-gpu --allow-file-access-from-files --no-pdf-header-footer --run-all-compositor-stages-before-draw --virtual-time-budget=20000 --print-to-pdf=cv/Giovanni-Tommasi-CV.pdf cv/Giovanni-Tommasi-CV.html",
     "prepare": "husky"
   },
@@ -17,9 +19,19 @@
   },
   "license": "ISC",
   "homepage": "https://giogia.github.io/portfolio/",
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.5.0"
+  },
   "devDependencies": {
     "@babel/core": "^7.26.0",
     "@babel/preset-react": "^7.26.3",
-    "husky": "^9.1.7"
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "husky": "^9.1.7",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
   }
 }
