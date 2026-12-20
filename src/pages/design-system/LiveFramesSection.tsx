@@ -20,7 +20,7 @@ export function LiveFramesSection() {
         </h2>
         <p className="ds-prose reveal reveal-d1" data-cursor="lens">
           One desktop and one mobile viewport against live work — Mia Platform design system on
-          desktop, a Fankee library track on mobile.
+          desktop, a public Fankee library track on mobile.
         </p>
 
         <div className="embed-stack reveal">
@@ -88,8 +88,8 @@ export function LiveFramesSection() {
       <footer className="ds-footer reveal">
         <p className="mono">Design system</p>
         <p>
-          Tokens, materials, motion, and starter components for Giovanni Tommasi’s portfolio
-          identity.
+          Tokens, materials, kinetic Tech Bricks, and monochrome starter shells for Giovanni
+          Tommasi’s portfolio identity.
         </p>
       </footer>
     </>

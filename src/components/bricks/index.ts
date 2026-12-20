@@ -1,5 +1,30 @@
 export { TechBrick, type TechBrickProps, type TechBrickSize } from './TechBrick';
-export { BrickWord, type BrickWordProps, type BrickSwap } from './BrickWord';
+export {
+  BrickIconStage,
+  BRICK_ANIMATIONS,
+  type BrickIconStageProps,
+  type BrickAnimationVariant,
+} from './BrickIconStage';
+export {
+  BrickWord,
+  type BrickWordProps,
+  type BrickWordMode,
+  type BrickSwap,
+} from './BrickWord';
+export {
+  KineticBrickStage,
+  type KineticBrickStageProps,
+  type KineticWavePattern,
+} from './KineticBrickStage';
+export {
+  TiledMediaCanvas,
+  type TiledMediaCanvasProps,
+} from './TiledMediaCanvas';
+export {
+  TILED_PALETTES,
+  type TiledProceduralScene,
+  type TiledBandPalette,
+} from './tiledMediaShaders';
 export {
   BrickMosaic,
   type BrickMosaicProps,
@@ -7,12 +32,6 @@ export {
   type BrickMosaicSeam,
   type BrickMosaicDensity,
 } from './BrickMosaic';
-export {
-  MorphBrickIcon,
-  MORPH_SHAPES,
-  type MorphBrickIconProps,
-  type MorphShape,
-} from './MorphBrickIcon';
 export {
   MorphBrickGrid,
   type MorphBrickGridProps,

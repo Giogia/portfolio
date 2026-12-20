@@ -186,4 +186,3 @@ export const BRICK_ICONS: Record<BrickIconId, BrickIconMeta> = {
 };
 
 export const BRICK_ICON_LIST: BrickIconMeta[] = Object.values(BRICK_ICONS);
-export { MORPH_SHAPES, type MorphShape } from './MorphBrickIcon';

@@ -143,7 +143,7 @@ svg {
 
 /* Design System Page Layout */
 .ds-main {
-  padding: 112px var(--gutter) 128px;
+  padding: 128px var(--gutter) 160px;
 }
 
 .ds-wrap {
@@ -152,7 +152,7 @@ svg {
 }
 
 .ds-band {
-  padding: clamp(64px, 10vh, 112px) 0;
+  padding: clamp(80px, 12vh, 144px) 0;
 }
 
 .ds-band-label {
@@ -189,15 +189,15 @@ svg {
 
 .ds-swatch-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(172px, 1fr));
+  gap: 8px;
   margin-top: 32px;
 }
 
 .ds-swatch {
-  min-height: 132px;
+  min-height: 128px;
   padding: 18px;
-  border-radius: var(--radius-8);
+  border-radius: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;

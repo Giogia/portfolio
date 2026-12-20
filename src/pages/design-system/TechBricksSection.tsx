@@ -1,192 +1,150 @@
 import { useState } from 'react';
 import {
-  BRICK_ICONS,
-  BRICK_ICON_LIST,
   BRICK_TRIADS,
   BRICK_TRIAD_LIST,
-  BrickMosaic,
   BrickWord,
-  KOTO_PALETTE,
-  TechBrick,
-  type BrickIconId,
-  type BrickMosaicDensity,
-  type BrickMosaicPreset,
-  type BrickMosaicSeam,
+  KineticBrickStage,
   type BrickTriadId,
+  type KineticWavePattern,
 } from '../../components/bricks';
 import { MorphAndMediaDemo } from './MorphAndMediaDemo';
 
-const PRESETS: BrickMosaicPreset[] = ['wave', 'bands', 'pixel'];
-const SEAMS: BrickMosaicSeam[] = ['spaced', 'bleed', 'overlap'];
-const DENSITIES: BrickMosaicDensity[] = ['blocks', 'ascii'];
+const WAVE_PATTERNS: { id: KineticWavePattern; label: string }[] = [
+  { id: 'staircase', label: 'Staircase Cascade' },
+  { id: 'conveyor-4x3', label: '4×3 Wave Matrix' },
+  { id: 'harmonic-bar', label: 'Harmonic Bar' },
+];
 
 export function TechBricksSection() {
-  const [activeIcon, setActiveIcon] = useState<BrickIconId | null>(null);
-  const [triad, setTriad] = useState<BrickTriadId | 'category'>('aws-deployed');
-  const [preset, setPreset] = useState<BrickMosaicPreset>('pixel');
-  const [seam, setSeam] = useState<BrickMosaicSeam>('bleed');
-  const [density, setDensity] = useState<BrickMosaicDensity>('ascii');
-
-  const activeTriad = triad === 'category' ? undefined : triad;
-
-  const handleToggleIcon = (icon: BrickIconId) => {
-    setActiveIcon((prev) => (prev === icon ? null : icon));
-  };
+  const [triad, setTriad] = useState<BrickTriadId>('aws-deployed');
+  const [pattern, setPattern] = useState<KineticWavePattern>('conveyor-4x3');
+  const [playing, setPlaying] = useState(true);
+  const activeTones = BRICK_TRIADS[triad].tones;
 
   return (
     <section className="ds-band" id="tech-bricks">
       <div className="ds-band-label mono">
-        <span>(02c) — Tech Bricks</span>
-        <span>Koto AWS Palette · Triads · Mosaic</span>
+        <span>(02c) — Kinetic Tech Bricks &amp; Tiled Media</span>
+        <span>Multi-Color Waves · Typewriter · Tiled Media</span>
       </div>
       <h2 className="ds-display reveal" data-cursor="difference">
-        High-voltage ink-first tiles.
+        Structured waves.
+        <br />
+        Tiled media.
       </h2>
       <p className="ds-prose reveal reveal-d1" data-cursor="lens">
-        Sharp 1:1 square tiles pairing high-luminance pastels/neons with near-black ink (#0B0B0B)
-        and deep anchors with warm chalk. Organized into 4 signature triads for intentional color
-        tension.
+        Tiles propagate in deterministic multi-color waves (6–7 coordinated heatmap &amp; earth
+        stops per pattern), lead typewriter reveals or sweep cleanly across whole phrases, and
+        quantize real images or videos into live brick mosaics.
       </p>
 
-      <div className="ds-swatch-grid" style={{ marginTop: 28 }}>
-        {KOTO_PALETTE.map((tone) => (
-          <div
-            key={tone.id}
-            className="ds-swatch reveal"
-            style={{
-              background: `var(--brick-${tone.id}-bg)`,
-              color: `var(--brick-${tone.id}-fg)`,
-              borderRadius: 0,
-              minHeight: 108,
-            }}
-            data-cursor="surface"
+      <div style={{ marginTop: 32, display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
+        <div className="seg" role="group" aria-label="Color pattern" style={{ flexWrap: 'wrap' }}>
+          {BRICK_TRIAD_LIST.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              aria-pressed={triad === t.id}
+              onClick={() => setTriad(t.id)}
+              data-cursor="chip"
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <div className="seg" role="group" aria-label="Kinetic motion toggle">
+          <button
+            type="button"
+            aria-pressed={playing}
+            onClick={() => setPlaying((p) => !p)}
+            data-cursor="chip"
           >
-            <span className="mono">{tone.label}</span>
-            <div>
-              <div className="mono">{tone.hex} / {tone.fg}</div>
-              <div style={{ fontSize: 12, opacity: 0.82 }}>{tone.role}</div>
-            </div>
-          </div>
-        ))}
+            {playing ? 'Live motion' : 'Paused'}
+          </button>
+        </div>
+      </div>
+
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 14, flexWrap: 'wrap' }}>
+        <div style={{ display: 'inline-flex', height: 10 }} aria-hidden="true">
+          {activeTones.map((tone) => (
+            <span
+              key={tone}
+              style={{ width: 22, height: 10, background: `var(--brick-${tone}-bg)` }}
+            />
+          ))}
+        </div>
+        <span className="mono soft">{BRICK_TRIADS[triad].description}</span>
       </div>
 
       <div className="comp-stack">
         <div className="specimen reveal" data-cursor="surface">
-          <div className="section-head-demo mono">
-            <span>Sizes &amp; Icon Registry ({BRICK_ICON_LIST.length} icons)</span>
-            <span>
-              {activeIcon ? `Filter: ${BRICK_ICONS[activeIcon].label}` : 'Click any brick'}
-            </span>
-          </div>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', marginBottom: 18 }}>
-            <TechBrick icon="react" tone="aws-tangerine" size="sm" />
-            <TechBrick icon="webgl" tone="bubble-pink" size="md" />
-            <TechBrick icon="ai" tone="volt-lime" size="lg" />
-            <span className="mono soft">sm (32px) · md (48px) · lg (64px)</span>
-          </div>
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            {BRICK_ICON_LIST.map((item, idx) => (
-              <TechBrick
-                key={item.id}
-                icon={item.id}
-                tone={activeTriad ? BRICK_TRIADS[activeTriad].tones[idx % 3] : undefined}
-                size="md"
-                active={activeIcon === item.id}
-                onClick={handleToggleIcon}
-              />
-            ))}
-          </div>
-        </div>
-
-        <div className="specimen reveal" data-cursor="surface">
-          <div className="section-head-demo mono" style={{ alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
-            <span>Signature Triads &amp; BrickWord</span>
-            <div className="seg" role="group" aria-label="Color triad">
-              {BRICK_TRIAD_LIST.map((t) => (
+          <div
+            className="section-head-demo mono"
+            style={{ alignItems: 'center', flexWrap: 'wrap', gap: 10 }}
+          >
+            <span>Choreographed Wave Patterns ({activeTones.length}-Color Spectrum)</span>
+            <div className="seg" role="group" aria-label="Wave pattern">
+              {WAVE_PATTERNS.map((wp) => (
                 <button
-                  key={t.id}
+                  key={wp.id}
                   type="button"
-                  aria-pressed={triad === t.id}
-                  onClick={() => setTriad(t.id)}
+                  aria-pressed={pattern === wp.id}
+                  onClick={() => setPattern(wp.id)}
                   data-cursor="chip"
                 >
-                  {t.label}
+                  {wp.label}
                 </button>
               ))}
-              <button
-                type="button"
-                aria-pressed={triad === 'category'}
-                onClick={() => setTriad('category')}
-                data-cursor="chip"
-              >
-                Category
-              </button>
             </div>
           </div>
-          {activeTriad && (
-            <p className="mono soft" style={{ marginBottom: 16 }}>
-              {BRICK_TRIADS[activeTriad].description}
-            </p>
-          )}
-          <div style={{ display: 'grid', gap: 14 }}>
-            <BrickWord
-              as="p"
-              text="DESIGN ENGINEER"
-              triad={activeTriad}
-              swaps={{ 1: 'figma', 8: 'react', 13: 'ai' }}
-              className="ds-display"
-            />
-            <BrickWord
-              as="p"
-              text="INTERACTIVE WEB"
-              triad={activeTriad}
-              swaps={{ 5: 'webgl', 10: 'vite', 13: 'typescript' }}
-              className="ds-display"
-            />
-          </div>
-        </div>
-
-        <div className="specimen reveal" data-cursor="surface">
-          <div className="section-head-demo mono" style={{ alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
-            <span>BrickMosaic — Seam &amp; ASCII Density</span>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-              <div className="seg" role="group" aria-label="Mosaic preset">
-                {PRESETS.map((p) => (
-                  <button key={p} type="button" aria-pressed={preset === p} onClick={() => setPreset(p)} data-cursor="chip">
-                    {p}
-                  </button>
-                ))}
-              </div>
-              <div className="seg" role="group" aria-label="Tile seam">
-                {SEAMS.map((s) => (
-                  <button key={s} type="button" aria-pressed={seam === s} onClick={() => setSeam(s)} data-cursor="chip">
-                    {s}
-                  </button>
-                ))}
-              </div>
-              <div className="seg" role="group" aria-label="Spacer density">
-                {DENSITIES.map((d) => (
-                  <button key={d} type="button" aria-pressed={density === d} onClick={() => setDensity(d)} data-cursor="chip">
-                    {d}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-          <BrickMosaic
-            preset={preset}
-            triad={activeTriad}
-            seam={seam}
-            density={density}
-            size="md"
-            activeIcon={activeIcon}
-            onSelectIcon={handleToggleIcon}
+          <KineticBrickStage
+            pattern={pattern}
+            triad={triad}
+            autoPlay={playing}
+            unitPx={pattern === 'conveyor-4x3' ? 52 : 46}
+            intervalMs={pattern === 'staircase' ? 760 : 1450}
           />
         </div>
 
-        <MorphAndMediaDemo triad={activeTriad} />
+        <div className="specimen reveal" data-cursor="surface">
+          <div className="section-head-demo mono">
+            <span>BrickWord — Typewriter Reveal &amp; Full-Word Wave</span>
+            <span>Hover or click phrase to replay</span>
+          </div>
+          <div style={{ display: 'grid', gap: 22 }}>
+            <div>
+              <p className="mono soft" style={{ marginBottom: 8 }}>
+                Typewriter cursor bricks (click to replay)
+              </p>
+              <BrickWord
+                as="p"
+                text="Change happens brick by brick."
+                mode="typewriter"
+                hoverMode="wave"
+                triad={triad}
+                startDelayMs={180}
+                className="ds-display"
+              />
+            </div>
+            <div>
+              <p className="mono soft" style={{ marginBottom: 8 }}>
+                Full-word wave sweep (hover or live loop)
+              </p>
+              <BrickWord
+                as="p"
+                text="Level up every idea."
+                mode="wave"
+                hoverMode="wave"
+                triad={triad}
+                startDelayMs={900}
+                repeatMs={playing ? 5200 : 0}
+                className="ds-display"
+              />
+            </div>
+          </div>
+        </div>
+
+        <MorphAndMediaDemo triad={triad} autoPlay={playing} />
       </div>
     </section>
   );

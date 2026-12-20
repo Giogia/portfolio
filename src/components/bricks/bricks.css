@@ -11,8 +11,12 @@
   flex-shrink: 0;
   position: relative;
   user-select: none;
-  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease),
-    filter var(--dur-fast) var(--ease);
+  transition:
+    transform var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease),
+    filter var(--dur-fast) var(--ease),
+    background-color 360ms var(--ease),
+    color 360ms var(--ease);
 }
 
 .tech-brick svg {
@@ -39,24 +43,40 @@
   border-radius: 0;
 }
 
+.tech-brick--xl {
+  width: 96px;
+  height: 96px;
+  border-radius: 0;
+}
+
 .tech-brick--inline {
-  display: inline-grid;
-  place-items: center;
-  width: 0.78em;
-  height: 0.78em;
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  width: 0.72em;
+  min-width: 0.72em;
+  height: 0.72em;
+  min-height: 0.72em;
+  flex-shrink: 0;
+  line-height: 1;
   border-radius: 0;
   vertical-align: baseline;
-  margin-inline: 0.08em;
+  margin-inline: 0.06em;
 }
 
 @supports (height: 1cap) {
   .tech-brick--inline {
     width: 1cap;
+    min-width: 1cap;
     height: 1cap;
+    min-height: 1cap;
   }
 }
 
 .tech-brick--inline svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
   width: 60%;
   height: 60%;
 }
@@ -88,13 +108,143 @@
   box-shadow: inset 0 0 0 1px var(--line-strong), 0 0 0 2px var(--paper), 0 0 0 4px var(--ink);
 }
 
-/* Inline typographic letter-swap */
+/* Inline typographic wave & typewriter cursor bricks (zero layout shift) */
 .brick-word {
   display: inline;
+  cursor: pointer;
 }
 
 .brick-word__visual {
   display: inline;
+}
+
+.brick-word__type-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.brick-word__sizer {
+  visibility: hidden;
+  pointer-events: none;
+  white-space: pre-wrap;
+}
+
+.brick-word__type-live {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: -1.1em;
+  white-space: pre-wrap;
+}
+
+.brick-word__cell {
+  position: relative;
+  display: inline-block;
+}
+
+.brick-word__wave-overlay {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.brick-word__wave-overlay::before {
+  content: '\200B';
+}
+
+.brick-word__wave-overlay .tech-brick--inline {
+  margin-inline: 0;
+}
+
+.brick-word__ghost {
+  display: inline;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Structured Wave Patterns: Staircase, 4x3 Conveyor Matrix & Harmonic Bar */
+.kinetic-stage {
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+
+.kinetic-stage__tile {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 0;
+  will-change: transform, opacity;
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms var(--ease),
+    background-color 420ms var(--ease),
+    color 420ms var(--ease);
+}
+
+.kinetic-stage__tile svg,
+.kinetic-matrix__cell svg,
+.kinetic-harmonic__tile svg {
+  width: 58%;
+  height: 58%;
+  display: block;
+}
+
+.kinetic-matrix {
+  display: inline-grid;
+  cursor: pointer;
+  user-select: none;
+}
+
+.kinetic-matrix__cell {
+  display: grid;
+  place-items: center;
+  border-radius: 0;
+  transition:
+    background-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kinetic-harmonic {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0;
+  min-height: 150px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.kinetic-harmonic__tile {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 0;
+  transform-origin: bottom center;
+  transition:
+    width 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 420ms var(--ease),
+    color 420ms var(--ease);
+}
+
+/* Real-time Tiled Image / Video / Procedural Koto Shader Stage */
+.tiled-media {
+  width: 100%;
+  overflow: hidden;
+  background: var(--brick-obsidian-bg);
+}
+
+.tiled-media__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 /* Responsive Mosaic / Wave */
@@ -209,18 +359,85 @@
   border-radius: 0;
 }
 
-/* Morphing geometric icon */
-.morph-brick {
-  overflow: visible;
+/* Real SVG logo choreography inside a single TechBrick */
+.tech-brick__stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 
-.morph-brick__piece {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 420ms var(--ease), rx 420ms var(--ease);
+.tech-brick__layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
 }
 
-/* Multi-tile morphing compositions */
+.tech-brick__layer--enter-from-right { animation: brickInRight 340ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.tech-brick__layer--exit-from-right { animation: brickOutLeft 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.tech-brick__layer--enter-from-bottom { animation: brickInBottom 340ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.tech-brick__layer--exit-from-bottom { animation: brickOutTop 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.tech-brick__layer--enter-from-left { animation: brickInLeft 340ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.tech-brick__layer--exit-from-left { animation: brickOutRight 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.tech-brick__layer--enter-from-top { animation: brickInTop 340ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.tech-brick__layer--exit-from-top { animation: brickOutBottom 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.tech-brick__layer--enter-iris-wipe { animation: brickInIris 360ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.tech-brick__layer--exit-iris-wipe { animation: brickOutIris 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.tech-brick__layer--enter-flip-spin { animation: brickInSpin 360ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.tech-brick__layer--exit-flip-spin { animation: brickOutSpin 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes brickInRight {
+  from { transform: translateX(108%); }
+  to { transform: translateX(0); }
+}
+@keyframes brickOutLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(-108%); }
+}
+@keyframes brickInBottom {
+  from { transform: translateY(108%); }
+  to { transform: translateY(0); }
+}
+@keyframes brickOutTop {
+  from { transform: translateY(0); }
+  to { transform: translateY(-108%); }
+}
+@keyframes brickInLeft {
+  from { transform: translateX(-108%); }
+  to { transform: translateX(0); }
+}
+@keyframes brickOutRight {
+  from { transform: translateX(0); }
+  to { transform: translateX(108%); }
+}
+@keyframes brickInTop {
+  from { transform: translateY(-108%); }
+  to { transform: translateY(0); }
+}
+@keyframes brickOutBottom {
+  from { transform: translateY(0); }
+  to { transform: translateY(108%); }
+}
+@keyframes brickInIris {
+  from { clip-path: inset(50%); transform: scale(0.66); }
+  to { clip-path: inset(0); transform: scale(1); }
+}
+@keyframes brickOutIris {
+  from { clip-path: inset(0); transform: scale(1); }
+  to { clip-path: inset(50%); transform: scale(1.22); }
+}
+@keyframes brickInSpin {
+  from { opacity: 0; transform: rotate(-90deg) scale(0.55); }
+  to { opacity: 1; transform: rotate(0deg) scale(1); }
+}
+@keyframes brickOutSpin {
+  from { opacity: 1; transform: rotate(0deg) scale(1); }
+  to { opacity: 0; transform: rotate(90deg) scale(0.55); }
+}
+
+/* Multi-tile choreographed compositions */
 .morph-grid {
   display: inline-grid;
   width: fit-content;
@@ -267,9 +484,17 @@
   .tech-brick--interactive:active,
   .tech-brick--active,
   .brick-mosaic__cell,
-  .brick-mosaic__cell--near,
-  .morph-brick__piece {
+  .brick-mosaic__cell--near {
     transform: none !important;
+    transition: none !important;
+  }
+  .tech-brick__layer,
+  .brick-word__flash {
+    animation: none !important;
+  }
+  .kinetic-stage__tile,
+  .kinetic-matrix__cell,
+  .kinetic-harmonic__tile {
     transition: none !important;
   }
 }

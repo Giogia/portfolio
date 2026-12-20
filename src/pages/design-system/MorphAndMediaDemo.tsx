@@ -1,33 +1,74 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import portraitUrl from '../../../assets/portrait.jpg';
 import {
-  MORPH_SHAPES,
-  MorphBrickGrid,
-  PixelArtFrame,
+  BRICK_ANIMATIONS,
+  BRICK_ICON_LIST,
+  BRICK_TRIADS,
+  TILED_PALETTES,
+  TechBrick,
+  TiledMediaCanvas,
   type BrickTriadId,
-  type PixelMotif,
+  type TiledProceduralScene,
 } from '../../components/bricks';
 
-const MOTIFS: PixelMotif[] = ['rocket', 'spectrum', 'orbit'];
+type MediaMode = TiledProceduralScene | 'portrait' | 'custom';
 
-const SAMPLE_TAGS = [
-  { label: 'Tier 1', tone: 'volt-lime' },
-  { label: 'WebGL 2.0', tone: 'cyan-pulse' },
-  { label: 'Design Systems', tone: 'bubble-pink' },
-  { label: 'MCP Ready', tone: 'obsidian' },
+const TILE_SIZES = [
+  { label: 'Macro 24px', px: 24 },
+  { label: 'Medium 15px', px: 15 },
+  { label: 'Fine 8px', px: 8 },
 ] as const;
 
 interface MorphAndMediaDemoProps {
-  triad?: BrickTriadId;
+  triad: BrickTriadId;
+  autoPlay: boolean;
 }
 
-export function MorphAndMediaDemo({ triad = 'aws-deployed' }: MorphAndMediaDemoProps) {
+export function MorphAndMediaDemo({ triad, autoPlay }: MorphAndMediaDemoProps) {
   const [step, setStep] = useState(0);
-  const [motif, setMotif] = useState<PixelMotif>('spectrum');
-  const [dither, setDither] = useState(true);
+  const [mode, setMode] = useState<MediaMode>('diagonal-wave');
+  const [paletteIdx, setPaletteIdx] = useState(0);
+  const [tileSize, setTileSize] = useState<number>(24);
+  const [customMedia, setCustomMedia] = useState<{ url: string; isVideo: boolean } | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const shapeLabel = MORPH_SHAPES[step % MORPH_SHAPES.length];
-  const prev = () => setStep((s) => (s - 1 + MORPH_SHAPES.length) % MORPH_SHAPES.length);
-  const next = () => setStep((s) => (s + 1) % MORPH_SHAPES.length);
+  const count = BRICK_ICON_LIST.length;
+  const activeItem = BRICK_ICON_LIST[step % count];
+  const tones = BRICK_TRIADS[triad].tones;
+  const activeTone = tones[step % tones.length];
+  const activeMotion = BRICK_ANIMATIONS[step % BRICK_ANIMATIONS.length];
+  const next = () => setStep((s) => (s + 1) % count);
+
+  useEffect(() => {
+    if (!autoPlay || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = window.setInterval(next, 1750);
+    return () => window.clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoPlay]);
+
+  useEffect(
+    () => () => {
+      if (customMedia) URL.revokeObjectURL(customMedia.url);
+    },
+    [customMedia]
+  );
+
+  const handleFilePick = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (customMedia) URL.revokeObjectURL(customMedia.url);
+    const url = URL.createObjectURL(file);
+    const isVideo = file.type.startsWith('video/');
+    setCustomMedia({ url, isVideo });
+    setMode('custom');
+    if (tileSize > 16) setTileSize(15);
+  };
+
+  const imageSrc =
+    mode === 'portrait' ? portraitUrl : mode === 'custom' && !customMedia?.isVideo ? customMedia?.url : undefined;
+  const videoSrc = mode === 'custom' && customMedia?.isVideo ? customMedia.url : undefined;
+  const procedural: TiledProceduralScene =
+    mode === 'torus-gear' || mode === 'tower-scroll' ? mode : 'diagonal-wave';
 
   return (
     <>
@@ -36,142 +77,99 @@ export function MorphAndMediaDemo({ triad = 'aws-deployed' }: MorphAndMediaDemoP
           className="section-head-demo mono"
           style={{ alignItems: 'center', flexWrap: 'wrap', gap: 10 }}
         >
-          <span>
-            MorphBrickGrid — Step {step + 1}/{MORPH_SHAPES.length} ({shapeLabel})
-          </span>
+          <span>Tiled Image &amp; Video Engine — Hover Canvas to Ripple</span>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            <div className="seg" role="group" aria-label="Morph step controls">
-              <button type="button" onClick={prev} data-cursor="chip">
-                Prev
+            <div className="seg" role="group" aria-label="Tiled media source" style={{ flexWrap: 'wrap' }}>
+              <button type="button" aria-pressed={mode === 'diagonal-wave'} onClick={() => setMode('diagonal-wave')} data-cursor="chip">
+                Brick Wave
               </button>
-              <button type="button" onClick={next} data-cursor="chip">
-                Next
+              <button type="button" aria-pressed={mode === 'torus-gear'} onClick={() => { setMode('torus-gear'); setPaletteIdx(1); setTileSize(8); }} data-cursor="chip">
+                3D Gear
+              </button>
+              <button type="button" aria-pressed={mode === 'tower-scroll'} onClick={() => { setMode('tower-scroll'); setPaletteIdx(0); setTileSize(8); }} data-cursor="chip">
+                Tower
+              </button>
+              <button type="button" aria-pressed={mode === 'portrait'} onClick={() => { setMode('portrait'); setTileSize(15); }} data-cursor="chip">
+                Portrait Photo
+              </button>
+              <button type="button" aria-pressed={mode === 'custom'} onClick={() => fileInputRef.current?.click()} data-cursor="chip">
+                {customMedia ? 'Custom File ✓' : 'Tile Image / Video…'}
               </button>
             </div>
-            <div className="seg" role="group" aria-label="Jump to morph shape">
-              {MORPH_SHAPES.map((shape, idx) => (
-                <button
-                  key={shape}
-                  type="button"
-                  aria-pressed={step === idx}
-                  onClick={() => setStep(idx)}
-                  data-cursor="chip"
-                >
-                  {idx + 1}
-                </button>
-              ))}
-            </div>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*,video/*"
+              onChange={handleFilePick}
+              style={{ display: 'none' }}
+            />
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 36, alignItems: 'flex-start' }}>
-          <div>
-            <p className="mono soft" style={{ marginBottom: 10 }}>
-              2×2 Bleed
-            </p>
-            <MorphBrickGrid layout="2x2" triad={triad} step={step} size="lg" onStep={next} />
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 16 }}>
+          <div className="seg" role="group" aria-label="Tile density">
+            {TILE_SIZES.map((ts) => (
+              <button
+                key={ts.px}
+                type="button"
+                aria-pressed={tileSize === ts.px}
+                onClick={() => setTileSize(ts.px)}
+                data-cursor="chip"
+              >
+                {ts.label}
+              </button>
+            ))}
           </div>
-          <div>
-            <p className="mono soft" style={{ marginBottom: 10 }}>
-              3×2 Bleed
-            </p>
-            <MorphBrickGrid layout="3x2" triad={triad} step={step} size="md" onStep={next} />
+          <div className="seg" role="group" aria-label="Tiled palette">
+            {TILED_PALETTES.map((pal, idx) => (
+              <button
+                key={pal.id}
+                type="button"
+                aria-pressed={paletteIdx === idx}
+                onClick={() => setPaletteIdx(idx)}
+                data-cursor="chip"
+              >
+                {pal.label}
+              </button>
+            ))}
           </div>
         </div>
+
+        <TiledMediaCanvas
+          imageSrc={imageSrc}
+          videoSrc={videoSrc}
+          procedural={procedural}
+          paletteIndex={paletteIdx}
+          tileSize={tileSize}
+          playing={autoPlay}
+          aspectRatio="16 / 9"
+          alt="Real-time Tech Brick tiled media stage"
+        />
       </div>
 
       <div className="specimen reveal" data-cursor="surface">
         <div className="section-head-demo mono">
-          <span>Koto Stat &amp; Topic Tags</span>
-          <span>Tabular Display · High-Contrast Badges</span>
+          <span>Single-Tile 6-Axis Logo Choreography ({step + 1}/{count})</span>
+          <span>Hover or click tile</span>
         </div>
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: 40,
-            alignItems: 'flex-end',
-            justifyContent: 'space-between',
-          }}
-        >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
+          <span onMouseEnter={next}>
+            <TechBrick
+              icon={activeItem.id}
+              tone={activeTone}
+              size="xl"
+              label={`${activeItem.label} (${activeItem.category})`}
+              animateIcon
+              onClick={next}
+            />
+          </span>
           <div>
-            <p className="koto-stat">+75%</p>
-            <p className="koto-stat-caption" style={{ marginTop: 8 }}>
-              Faster UI prototyping cadence
+            <p style={{ fontWeight: 700, fontSize: 22, letterSpacing: '-0.02em', marginBottom: 4 }}>
+              {activeItem.label}
             </p>
+            <p className="mono soft">Category · {activeItem.category}</p>
+            <p className="mono soft">Entrance · {activeMotion}</p>
           </div>
-          <div>
-            <p className="koto-stat">60fps</p>
-            <p className="koto-stat-caption" style={{ marginTop: 8 }}>
-              Target WebGL frame budget
-            </p>
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            {SAMPLE_TAGS.map((tag) => (
-              <span
-                key={tag.label}
-                className="koto-tag"
-                style={{
-                  background: `var(--brick-${tag.tone}-bg)`,
-                  color: `var(--brick-${tag.tone}-fg)`,
-                }}
-              >
-                {tag.label}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="specimen reveal" data-cursor="surface">
-        <div
-          className="section-head-demo mono"
-          style={{ alignItems: 'center', flexWrap: 'wrap', gap: 10 }}
-        >
-          <span>PixelArtFrame — Coarse Bayer Dither</span>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            <div className="seg" role="group" aria-label="Pixel motif">
-              {MOTIFS.map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  aria-pressed={motif === m}
-                  onClick={() => setMotif(m)}
-                  data-cursor="chip"
-                >
-                  {m}
-                </button>
-              ))}
-            </div>
-            <div className="seg" role="group" aria-label="Dither toggle">
-              <button
-                type="button"
-                aria-pressed={dither}
-                onClick={() => setDither(true)}
-                data-cursor="chip"
-              >
-                Dither on
-              </button>
-              <button
-                type="button"
-                aria-pressed={!dither}
-                onClick={() => setDither(false)}
-                data-cursor="chip"
-              >
-                Flat
-              </button>
-            </div>
-          </div>
-        </div>
-        <div style={{ maxWidth: 520 }}>
-          <PixelArtFrame
-            motif={motif}
-            triad={triad}
-            dither={dither}
-            pixelSize={10}
-            aspectRatio="16 / 9"
-            alt={`Procedural ${motif} pixel-art frame using ${triad} triad`}
-          />
         </div>
       </div>
     </>

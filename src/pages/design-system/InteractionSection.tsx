@@ -10,8 +10,8 @@ export function InteractionSection() {
           Earn every move.
         </h2>
         <p className="ds-prose reveal reveal-d1" data-cursor="lens">
-          Three motion verbs only: lift on hover, a tonal fill shift on hover, and a soft ambient
-          scale that loops while idle.
+          Calm monochrome surfaces use three restrained motion verbs: lift on hover, tonal fill
+          shift on hover, and a soft ambient scale that pauses under reduced motion.
         </p>
         <div className="motion-row">
           <div className="motion-tile lift reveal">
@@ -43,23 +43,24 @@ export function InteractionSection() {
       <section className="ds-band" id="components">
         <div className="ds-band-label mono">
           <span>(08) — Starter components</span>
-          <span>New portfolio shells</span>
+          <span>Monochrome portfolio shells</span>
         </div>
         <h2 className="ds-display reveal" data-cursor="difference">
           What the site needs.
         </h2>
         <p className="ds-prose reveal reveal-d1" data-cursor="lens">
-          Not a dump of today’s markup — the minimum set the redesign will lean on.
+          Fixed UI chrome stays strictly monochrome so content and active animations never compete
+          with static color clutter.
         </p>
 
         <div className="comp-stack">
           <div className="specimen reveal" data-cursor="surface">
             <div className="fake-nav" data-cursor="surface">
-              <strong style={{ letterSpacing: '-0.02em' }} data-cursor="difference">
+              <strong style={{ letterSpacing: '-0.025em' }} data-cursor="difference">
                 Giovanni Tommasi
               </strong>
               <div className="links">
-                {['Work', 'About', 'Studio', 'System', 'Contact'].map((label) => (
+                {['Work', 'About', 'Prototypes', 'System', 'CV'].map((label) => (
                   <a
                     key={label}
                     href="#components"
@@ -76,14 +77,14 @@ export function InteractionSection() {
           <div className="specimen reveal" data-cursor="surface">
             <div className="section-head-demo mono" data-cursor="lens">
               <span>(02) — Selected</span>
-              <span>/02</span>
+              <span>/04</span>
             </div>
             <p
               style={{
                 fontSize: 'clamp(28px, 4vw, 44px)',
                 fontWeight: 700,
                 letterSpacing: '-0.035em',
-                lineHeight: 1.02,
+                lineHeight: 1.0,
               }}
               data-cursor="difference"
             >
@@ -99,7 +100,7 @@ export function InteractionSection() {
               data-cursor="row"
             >
               <span className="mono soft">2026</span>
-              <span className="title">Fankee — Website</span>
+              <span className="title">Fankee — Web &amp; Mobile</span>
               <span className="mono soft">Interactive</span>
             </a>
             <a
@@ -110,7 +111,17 @@ export function InteractionSection() {
             >
               <span className="mono soft">2024</span>
               <span className="title">Mia Design System</span>
-              <span className="mono soft">Interactive</span>
+              <span className="mono soft">Design System</span>
+            </a>
+            <a
+              className="work-row"
+              href="#components"
+              onClick={(e) => e.preventDefault()}
+              data-cursor="row"
+            >
+              <span className="mono soft">2020</span>
+              <span className="title">Neural Scene Rendering</span>
+              <span className="mono soft">Research</span>
             </a>
           </div>
 

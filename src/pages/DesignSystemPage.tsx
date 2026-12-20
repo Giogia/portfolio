@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
+import { DesignSystemHero } from './design-system/DesignSystemHero';
 import { ReactiveCursor } from './design-system/ReactiveCursor';
 import { FoundationsSection } from './design-system/FoundationsSection';
+import { TypeSpaceMaterialsSection } from './design-system/TypeSpaceMaterialsSection';
 import { InteractionSection } from './design-system/InteractionSection';
 import { LiveFramesSection } from './design-system/LiveFramesSection';
 import './design-system/design-system.css';
@@ -32,23 +34,35 @@ export function DesignSystemPage() {
   }, [cursorEnabled]);
 
   useEffect(() => {
-    const els = Array.from(document.querySelectorAll('.reveal'));
-    if (!('IntersectionObserver' in window)) {
-      els.forEach((el) => el.classList.add('in'));
+    if (
+      !('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       return;
     }
+
+    const els = Array.from(document.querySelectorAll('.reveal'));
+    const pending = els.filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.98);
+    pending.forEach((el) => el.classList.add('reveal-pending'));
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add('in');
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('reveal-pending');
+            entry.target.classList.add('in');
+            observer.unobserve(entry.target);
+          }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -12% 0px' }
+      { threshold: 0.01, rootMargin: '0px' }
     );
 
-    els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    pending.forEach((el) => observer.observe(el));
+    return () => {
+      observer.disconnect();
+      pending.forEach((el) => el.classList.remove('reveal-pending'));
+    };
   }, []);
 
   return (
@@ -105,20 +119,9 @@ export function DesignSystemPage() {
 
       <main className="ds-main">
         <div className="ds-wrap">
-          <header className="ds-band">
-            <p className="mono soft reveal">Portfolio · Working identity</p>
-            <h1 className="ds-hero-title reveal reveal-d1" data-cursor="difference">
-              Design
-              <br />
-              system.
-            </h1>
-            <p className="ds-lead reveal reveal-d2" data-cursor="lens">
-              Foundations for a designer / product / software engineer portfolio — warm paper,
-              near-black ink, restrained glass, and motion that earns its place.
-            </p>
-          </header>
-
+          <DesignSystemHero />
           <FoundationsSection />
+          <TypeSpaceMaterialsSection />
           <InteractionSection />
           <LiveFramesSection />
         </div>

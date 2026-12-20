@@ -1,0 +1,235 @@
+{
+  "version": "1.0.0",
+  "projects": [
+    {
+      "id": "fankee-fan-platform",
+      "slug": "fankee-fan-platform",
+      "title": "Fankee — Web & Mobile",
+      "subtitle": "Public fan-engagement experiences across music libraries and artist releases.",
+      "year": "2026",
+      "role": "Product & Frontend Engineer",
+      "visibility": "nda-safe-public",
+      "ndaNote": "Publicly visible functionality and generic engineering ownership only. No internal product decisions, private metrics, or proprietary infrastructure are disclosed.",
+      "cvPriority": 1,
+      "featured": true,
+      "triad": "aws-deployed",
+      "tags": ["Tier 1", "NDA-Safe Public", "Media UI", "Responsive Web"],
+      "brickIds": ["react", "typescript", "css", "figma"],
+      "summary": "Public-facing fan-engagement platform spanning web and mobile surfaces. Work focused on browsing media libraries, responsive audio playback interactions, and accessible visual presentation across artist releases.",
+      "highlights": [
+        "Built responsive browsing and track-playback interfaces across mobile and desktop viewports.",
+        "Maintained visual consistency and accessible controls across public artist experiences.",
+        "Collaborated on iterative UI polish for fast-loading, media-rich screens."
+      ],
+      "stat": {
+        "value": "Web+iOS",
+        "label": "Public cross-device surface coverage"
+      },
+      "media": [
+        {
+          "type": "live-iframe",
+          "title": "Fankee public library preview",
+          "caption": "Click-to-activate mobile viewport of the public track browsing surface.",
+          "embedUrl": "https://fankee.com/library?trackId=0dbd1dd4-d08f-4b97-98b8-3dc0f2d03070&search=Spaces",
+          "url": "https://fankee.com/library",
+          "clickToActivate": true,
+          "aspectRatio": "9 / 16"
+        },
+        {
+          "type": "gallery",
+          "title": "Public interface highlights",
+          "caption": "Placeholder slot for approved public screenshots in Phase 2.",
+          "aspectRatio": "16 / 10"
+        }
+      ],
+      "engineering": [
+        {
+          "challenge": "Keep media-heavy screens fluid and readable on mobile viewports.",
+          "approach": "Prioritized lightweight layouts, responsive spacing, and progressive media loading.",
+          "tradeoff": "Deferred non-essential decorative effects to preserve interaction responsiveness.",
+          "outcome": "Consistent, responsive browsing experience across desktop and mobile."
+        }
+      ],
+      "links": [
+        {
+          "label": "Visit fankee.com",
+          "url": "https://fankee.com",
+          "kind": "live"
+        }
+      ]
+    },
+    {
+      "id": "soundframe-ios",
+      "slug": "soundframe-ios",
+      "title": "SoundFrame iOS",
+      "subtitle": "Mock Phase 1 App Store showcase for a tactile mobile audio & visual capture utility.",
+      "year": "2025",
+      "role": "Creator & iOS Engineer",
+      "visibility": "public",
+      "cvPriority": 2,
+      "featured": true,
+      "triad": "editorial-swiss",
+      "tags": ["App Store Mock", "iOS / Swift", "Creative Tool", "WCAG AA"],
+      "brickIds": ["swift", "figma", "canvas"],
+      "summary": "Phase 1 mock entry representing the native iOS App Store showcase module. Designed for rapid audio-clip framing, tactile waveform scrubbing, and shareable visual cards.",
+      "highlights": [
+        "One-handed gesture transport with haptic detents and VoiceOver labels.",
+        "Real-time waveform preview rendered with low-overhead 2D graphics.",
+        "Adaptive typography and Dynamic Type support across light and dark modes."
+      ],
+      "stat": {
+        "value": "4.9★",
+        "label": "Mock App Store rating placeholder"
+      },
+      "media": [
+        {
+          "type": "app-store",
+          "title": "SoundFrame on the App Store",
+          "caption": "Phase 1 mock App Store card — replace with live App Store ID in Phase 2.",
+          "appStoreUrl": "https://apps.apple.com/",
+          "aspectRatio": "16 / 10"
+        },
+        {
+          "type": "pixel-art",
+          "title": "Audio orbit visual study",
+          "caption": "Dithered geometric motif using the Editorial Swiss triad.",
+          "motif": "orbit",
+          "aspectRatio": "16 / 9"
+        }
+      ],
+      "engineering": [
+        {
+          "challenge": "Deliver crisp 60fps waveform scrubbing without draining battery.",
+          "approach": "Pre-computed downsampled amplitude buckets and batched canvas redraws.",
+          "tradeoff": "Slightly coarser zoom levels past 8× in exchange for constant memory usage.",
+          "outcome": "Smooth frame pacing on older handheld devices."
+        }
+      ],
+      "links": [
+        {
+          "label": "App Store (Mock)",
+          "url": "https://apps.apple.com/",
+          "kind": "app-store"
+        }
+      ]
+    },
+    {
+      "id": "neural-scene-rendering",
+      "slug": "neural-scene-rendering",
+      "title": "Neural Scene Rendering",
+      "subtitle": "MSc thesis exploring novel-view synthesis from multi-depth-camera captures.",
+      "year": "2020",
+      "role": "MSc Researcher",
+      "visibility": "public",
+      "cvPriority": 3,
+      "featured": true,
+      "triad": "terminal-shader",
+      "tags": ["Thesis Video", "AI / ML", "Computer Vision", "Politecnico × SJTU"],
+      "brickIds": ["python", "pytorch", "webgl", "ai"],
+      "summary": "Master's thesis completed between Politecnico di Milano and Shanghai Jiao Tong University. Combines variational autoencoders with volumetric raytracing to reconstruct novel 3D viewpoints from synchronized depth-camera rigs.",
+      "highlights": [
+        "Built end-to-end data generation and camera calibration pipeline with Blender and Python.",
+        "Trained latent-space view-synthesis models in PyTorch evaluated across multi-angle sequences.",
+        "Presented defense with side-by-side volumetric rendering comparisons."
+      ],
+      "stat": {
+        "value": "109/110",
+        "label": "MSc thesis final grade"
+      },
+      "media": [
+        {
+          "type": "video",
+          "title": "Thesis defense & rendering walkthrough",
+          "caption": "Phase 1 mock video slot — hydrate with hosted presentation MP4 in Phase 2.",
+          "url": "https://github.com/Giogia/Neural-Scene-Rendering",
+          "clickToActivate": true,
+          "aspectRatio": "16 / 9"
+        },
+        {
+          "type": "pixel-art",
+          "title": "Volumetric spectrum visualization",
+          "caption": "Ordered Bayer dither frame rendered with the Terminal / Shader triad.",
+          "motif": "spectrum",
+          "aspectRatio": "16 / 9"
+        }
+      ],
+      "engineering": [
+        {
+          "challenge": "Synthesize geometrically consistent views from sparse depth camera positions.",
+          "approach": "Paired a compact latent encoder with differentiable volumetric ray marching.",
+          "tradeoff": "Lower output resolution during training enabled rapid iteration on single-GPU setups.",
+          "outcome": "Published open-source codebase and full thesis PDF."
+        }
+      ],
+      "links": [
+        {
+          "label": "GitHub Repository",
+          "url": "https://github.com/Giogia/Neural-Scene-Rendering",
+          "kind": "repo"
+        },
+        {
+          "label": "Thesis PDF",
+          "url": "assets/docs/Giovanni-Tommasi-Thesis.pdf",
+          "kind": "paper"
+        }
+      ]
+    },
+    {
+      "id": "room-planner-webgl",
+      "slug": "room-planner-webgl",
+      "title": "Room Planner (WebGL 2.0)",
+      "subtitle": "Interactive 3D spatial planner with custom browser graphics engine.",
+      "year": "2019",
+      "role": "Graphics & Frontend Engineer",
+      "visibility": "public",
+      "cvPriority": 4,
+      "featured": true,
+      "triad": "signal-systems",
+      "tags": ["WebGL 2.0", "Live Demo", "Interactive 3D", "Zero Heavy Deps"],
+      "brickIds": ["webgl", "threejs", "javascript", "vite"],
+      "summary": "Real-time 3D room editor built directly on WebGL 2.0 for placing, rotating, and inspecting furniture layouts in the browser with custom camera controls and lighting.",
+      "highlights": [
+        "Implemented custom scene graph, ray-casting object picking, and orbit camera math.",
+        "Optimized shader passes and instanced geometry for smooth desktop interaction.",
+        "Designed as a click-to-activate live embed so initial portfolio paint stays fast."
+      ],
+      "stat": {
+        "value": "60fps",
+        "label": "Target interactive render budget"
+      },
+      "media": [
+        {
+          "type": "live-iframe",
+          "title": "Interactive WebGL 2.0 demo slot",
+          "caption": "Click-to-activate sandbox frame so WebGL never blocks initial load.",
+          "embedUrl": "https://github.com/Giogia/Room-Planner-WebGL",
+          "url": "https://github.com/Giogia/Room-Planner-WebGL",
+          "clickToActivate": true,
+          "aspectRatio": "16 / 10"
+        },
+        {
+          "type": "pixel-art",
+          "title": "Spatial rocket motif",
+          "caption": "Dithered Signal / Systems preview frame used under reduced motion.",
+          "motif": "rocket",
+          "aspectRatio": "16 / 9"
+        }
+      ],
+      "engineering": [
+        {
+          "challenge": "Support real-time object dragging and shadows in plain WebGL 2.0.",
+          "approach": "Separated picking passes from lit rendering and cached static room buffers.",
+          "tradeoff": "Simplified dynamic shadow filtering to keep shader compilation instant.",
+          "outcome": "Fast startup and responsive manipulation without large 3D framework overhead."
+        }
+      ],
+      "links": [
+        {
+          "label": "GitHub Repository",
+          "url": "https://github.com/Giogia/Room-Planner-WebGL",
+          "kind": "repo"
+        }
+      ]
+    }
+  ]
+}

@@ -1,32 +1,28 @@
+import { useState } from 'react';
+import { KOTO_PALETTE } from '../../components/bricks';
 import { TechBricksSection } from './TechBricksSection';
 
 const EDITORIAL_SWATCHES = [
-  { name: 'Paper', token: '--paper', bg: 'var(--paper)', fg: 'var(--ink)', delay: '' },
-  { name: 'Paper 2', token: '--paper-2', bg: 'var(--paper-2)', fg: 'var(--ink)', delay: 'reveal-d1' },
-  { name: 'Ink', token: '--ink', bg: 'var(--ink)', fg: 'var(--paper)', delay: 'reveal-d2' },
-  { name: 'Tonal 1', token: '--tonal-1', bg: 'var(--tonal-1)', fg: 'var(--ink)', delay: 'reveal-d1' },
-  { name: 'Tonal 2', token: '--tonal-2', bg: 'var(--tonal-2)', fg: 'var(--ink)', delay: 'reveal-d2' },
-  { name: 'Tonal 3', token: '--tonal-3', bg: 'var(--tonal-3)', fg: 'var(--ink)', delay: 'reveal-d3' },
+  { name: 'Paper', token: '--paper', bg: 'var(--paper)', fg: 'var(--ink)' },
+  { name: 'Paper 2', token: '--paper-2', bg: 'var(--paper-2)', fg: 'var(--ink)' },
+  { name: 'Ink', token: '--ink', bg: 'var(--ink)', fg: 'var(--paper)' },
+  { name: 'Tonal 1', token: '--tonal-1', bg: 'var(--tonal-1)', fg: 'var(--ink)' },
+  { name: 'Tonal 2', token: '--tonal-2', bg: 'var(--tonal-2)', fg: 'var(--ink)' },
+  { name: 'Tonal 3', token: '--tonal-3', bg: 'var(--tonal-3)', fg: 'var(--ink)' },
 ];
 
-const BRICK_SWATCHES = [
-  { name: 'frontend', bg: 'var(--brick-frontend-bg)', fg: 'var(--brick-frontend-fg)', hex: '#1D4ED8', ratio: '7.1:1 AAA' },
-  { name: 'graphics', bg: 'var(--brick-graphics-bg)', fg: 'var(--brick-graphics-fg)', hex: '#C2410C', ratio: '5.2:1 AA' },
-  { name: 'systems', bg: 'var(--brick-systems-bg)', fg: 'var(--brick-systems-fg)', hex: '#047857', ratio: '5.4:1 AA' },
-  { name: 'ai', bg: 'var(--brick-ai-bg)', fg: 'var(--brick-ai-fg)', hex: '#6D28D9', ratio: '7.2:1 AAA' },
-  { name: 'design', bg: 'var(--brick-design-bg)', fg: 'var(--brick-design-fg)', hex: '#BE185D', ratio: '6.1:1 AA' },
-  { name: 'mobile', bg: 'var(--brick-mobile-bg)', fg: 'var(--brick-mobile-fg)', hex: '#F59E0B', ratio: '8.5:1 AAA' },
-];
-
-const RADII = [
-  { label: 'radius-4', value: '4px' },
-  { label: 'radius-8 (control)', value: '8px' },
-  { label: 'radius-16 (panel)', value: '16px' },
-  { label: 'radius-32 (feature)', value: '32px' },
-  { label: 'radius-pill', value: '999px' },
+const CORE_BRICK_SWATCHES = [
+  { name: 'frontend', bg: 'var(--brick-frontend-bg)', fg: 'var(--brick-frontend-fg)', hex: '#204CE5', ratio: '6.5:1 AA+' },
+  { name: 'graphics', bg: 'var(--brick-graphics-bg)', fg: 'var(--brick-graphics-fg)', hex: '#FF6B00', ratio: '7.8:1 AAA' },
+  { name: 'systems', bg: 'var(--brick-systems-bg)', fg: 'var(--brick-systems-fg)', hex: '#8AE85C', ratio: '13.8:1 AAA' },
+  { name: 'ai', bg: 'var(--brick-ai-bg)', fg: 'var(--brick-ai-fg)', hex: '#B497FF', ratio: '8.8:1 AAA' },
+  { name: 'design', bg: 'var(--brick-design-bg)', fg: 'var(--brick-design-fg)', hex: '#F598C9', ratio: '10.5:1 AAA' },
+  { name: 'mobile', bg: 'var(--brick-mobile-bg)', fg: 'var(--brick-mobile-fg)', hex: '#FFD23F', ratio: '14.3:1 AAA' },
 ];
 
 export function FoundationsSection() {
+  const [showFullSpectrum, setShowFullSpectrum] = useState(false);
+
   return (
     <>
       <section className="ds-band" id="principles">
@@ -38,13 +34,13 @@ export function FoundationsSection() {
           Editorial product craft.
         </h2>
         <p className="ds-prose reveal reveal-d1" data-cursor="lens">
-          Name and work lead. Type carries hierarchy. Color stays nearly monochrome — warm paper
-          white and very dark gray — so product imagery and Tech Bricks can be the intentional
-          chroma.
+          Name and work lead. Type carries hierarchy. Fixed chrome stays strictly monochrome — warm
+          paper white and very dark gray — while chroma is reserved exclusively for live kinetic
+          Tech Brick animations and product media.
         </p>
         <p className="ds-prose reveal reveal-d2" data-cursor="lens">
-          Flat first: tonal fills and type do the work. Glass stays on floating chrome only (the
-          control bar). No card soup, stacked borders, or decorative shader hero.
+          Borderless first: vertical breath and flat tonal fills do the work. Glass stays on the
+          floating control bar only. Never scatter static multi-color tiles across fixed layouts.
         </p>
       </section>
 
@@ -66,7 +62,7 @@ export function FoundationsSection() {
           {EDITORIAL_SWATCHES.map((s) => (
             <div
               key={s.token}
-              className={`ds-swatch reveal ${s.delay}`}
+              className="ds-swatch reveal"
               style={{ background: s.bg, color: s.fg }}
               data-cursor="surface"
             >
@@ -78,164 +74,76 @@ export function FoundationsSection() {
       </section>
 
       <section className="ds-band" id="brick-palette">
-        <div className="ds-band-label mono">
-          <span>(02b) — Tech Brick Categories</span>
-          <span>WCAG AA Verified</span>
+        <div className="ds-band-label mono" style={{ alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+          <span>(02b) — Tech Brick Palette</span>
+          <div className="seg" role="group" aria-label="Palette view">
+            <button
+              type="button"
+              aria-pressed={!showFullSpectrum}
+              onClick={() => setShowFullSpectrum(false)}
+              data-cursor="chip"
+            >
+              6 Categories
+            </button>
+            <button
+              type="button"
+              aria-pressed={showFullSpectrum}
+              onClick={() => setShowFullSpectrum(true)}
+              data-cursor="chip"
+            >
+              16 Koto Tokens
+            </button>
+          </div>
         </div>
         <h2 className="ds-display reveal" data-cursor="difference">
-          Saturated monocolor tiles.
+          Chroma reserved for motion.
         </h2>
         <p className="ds-prose reveal reveal-d1" data-cursor="lens">
-          Six Koto-inspired category fills calibrated for monocolor SVG icons and legible labels
-          across both editorial themes.
+          High-luminance Koto hues paired with stark #0A0A0A ink and deep anchors paired with warm
+          chalk — calibrated for WCAG AA+ contrast and deployed only inside active animations.
         </p>
-        <div className="ds-swatch-grid">
-          {BRICK_SWATCHES.map((brick) => (
-            <div
-              key={brick.name}
-              className="ds-swatch reveal"
-              style={{ background: brick.bg, color: brick.fg, borderColor: 'transparent' }}
-              data-cursor="surface"
-            >
-              <span className="mono">{brick.name}</span>
-              <div>
-                <div className="mono">{brick.hex}</div>
-                <div className="mono" style={{ opacity: 0.85 }}>
-                  {brick.ratio}
+
+        {!showFullSpectrum ? (
+          <div className="ds-swatch-grid">
+            {CORE_BRICK_SWATCHES.map((brick) => (
+              <div
+                key={brick.name}
+                className="ds-swatch reveal"
+                style={{ background: brick.bg, color: brick.fg }}
+                data-cursor="surface"
+              >
+                <span className="mono">{brick.name}</span>
+                <div>
+                  <div className="mono">{brick.hex}</div>
+                  <div className="mono" style={{ opacity: 0.85 }}>{brick.ratio}</div>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <div className="ds-swatch-grid">
+            {KOTO_PALETTE.map((tone) => (
+              <div
+                key={tone.id}
+                className="ds-swatch reveal"
+                style={{
+                  background: `var(--brick-${tone.id}-bg)`,
+                  color: `var(--brick-${tone.id}-fg)`,
+                }}
+                data-cursor="surface"
+              >
+                <span className="mono">{tone.label}</span>
+                <div>
+                  <div className="mono">{tone.hex}</div>
+                  <div style={{ fontSize: 12, opacity: 0.82 }}>{tone.role}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
 
       <TechBricksSection />
-
-      <section className="ds-band" id="type">
-        <div className="ds-band-label mono">
-          <span>(03) — Typography</span>
-          <span>Space Grotesk · Mono</span>
-        </div>
-        <h2 className="ds-display reveal" data-cursor="difference">
-          One display face.
-        </h2>
-        <p className="ds-prose reveal reveal-d1" data-cursor="lens">
-          Space Grotesk for brand and UI. JetBrains Mono for indexes and meta. No Inter — keep the
-          voice intentional.
-        </p>
-        <div style={{ marginTop: 28 }}>
-          <div className="ds-type-row reveal" data-cursor="surface">
-            <p className="mono soft" style={{ marginBottom: 10 }} data-cursor="lens">
-              Display
-            </p>
-            <p className="ds-display" style={{ marginBottom: 0 }} data-cursor="difference">
-              Giovanni Tommasi
-            </p>
-          </div>
-          <div className="ds-type-row reveal reveal-d1" data-cursor="surface">
-            <p className="mono soft" style={{ marginBottom: 10 }} data-cursor="lens">
-              Body
-            </p>
-            <p style={{ fontSize: 18, maxWidth: '34em', color: 'var(--muted)' }} data-cursor="lens">
-              Product and design-minded engineering — shipping media-heavy experiences end to end.
-            </p>
-          </div>
-          <div className="ds-type-row reveal reveal-d2" data-cursor="surface">
-            <p className="mono soft" style={{ marginBottom: 10 }} data-cursor="lens">
-              Mono / meta
-            </p>
-            <p className="mono" style={{ fontSize: 13 }} data-cursor="lens">
-              Interactive · 2026 · Open ↗
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="ds-band" id="space">
-        <div className="ds-band-label mono">
-          <span>(04) — Space</span>
-          <span>Rhythm</span>
-        </div>
-        <h2 className="ds-display reveal" data-cursor="difference">
-          Wide breath.
-        </h2>
-        <p className="ds-prose reveal reveal-d1" data-cursor="lens">
-          Editorial portfolios win on margin. Section padding tracks viewport height; content
-          max-width stays readable while imagery can go full-bleed later.
-        </p>
-        <div className="space-demo reveal">
-          <div>
-            <div className="space-meta">
-              <span>Gutter</span>
-              <span>clamp(20px, 4vw, 64px)</span>
-            </div>
-            <div className="space-bar" style={{ width: '40%' }} />
-          </div>
-          <div>
-            <div className="space-meta">
-              <span>Section pad</span>
-              <span>clamp(72px, 12vh, 140px)</span>
-            </div>
-            <div className="space-bar" style={{ width: '70%' }} />
-          </div>
-          <div>
-            <div className="space-meta">
-              <span>Measure</span>
-              <span>~1120px / ~38em prose</span>
-            </div>
-            <div className="space-bar" style={{ width: '100%' }} />
-          </div>
-        </div>
-      </section>
-
-      <section className="ds-band" id="materials">
-        <div className="ds-band-label mono">
-          <span>(05) — Materials</span>
-          <span>Tonal · Glass · Radii</span>
-        </div>
-        <h2 className="ds-display reveal" data-cursor="difference">
-          Surfaces, not shadows.
-        </h2>
-        <p className="ds-prose reveal reveal-d1" data-cursor="lens">
-          Elevation is tonal fill, not borders-in-borders. Glass belongs on the floating bar only.
-          Corners use <span className="mono" style={{ color: 'var(--ink)' }}>4 · 8 · 16 · 32 · pill</span>.
-        </p>
-        <div className="mat-grid">
-          <div className="tonal-panel t1 reveal" data-cursor="surface">
-            <span className="mono" data-cursor="lens">Tonal 1</span>
-          </div>
-          <div className="tonal-panel t2 reveal reveal-d1" data-cursor="surface">
-            <span className="mono" data-cursor="lens">Tonal 2</span>
-          </div>
-          <div className="tonal-panel t3 reveal reveal-d2" data-cursor="surface">
-            <span className="mono" data-cursor="lens">Tonal 3</span>
-          </div>
-        </div>
-        <div className="glass-panel reveal reveal-d2" data-cursor="surface">
-          <span className="mono soft" data-cursor="lens">
-            Flat tonal sample
-          </span>
-          <span
-            style={{ fontSize: 22, letterSpacing: '-0.02em', fontWeight: 500, maxWidth: '18em' }}
-            data-cursor="difference"
-          >
-            Real glass lives on the top control bar, not on every block.
-          </span>
-        </div>
-        <div className="ds-meta-grid">
-          {RADII.map((r) => (
-            <div
-              key={r.label}
-              className="ds-panel reveal"
-              style={{ background: 'var(--tonal-1)', borderRadius: r.value }}
-              data-cursor="surface"
-            >
-              <span className="mono soft">{r.label}</span>
-              <span className="mono">{r.value}</span>
-            </div>
-          ))}
-        </div>
-      </section>
     </>
   );
 }

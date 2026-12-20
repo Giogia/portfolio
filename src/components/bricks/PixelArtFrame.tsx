@@ -26,13 +26,9 @@ function hexToRgb(hex: string): [number, number, number] {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
-function getTriadColors(triad: BrickTriadId): [string, string, string] {
+function getTriadColors(triad: BrickTriadId): string[] {
   const ids = BRICK_TRIADS[triad].tones;
-  return ids.map((id) => KOTO_PALETTE.find((t) => t.id === id)?.hex ?? '#0A0A0A') as [
-    string,
-    string,
-    string,
-  ];
+  return ids.map((id) => KOTO_PALETTE.find((t) => t.id === id)?.hex ?? '#0A0A0A');
 }
 
 function drawProceduralMotif(
@@ -40,10 +36,9 @@ function drawProceduralMotif(
   cols: number,
   rows: number,
   motif: PixelMotif,
-  colors: [string, string, string],
+  colors: string[],
   dither: boolean
 ) {
-  const [c0, c1, c2] = colors;
   for (let y = 0; y < rows; y += 1) {
     const ny = (y + 0.5) / rows;
     for (let x = 0; x < cols; x += 1) {
@@ -70,7 +65,8 @@ function drawProceduralMotif(
         t = 1 - Math.abs(ny - wave) * 2.1 + bayer;
       }
 
-      ctx.fillStyle = t > 0.68 ? c2 : t > 0.36 ? c1 : c0;
+      const clamped = Math.min(0.999, Math.max(0, t));
+      ctx.fillStyle = colors[Math.floor(clamped * colors.length)];
       ctx.fillRect(x, y, 1, 1);
     }
   }
@@ -127,8 +123,8 @@ export function PixelArtFrame({
             const idx = (y * cols + x) * 4;
             const lum = (0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2]) / 255;
             const offset = dither ? (BAYER_2X2[y % 2][x % 2] - 1.5) * 0.16 : 0;
-            const q = lum + offset;
-            const chosen = q > 0.66 ? paletteRgb[2] : q > 0.33 ? paletteRgb[1] : paletteRgb[0];
+            const q = Math.min(0.999, Math.max(0, lum + offset));
+            const chosen = paletteRgb[Math.floor(q * paletteRgb.length)];
             data[idx] = chosen[0];
             data[idx + 1] = chosen[1];
             data[idx + 2] = chosen[2];

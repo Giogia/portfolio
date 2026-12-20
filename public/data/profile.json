@@ -1,0 +1,102 @@
+{
+  "version": "1.0.0",
+  "name": "Giovanni Tommasi",
+  "headline": "UX Engineer · Design Engineer · Product Software Engineer",
+  "roleShort": "UX & Design Engineer",
+  "location": "Milan, IT",
+  "availability": "Available · Q3 2026",
+  "workPreferences": "Open to remote (EU) or relocation across Europe.",
+  "seeking": "UX Engineer (UXE), Design Engineer, or Product SWE roles building design systems, interactive media, and high-craft web products.",
+  "summary": "Product-minded engineer bridging UI craft, design systems, and frontend architecture for media-heavy experiences. Currently contributing to public web and mobile fan experiences at Fankee; previously maintainer of the open-source design system at Mia-Platform. Background in WebGL, native iOS prototyping, and computer vision research.",
+  "contact": {
+    "email": "giovannitommasi95@gmail.com",
+    "github": "https://github.com/Giogia",
+    "linkedin": "https://www.linkedin.com/in/giovanni-tommasi/",
+    "githubLabel": "github.com/Giogia",
+    "linkedinLabel": "in/giovanni-tommasi",
+    "portfolioUrl": "https://giogia.github.io/portfolio/"
+  },
+  "experience": [
+    {
+      "company": "Fankee",
+      "role": "Product & Frontend Engineer",
+      "period": "2024-01 — Present",
+      "periodDisplay": "2024 — Present",
+      "visibility": "nda-safe-public",
+      "highlights": [
+        "Built and shipped publicly visible web and mobile fan-engagement experiences across artist releases and interactive media libraries.",
+        "Focused on responsive UI craft, media playback ergonomics, and accessible cross-device interaction patterns.",
+        "Collaborated across product and design surfaces to deliver consistent user journeys from browsing to playback."
+      ],
+      "brickIds": ["react", "typescript", "css", "figma"]
+    },
+    {
+      "company": "Mia-Platform",
+      "role": "Full-Stack Developer · Design System Expert",
+      "period": "2020-09 — 2024-01",
+      "periodDisplay": "2020 — 2024",
+      "visibility": "public",
+      "highlights": [
+        "Maintainer of the open-source design-system component library with Storybook documentation and Figma design tokens.",
+        "Led platform themification (dark mode) and modular microfrontend back-office components.",
+        "Built composable UI and platform engineering workflows alongside mentoring junior engineers."
+      ],
+      "brickIds": ["react", "typescript", "figma", "node"]
+    }
+  ],
+  "education": [
+    {
+      "school": "Politecnico di Milano",
+      "degree": "MSc Computer Science & Engineering",
+      "period": "2014 — 2020",
+      "details": "Master 109/110 · Bachelor 99/110 · Thesis: Neural Scene Rendering"
+    },
+    {
+      "school": "Shanghai Jiao Tong University",
+      "degree": "Visiting Researcher — Digital Media & Data Reconstruction Lab",
+      "period": "2018 — 2019",
+      "details": "GPA 3.76 / 4.0 · Multi-depth-camera capture and neural view synthesis"
+    }
+  ],
+  "research": [
+    {
+      "title": "Neural Scene Rendering",
+      "kind": "MSc Thesis · 2020",
+      "description": "Novel viewpoint synthesis of 3D scenes captured with multiple depth cameras using variational autoencoders and volumetric raytracing.",
+      "brickIds": ["python", "pytorch"],
+      "url": "https://github.com/Giogia/Neural-Scene-Rendering",
+      "file": "assets/docs/Giovanni-Tommasi-Thesis.pdf"
+    },
+    {
+      "title": "Abbot",
+      "kind": "Publication · AVI 2018",
+      "description": "Accepted paper at International Conference on Advanced Visual Interfaces featuring object recognition, a Swift mobile app, and a study with 160 children.",
+      "brickIds": ["swift"],
+      "file": "assets/docs/Giovanni-Tommasi-Abbot-AVI-2018.pdf"
+    },
+    {
+      "title": "Google Hash Code 2022",
+      "kind": "Competition · Gophing Around",
+      "description": "Ranked 99th worldwide with 3,360,259 points (peak 26th during the live round).",
+      "url": "https://github.com/Gophing-Around/qualification-round-2022"
+    }
+  ],
+  "skillGroups": [
+    {
+      "label": "Frontend & UI Craft",
+      "items": ["TypeScript", "JavaScript", "React", "Vite", "CSS", "Accessibility (WCAG AA)"]
+    },
+    {
+      "label": "Design Systems",
+      "items": ["Figma Tokens", "Storybook", "Design-to-Code", "Motion Systems", "Theming"]
+    },
+    {
+      "label": "Graphics & Media",
+      "items": ["WebGL 2.0", "Three.js", "Canvas 2D", "Interactive Audio/Video", "Shaders"]
+    },
+    {
+      "label": "Systems, Mobile & AI",
+      "items": ["Node.js", "Swift / iOS", "Python", "PyTorch", "MCP Tooling"]
+    }
+  ]
+}

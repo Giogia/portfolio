@@ -1,0 +1,149 @@
+{
+  "version": "1.0.0",
+  "bricks": [
+    {
+      "id": "react",
+      "label": "React",
+      "category": "frontend",
+      "defaultTone": "cobalt-ink",
+      "group": "frontend",
+      "featured": true
+    },
+    {
+      "id": "typescript",
+      "label": "TypeScript",
+      "category": "frontend",
+      "defaultTone": "cobalt-ink",
+      "group": "frontend",
+      "featured": true
+    },
+    {
+      "id": "javascript",
+      "label": "JavaScript",
+      "category": "frontend",
+      "defaultTone": "sun-amber",
+      "group": "frontend",
+      "featured": true
+    },
+    {
+      "id": "vite",
+      "label": "Vite",
+      "category": "frontend",
+      "defaultTone": "volt-lime",
+      "group": "frontend",
+      "featured": true
+    },
+    {
+      "id": "css",
+      "label": "CSS",
+      "category": "design",
+      "defaultTone": "bubble-pink",
+      "group": "design",
+      "featured": true
+    },
+    {
+      "id": "figma",
+      "label": "Figma",
+      "category": "design",
+      "defaultTone": "bubble-pink",
+      "group": "design",
+      "featured": true
+    },
+    {
+      "id": "webgl",
+      "label": "WebGL",
+      "category": "graphics",
+      "defaultTone": "aws-tangerine",
+      "group": "graphics",
+      "featured": true
+    },
+    {
+      "id": "threejs",
+      "label": "Three.js",
+      "category": "graphics",
+      "defaultTone": "crimson-core",
+      "group": "graphics",
+      "featured": false
+    },
+    {
+      "id": "canvas",
+      "label": "Canvas 2D",
+      "category": "graphics",
+      "defaultTone": "aws-tangerine",
+      "group": "graphics",
+      "featured": false
+    },
+    {
+      "id": "python",
+      "label": "Python",
+      "category": "ai",
+      "defaultTone": "electric-violet",
+      "group": "ai",
+      "featured": true
+    },
+    {
+      "id": "pytorch",
+      "label": "PyTorch",
+      "category": "ai",
+      "defaultTone": "electric-violet",
+      "group": "ai",
+      "featured": false
+    },
+    {
+      "id": "ai",
+      "label": "MCP / AI",
+      "category": "ai",
+      "defaultTone": "cyan-pulse",
+      "group": "ai",
+      "featured": true
+    },
+    {
+      "id": "swift",
+      "label": "iOS / Swift",
+      "category": "mobile",
+      "defaultTone": "sun-amber",
+      "group": "mobile",
+      "featured": true
+    },
+    {
+      "id": "node",
+      "label": "Node.js",
+      "category": "systems",
+      "defaultTone": "obsidian",
+      "group": "systems",
+      "featured": true
+    }
+  ],
+  "triads": [
+    {
+      "id": "aws-deployed",
+      "label": "Thermal Indigo",
+      "description": "7-color Koto heatmap — midnight navy, cobalt, violet, magenta, burnt orange, ochre & meadow.",
+      "tones": ["obsidian", "cobalt-ink", "electric-violet", "bubble-pink", "aws-tangerine", "sun-amber", "volt-lime"]
+    },
+    {
+      "id": "earth-volt",
+      "label": "Khaki & Prism",
+      "description": "6-color stone & olive ground cut with burnt orange, magenta & royal violet.",
+      "tones": ["deep-espresso", "moss-olive", "warm-tan", "aws-tangerine", "bubble-pink", "electric-violet"]
+    },
+    {
+      "id": "editorial-swiss",
+      "label": "Ochre & Terracotta",
+      "description": "6-color warm industrial palette — espresso, rust copper, burnt orange, moss, mustard & stone.",
+      "tones": ["deep-espresso", "crimson-core", "aws-tangerine", "forest-moss", "sun-amber", "warm-tan"]
+    },
+    {
+      "id": "terminal-shader",
+      "label": "Infrared Sunset",
+      "description": "6-color contour spectrum — plum maroon, royal violet, burnt orange, ochre, meadow & cerulean.",
+      "tones": ["plum-maroon", "electric-violet", "aws-tangerine", "sun-amber", "volt-lime", "cyan-pulse"]
+    },
+    {
+      "id": "signal-systems",
+      "label": "Teal & Copper",
+      "description": "6-color alloy palette — midnight slate, petrol teal, rust copper, olive, meadow & ochre.",
+      "tones": ["obsidian", "petrol-teal", "crimson-core", "moss-olive", "volt-lime", "sun-amber"]
+    }
+  ]
+}
