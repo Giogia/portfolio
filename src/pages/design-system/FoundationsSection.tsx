@@ -91,7 +91,7 @@ export function FoundationsSection() {
               onClick={() => setShowFullSpectrum(true)}
               data-cursor="chip"
             >
-              16 Koto Tokens
+              16 Tokens
             </button>
           </div>
         </div>
@@ -99,7 +99,7 @@ export function FoundationsSection() {
           Chroma reserved for motion.
         </h2>
         <p className="ds-prose reveal reveal-d1" data-cursor="lens">
-          High-luminance Koto hues paired with stark #0A0A0A ink and deep anchors paired with warm
+          High-luminance hues paired with stark #0A0A0A ink and deep anchors paired with warm
           chalk — calibrated for WCAG AA+ contrast and deployed only inside active animations.
         </p>
 

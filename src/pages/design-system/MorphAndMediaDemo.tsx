@@ -72,7 +72,7 @@ export function MorphAndMediaDemo({ triad, autoPlay }: MorphAndMediaDemoProps) {
 
   return (
     <>
-      <div className="specimen reveal" data-cursor="surface">
+      <div className="specimen tiled-demo reveal" data-cursor="surface">
         <div
           className="section-head-demo mono"
           style={{ alignItems: 'center', flexWrap: 'wrap', gap: 10 }}
@@ -106,7 +106,7 @@ export function MorphAndMediaDemo({ triad, autoPlay }: MorphAndMediaDemoProps) {
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 16 }}>
+        <div className="tiled-demo__opts">
           <div className="seg" role="group" aria-label="Tile density">
             {TILE_SIZES.map((ts) => (
               <button
@@ -143,6 +143,7 @@ export function MorphAndMediaDemo({ triad, autoPlay }: MorphAndMediaDemoProps) {
           tileSize={tileSize}
           playing={autoPlay}
           aspectRatio="16 / 9"
+          className="tiled-demo__canvas"
           alt="Real-time Tech Brick tiled media stage"
         />
       </div>

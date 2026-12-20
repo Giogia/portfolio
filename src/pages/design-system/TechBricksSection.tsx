@@ -38,8 +38,8 @@ export function TechBricksSection() {
         quantize real images or videos into live brick mosaics.
       </p>
 
-      <div style={{ marginTop: 32, display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
-        <div className="seg" role="group" aria-label="Color pattern" style={{ flexWrap: 'wrap' }}>
+      <div style={{ marginTop: 40 }}>
+        <div className="seg" role="group" aria-label="Color pattern">
           {BRICK_TRIAD_LIST.map((t) => (
             <button
               key={t.id}
@@ -52,7 +52,17 @@ export function TechBricksSection() {
             </button>
           ))}
         </div>
-        <div className="seg" role="group" aria-label="Kinetic motion toggle">
+
+        <div className="palette-strip" aria-hidden="true">
+          {activeTones.map((tone) => (
+            <span key={tone} style={{ background: `var(--brick-${tone}-bg)` }} />
+          ))}
+        </div>
+        <p className="mono soft" style={{ marginTop: 14 }}>
+          {BRICK_TRIADS[triad].description}
+        </p>
+
+        <div className="seg" role="group" aria-label="Kinetic motion toggle" style={{ marginTop: 20 }}>
           <button
             type="button"
             aria-pressed={playing}
@@ -62,18 +72,6 @@ export function TechBricksSection() {
             {playing ? 'Live motion' : 'Paused'}
           </button>
         </div>
-      </div>
-
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 14, flexWrap: 'wrap' }}>
-        <div style={{ display: 'inline-flex', height: 10 }} aria-hidden="true">
-          {activeTones.map((tone) => (
-            <span
-              key={tone}
-              style={{ width: 22, height: 10, background: `var(--brick-${tone}-bg)` }}
-            />
-          ))}
-        </div>
-        <span className="mono soft">{BRICK_TRIADS[triad].description}</span>
       </div>
 
       <div className="comp-stack">

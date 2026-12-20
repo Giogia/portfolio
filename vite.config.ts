@@ -1,9 +1,40 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+
+const SPA_ROUTE_OVERRIDES = new Set([
+  '/portfolio/design-system',
+  '/portfolio/design-system/',
+  '/design-system',
+  '/design-system/',
+]);
+
+function spaDesignSystemFallback(): Plugin {
+  return {
+    name: 'spa-design-system-fallback',
+    configureServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        const httpReq = req as {
+          url?: string;
+          method?: string;
+          headers?: { accept?: string };
+        };
+        const pathname = (httpReq.url ?? '').split('?')[0];
+        if (
+          httpReq.method === 'GET' &&
+          SPA_ROUTE_OVERRIDES.has(pathname) &&
+          httpReq.headers?.accept?.includes('text/html')
+        ) {
+          httpReq.url = '/portfolio/index.html';
+        }
+        next();
+      });
+    },
+  };
+}
 
 export default defineConfig({
   base: '/portfolio/',
-  plugins: [react()],
+  plugins: [spaDesignSystemFallback(), react()],
   server: {
     port: 8080,
     strictPort: true,

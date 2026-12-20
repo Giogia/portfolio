@@ -70,7 +70,6 @@ export function DesignSystemPage() {
       <ReactiveCursor enabled={cursorEnabled} />
 
       <nav className="glass-bar" role="toolbar" aria-label="Design system controls">
-        <span className="mono soft">System</span>
         <div className="seg" role="group" aria-label="Navigation">
           <Link to="/" data-cursor="chip">
             Home

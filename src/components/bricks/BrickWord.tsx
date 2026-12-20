@@ -33,6 +33,10 @@ interface PassState {
   cursor: number;
 }
 
+function safeIdx(i: number, len: number): number {
+  return ((i % len) + len) % len;
+}
+
 function prefersReducedMotion(): boolean {
   return (
     typeof window !== 'undefined' &&
@@ -85,7 +89,7 @@ export function BrickWord({
       let lastCursor = -999;
 
       const tick = (now: number) => {
-        const rawStep = Math.floor((now - t0) / perChar);
+        const rawStep = Math.max(0, Math.floor((now - t0) / perChar));
         if (rawStep >= totalSteps) {
           stopPass();
           setPass({ phase: 'idle', runMode, cursor: -1 });
@@ -183,8 +187,8 @@ export function BrickWord({
               <span>{chars.slice(0, Math.min(chars.length, pass.cursor)).join('')}</span>
               {pass.cursor < chars.length && (
                 <TechBrick
-                  icon={BRICK_ICON_LIST[pass.cursor % BRICK_ICON_LIST.length].id}
-                  tone={tones[pass.cursor % tones.length]}
+                  icon={BRICK_ICON_LIST[safeIdx(pass.cursor, BRICK_ICON_LIST.length)].id}
+                  tone={tones[safeIdx(pass.cursor, tones.length)]}
                   size="inline"
                   decorative
                 />
@@ -199,8 +203,8 @@ export function BrickWord({
             return (
               <TechBrick
                 key={idx}
-                icon={BRICK_ICON_LIST[idx % BRICK_ICON_LIST.length].id}
-                tone={tones[idx % tones.length]}
+                icon={BRICK_ICON_LIST[safeIdx(idx, BRICK_ICON_LIST.length)].id}
+                tone={tones[safeIdx(idx, tones.length)]}
                 size="inline"
                 decorative
               />
