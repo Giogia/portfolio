@@ -108,6 +108,7 @@ svg {
   justify-content: center;
   align-items: center;
   gap: 8px;
+  width: max-content;
   max-width: calc(100vw - 24px);
   padding: 6px;
   border-radius: 20px;
@@ -128,6 +129,7 @@ svg {
 }
 
 .glass-bar .seg {
+  justify-content: center;
   padding: 3px;
   gap: 3px;
   border-radius: 18px;
@@ -144,6 +146,13 @@ svg {
     gap: 3px;
     border-radius: 18px;
   }
+  .glass-bar .seg a,
+  .glass-bar .seg button {
+    padding: 6px 10px;
+  }
+  .glass-bar .seg button.seg-icon {
+    padding: 6px 9px;
+  }
 }
 
 .seg button,
@@ -159,6 +168,19 @@ svg {
   white-space: nowrap;
   color: var(--muted);
   transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.seg button.seg-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 10px;
+}
+
+.seg button.seg-icon svg {
+  width: 13px;
+  height: 13px;
+  display: block;
 }
 
 .seg button[aria-pressed='true'],

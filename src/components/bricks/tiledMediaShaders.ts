@@ -35,10 +35,10 @@ export const TILED_PALETTES: readonly TiledBandPalette[] = [
     label: 'Cascade (Video 3)',
     bands: [
       band('obsidian', 'node', '·'),
-      band('moss-olive', 'vite', '×'),
-      band('aws-tangerine', 'webgl', '❖'),
+      band('petrol-teal', 'vite', '×'),
       band('cyan-pulse', 'react', '✚'),
       band('electric-violet', 'ai', '✦'),
+      band('aws-tangerine', 'webgl', '❖'),
       band('warm-tan', 'figma', '▪'),
     ],
   },
@@ -64,6 +64,18 @@ export const TILED_PALETTES: readonly TiledBandPalette[] = [
       band('warm-tan', 'typescript', '▪'),
       band('volt-lime', 'vite', '✦'),
       band('sun-amber', 'swift', '●'),
+    ],
+  },
+  {
+    id: 'koto-indigo-amber',
+    label: 'Indigo & Amber',
+    bands: [
+      band('plum-maroon', 'ai', '✦'),
+      band('cobalt-ink', 'typescript', '×'),
+      band('petrol-teal', 'webgl', '❖'),
+      band('sun-amber', 'python', '●'),
+      band('bubble-pink', 'figma', '▪'),
+      band('obsidian', 'node', '·'),
     ],
   },
 ];

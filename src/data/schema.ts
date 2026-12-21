@@ -8,6 +8,8 @@ import type {
 
 export type VisibilityLevel = 'public' | 'nda-safe-public';
 
+export type ProjectTier = 'primary' | 'secondary' | 'archive';
+
 export type ProjectMediaType =
   | 'live-iframe'
   | 'video'
@@ -54,6 +56,8 @@ export interface ProjectEntry {
   year: string;
   role: string;
   visibility: VisibilityLevel;
+  tier?: ProjectTier;
+  posterUrl?: string;
   ndaNote?: string;
   cvPriority: number;
   featured: boolean;
@@ -120,6 +124,9 @@ export interface ProfileDataset {
   version: string;
   name: string;
   headline: string;
+  heroEyebrow?: string;
+  heroHook?: string;
+  heroProof?: string;
   roleShort: string;
   location: string;
   availability: string;
