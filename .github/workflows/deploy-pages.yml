@@ -1,0 +1,63 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Type-check and build Vite app
+        run: npx tsc --noEmit && npx vite build --outDir _vite_dist
+
+      - name: Generate legacy portfolio artifacts
+        run: node scripts/generate.mjs
+
+      - name: Assemble _site (legacy / + Vite /design-system)
+        run: |
+          mkdir -p _site/design-system _site/assets _site/data
+          cp index.legacy.html _site/index.html
+          cp styles.css favicon.svg llms.txt resume.md robots.txt _site/
+          cp -r assets/. _site/assets/
+          cp -r vendor _site/vendor
+          cp -r cv _site/cv
+          cp -r dist _site/dist
+
+          cp _vite_dist/index.html _site/design-system/index.html
+          cp _vite_dist/404.html _site/404.html
+          cp -r _vite_dist/assets/. _site/assets/
+          cp -r _vite_dist/data/. _site/data/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

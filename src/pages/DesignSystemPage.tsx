@@ -71,9 +71,9 @@ export function DesignSystemPage() {
 
       <nav className="glass-bar" role="toolbar" aria-label="Design system controls">
         <div className="seg" role="group" aria-label="Navigation">
-          <Link to="/" data-cursor="chip">
+          <a href={import.meta.env.BASE_URL} data-cursor="chip">
             Home
-          </Link>
+          </a>
           <Link to="/design-system" aria-current="page" data-cursor="chip">
             System
           </Link>
