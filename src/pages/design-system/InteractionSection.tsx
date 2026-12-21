@@ -1,11 +1,13 @@
 import {
   BrickWord,
   KineticBrickStage,
+  KOTO_PALETTE,
   TechBrick,
   type BrickIconId,
 } from '../../components/bricks';
 
 const NAV_ICONS: readonly BrickIconId[] = ['react', 'figma', 'webgl', 'typescript', 'vite', 'ai'];
+const TONE_POOL = KOTO_PALETTE.map((t) => t.id).filter((id) => id !== 'chalk');
 const ROW_STACKS: { year: string; title: string; label: string; icons: BrickIconId[]; ms: number }[] = [
   { year: '2026', title: 'Fankee — Web & Mobile', label: 'Interactive', icons: ['react', 'typescript', 'figma', 'css'], ms: 2300 },
   { year: '2024', title: 'Mia Design System', label: 'Design System', icons: ['figma', 'css', 'react', 'vite'], ms: 2800 },
@@ -121,7 +123,7 @@ export function InteractionSection() {
           </div>
 
           <div className="specimen reveal" data-cursor="surface">
-            {ROW_STACKS.map((row) => (
+            {ROW_STACKS.map((row, rowIdx) => (
               <a
                 key={row.title}
                 className="work-row"
@@ -133,10 +135,11 @@ export function InteractionSection() {
                 <span className="title">{row.title}</span>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 12 }}>
                   <span className="tile-cluster" aria-hidden="true">
-                    {row.icons.map((id, i) => (
+                    {row.icons.slice(0, 3).map((id, i) => (
                       <TechBrick
                         key={id}
                         icon={id}
+                        tone={TONE_POOL[((rowIdx * 3 + i) * 4 + 1) % TONE_POOL.length]}
                         size="sm"
                         animateIcon
                         cycleIcons={row.icons}
@@ -153,15 +156,7 @@ export function InteractionSection() {
           </div>
 
           <div className="specimen reveal" data-cursor="surface">
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: 32,
-                alignItems: 'center',
-                justifyContent: 'space-between',
-              }}
-            >
+            <div>
               <div className="cta-row">
                 <a
                   className="btn interactive-pulse"
@@ -182,7 +177,6 @@ export function InteractionSection() {
                   Get in touch
                 </a>
               </div>
-              <KineticBrickStage pattern="conveyor-4x3" triad="aws-deployed" unitPx={26} intervalMs={1700} />
             </div>
           </div>
         </div>

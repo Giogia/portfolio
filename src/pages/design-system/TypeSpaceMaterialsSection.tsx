@@ -6,66 +6,91 @@ const RADII = [
   { label: 'radius-pill (toolbar)', value: '999px' },
 ];
 
+const TYPE_LEVELS = [
+  {
+    id: '01',
+    name: 'Display',
+    specs: ['Space Grotesk 700', '-0.035em', '36–64px', 'leading 1.02'],
+    sample: (
+      <div>
+        <p className="ds-display" style={{ marginBottom: 20 }} data-cursor="difference">
+          Giovanni Tommasi
+        </p>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 40, marginBottom: 20 }}>
+          <div>
+            <p className="koto-stat">+75%</p>
+            <p className="koto-stat-caption" style={{ marginTop: 6 }}>Tabular stat</p>
+          </div>
+          <div>
+            <p className="koto-stat">60fps</p>
+            <p className="koto-stat-caption" style={{ marginTop: 6 }}>Tabular stat</p>
+          </div>
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: '02',
+    name: 'Body',
+    specs: ['Space Grotesk 400', '17px', '62ch measure', 'leading 1.58'],
+    sample: (
+      <p className="ds-prose" style={{ marginBottom: 20 }} data-cursor="lens">
+        Product and design-minded engineering — shipping media-heavy experiences, design systems,
+        and interactive graphics end to end.
+      </p>
+    ),
+  },
+  {
+    id: '03',
+    name: 'Mono / meta',
+    specs: ['JetBrains Mono 500', '12px', 'uppercase', '+0.06em'],
+    sample: (
+      <p className="mono" style={{ fontSize: 14, marginBottom: 20 }} data-cursor="lens">
+        Interactive · 2026 · Open ↗
+      </p>
+    ),
+  },
+];
+
 export function TypeSpaceMaterialsSection() {
   return (
     <>
       <section className="ds-band" id="type">
         <div className="ds-band-label mono">
           <span>(03) — Typography</span>
-          <span>Space Grotesk 700 · Mono</span>
+          <span>3 levels · Space Grotesk + JetBrains Mono</span>
         </div>
         <h2 className="ds-display reveal" data-cursor="difference">
-          One display face.
+          Three levels.
         </h2>
         <p className="ds-prose reveal reveal-d1" data-cursor="lens">
-          Space Grotesk for brand, headlines, and tabular figures. JetBrains Mono for indexes and
-          meta. Contrast comes from scale and weight, never boxes.
+          Contrast comes from scale and weight, never boxes: a heavy display voice, a calm reading
+          voice, and a mono meta voice.
         </p>
 
-        <div style={{ marginTop: 32 }}>
-          <div className="ds-type-row reveal" data-cursor="surface">
-            <p className="mono soft" style={{ marginBottom: 10 }} data-cursor="lens">
-              Display · 700
-            </p>
-            <p className="ds-display" style={{ marginBottom: 0 }} data-cursor="difference">
-              Giovanni Tommasi
-            </p>
-          </div>
-
-          <div className="ds-type-row reveal reveal-d1" data-cursor="surface">
-            <p className="mono soft" style={{ marginBottom: 10 }} data-cursor="lens">
-              Tabular Stat · 700
-            </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 48, alignItems: 'baseline' }}>
-              <div>
-                <p className="koto-stat">+75%</p>
-                <p className="koto-stat-caption" style={{ marginTop: 6 }}>Prototyping velocity</p>
+        <div className="type-levels">
+          {TYPE_LEVELS.map((level) => (
+            <div key={level.id} className="type-level reveal" data-cursor="surface">
+              <div className="type-level__head">
+                <span className="type-level__index">{level.id}</span>
+                <span className="mono">{level.name}</span>
               </div>
-              <div>
-                <p className="koto-stat">60fps</p>
-                <p className="koto-stat-caption" style={{ marginTop: 6 }}>Interactive frame budget</p>
+              <div className="type-level__body">
+                {level.sample}
+                <div className="type-level__specs">
+                  {level.specs.map((spec) => (
+                    <span
+                      key={spec}
+                      className="koto-tag"
+                      style={{ background: 'var(--ink)', color: 'var(--paper)' }}
+                    >
+                      {spec}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
-
-          <div className="ds-type-row reveal reveal-d1" data-cursor="surface">
-            <p className="mono soft" style={{ marginBottom: 10 }} data-cursor="lens">
-              Body · 400 (62ch measure)
-            </p>
-            <p className="ds-prose" data-cursor="lens">
-              Product and design-minded engineering — shipping media-heavy experiences, design
-              systems, and interactive graphics end to end.
-            </p>
-          </div>
-
-          <div className="ds-type-row reveal reveal-d2" data-cursor="surface">
-            <p className="mono soft" style={{ marginBottom: 10 }} data-cursor="lens">
-              Mono / meta · 500
-            </p>
-            <p className="mono" style={{ fontSize: 13 }} data-cursor="lens">
-              Interactive · 2026 · Open ↗
-            </p>
-          </div>
+          ))}
         </div>
       </section>
 
