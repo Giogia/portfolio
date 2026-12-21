@@ -6,3 +6,6 @@ Thumbs.db
 node_modules/
 *.tgz
 .npm-cache/
+_vite_dist/
+dist/*
+!dist/*.js
