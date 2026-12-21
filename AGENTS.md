@@ -1,54 +1,42 @@
-# Agent notes — portfolio
+# Agent Rules — Giovanni Tommasi Portfolio
 
-## What this repo is
+## Purpose & Target Positioning
 
-Static personal portfolio + print-ready CV for Giovanni Tommasi, deployed on GitHub Pages.
+Static personal portfolio + print-ready CV for Giovanni Tommasi (`https://giogia.github.io/portfolio/`), restructured for **Google / Big Tech UX Engineer (UXE), Design Engineer, and Product SWE** roles.
 
-## Source of truth for agent-facing facts
+## Stack & Deployment
 
-Edit **`content/profile.json`**, then run:
+- **Target stack:** Vite + React + TypeScript static SPA deployed on GitHub Pages (`base: '/portfolio/'`), migrating cleanly from the legacy Babel-precompiled `*.jsx` + vendored React UMD setup.
+- **Local preview:** `http://localhost:8080/` (keep port `8080` in Vite dev/preview config to match current workflow).
+- **Pre-commit & agent artifacts:** Preserve `resume.md`, `llms.txt`, `robots.txt`, and the crawlable `#agent-profile` + JSON-LD block in `index.html`. Do not switch back to Babel-in-browser or React development builds in production.
+- **CV PDF:** `cv/Giovanni-Tommasi-CV.pdf` (regenerated via `npm run pdf` until superseded by `/cv` print flow in PR 6).
 
-```bash
-npm run generate
-```
+## Credit & Scope Discipline
 
-That regenerates:
+- Work in **strict small PR slices** following [`PORTFOLIO_PLAN.md`](./PORTFOLIO_PLAN.md). Complete one PR at a time and pause for approval at gates.
+- **Do NOT scan** `node_modules`, `dist`, `.lighthouse`, or unrelated directories.
+- **Do NOT install** new npm packages unless explicitly justified in `PORTFOLIO_PLAN.md` and approved for that PR.
+- Keep components **modular and concise (< ~200 lines each)**.
 
-- `resume.md` — plain Markdown resume (prefer this for facts)
-- `llms.txt` — crawler/agent index
-- `dist/*.js` — precompiled site modules (from `*.jsx`)
-- `index.html` agent profile block + JSON-LD (between markers)
+## Visual, Motion & Accessibility Standards
 
-## Visual site vs agent copy
+- **Design tokens:** Preserve the warm paper / near-black editorial palette (`--paper`, `--ink`, `--tonal-1..3`, `--glass`) and `Space Grotesk` + `JetBrains Mono` typography from `design-system.html` and `styles.css`.
+- **WCAG AA contrast:** All text, UI controls, and Koto-inspired Tech Brick category backgrounds + monocolor SVG icons must meet WCAG AA contrast (≥ 4.5:1 normal text, ≥ 3:1 large text / UI icons).
+- **Reduced motion:** Every CSS animation, scroll reveal, Tech Brick mosaic/wave, and WebGL canvas MUST respect `@media (prefers-reduced-motion: reduce)` with a clean static fallback.
+- **Accessible letter-swaps:** Inline `BrickWord` glyph replacements must expose the full plain-text word via `aria-label` (with decorative SVG bricks marked `aria-hidden="true"`).
+- **Click-to-activate heavy embeds:** Live demos/iframes and WebGL showcases must never block initial paint; load lazily or on click.
 
-- **Visual UI** lives in `*.jsx` + `styles.css` + `cv/Giovanni-Tommasi-CV.html` CSS/layout. Keep appearance stable unless asked to redesign.
-- **Positioning / ATS / agent text** lives in `content/profile.json` → `resume.md` / `llms.txt` / JSON-LD.
+## Single-Source Data Layer
 
-## Local preview
+- Keep all profile, Tech Brick, and project data in typed static JSON files (`public/data/profile.json`, `public/data/bricks.json`, `public/data/projects.json`, copied to `dist/data/` on build).
+- One source of truth powers: (1) portfolio UI, (2) printable 1-page `/cv` route, (3) agent-facing `resume.md` / `llms.txt` / JSON-LD, and (4) a future read-only portfolio MCP server (`list_projects`, `get_project_case_study`, `filter_by_skill`, `get_cv_profile`).
 
-```bash
-npm install          # also enables husky pre-commit via prepare
-npm run generate
-npm run serve
-# http://localhost:8080/
-```
+## Strict NDA Rule — Fankee
 
-A **pre-commit hook** (`.husky/pre-commit`) runs `npm run generate` and restages `dist/*.js`, `resume.md`, `llms.txt`, and `index.html`.
+- For all **Fankee** work (mobile app, website, artist experiences): describe **publicly visible functionality and generic role/ownership only**.
+- **NEVER** include internal product/architecture decisions, private/unpublished metrics, revenue/business figures, or proprietary code/infrastructure details.
 
-## CV PDF
+## Git & Etiquette
 
-Download button serves `cv/Giovanni-Tommasi-CV.pdf`. Regenerate after HTML edits:
-
-```bash
-npm run pdf
-```
-
-## Crawler / agent fetch etiquette
-
-Prefer a single fetch of `llms.txt` or `resume.md` / `content/profile.json` rather than rapid consecutive hits on the SPA. Those three files are intentionally lightweight and openly allowed in `robots.txt`. Aggressive rate limiting on GitHub Pages can surface as intermittent `PERMISSION_DENIED` under burst traffic — keep agent traffic polite.
-
-## Do not
-
-- Do not push unless the user asks.
-- Do not switch back to Babel-in-browser or React development builds for production serving.
-- Do not remove the crawlable `#agent-profile` block from `index.html`.
+- **Do not push** unless the user explicitly asks.
+- Keep crawler/agent traffic polite (prefer single reads of `llms.txt` or `resume.md`).

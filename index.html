@@ -23,13 +23,24 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   </noscript>
 
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="vendor/lenis.css" />
+  <script>
+    (function () {
+      try {
+        var redirect = window.sessionStorage.getItem('spa-redirect');
+        if (redirect) {
+          window.sessionStorage.removeItem('spa-redirect');
+          if (redirect.indexOf('/portfolio/') === 0) {
+            window.history.replaceState(null, '', redirect);
+          }
+        }
+      } catch (_) {}
+    })();
+  </script>
 
   <!-- JSON_LD_START -->
   <script type="application/ld+json">
@@ -155,17 +166,6 @@
     });
   </script>
 
-  <script src="vendor/react.production.min.js"></script>
-  <script src="vendor/react-dom.production.min.js"></script>
-  <script src="vendor/lenis.min.js"></script>
-  <script src="smooth-scroll.js"></script>
-  <script src="faulty-terminal.js"></script>
-  <script src="hero-bg.js"></script>
-  <script src="hero-bg-variants.js"></script>
-  <script src="dist/data.js"></script>
-  <script src="dist/chrome.js"></script>
-  <script src="dist/top-sections.js"></script>
-  <script src="dist/bottom-sections.js"></script>
-  <script src="dist/app.js"></script>
+  <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

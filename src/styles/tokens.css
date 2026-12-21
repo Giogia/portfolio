@@ -1,0 +1,159 @@
+/* ==========================================================================
+   Design Tokens — Giovanni Tommasi Portfolio
+   Preserves warm paper / near-black editorial tokens from design-system.html
+   and adds WCAG AA Koto-inspired Tech Brick category tokens.
+   ========================================================================== */
+
+:root,
+[data-theme='light'] {
+  /* Editorial Surfaces & Ink */
+  --paper: #f7f5f0;
+  --paper-2: #efece5;
+  --ink: #141414;
+  --ink-deep: #0a0a0a;
+  --ink-soft: rgba(20, 20, 20, 0.58);
+  --muted: rgba(20, 20, 20, 0.62);
+  --line: rgba(20, 20, 20, 0.12);
+  --line-strong: rgba(20, 20, 20, 0.28);
+
+  /* Tonal Steps & Glass Chrome */
+  --tonal-1: #f0ede6;
+  --tonal-2: #e5e1d6;
+  --tonal-3: #d8d3c7;
+  --glass: rgba(228, 224, 214, 0.55);
+  --glass-edge: rgba(20, 20, 20, 0.14);
+  --focus: #141414;
+
+  /* Typography */
+  --f-display: 'Space Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --f-body: var(--f-display);
+  --f-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Type Scale & Rhythm */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 2.2vw, 1.5rem);
+  --text-display: clamp(2.25rem, 5.8vw, 4rem);
+  --text-hero: clamp(3.25rem, 11vw, 7.5rem);
+  --text-stat: clamp(2.75rem, 6.5vw, 5.25rem);
+  --measure-prose: 62ch;
+  --tracking-display: -0.035em;
+  --leading-display: 0.98;
+  --leading-body: 1.58;
+
+  /* Layout, Spacing & Radii */
+  --gutter: clamp(20px, 4vw, 64px);
+  --maxw: 1120px;
+  --maxw-wide: 1440px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-4: 4px;
+  --radius-8: 8px;
+  --radius-16: 16px;
+  --radius-32: 32px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 650ms;
+
+  /* Koto-inspired Tech Brick Categories (all >= 5.2:1 WCAG AA+) */
+  --brick-frontend-bg: #204ce5;
+  --brick-frontend-fg: #f7f5f0;
+  --brick-graphics-bg: #ff6b00;
+  --brick-graphics-fg: #0a0a0a;
+  --brick-systems-bg: #8ae85c;
+  --brick-systems-fg: #0a0a0a;
+  --brick-ai-bg: #b497ff;
+  --brick-ai-fg: #0a0a0a;
+  --brick-design-bg: #f598c9;
+  --brick-design-fg: #0a0a0a;
+  --brick-mobile-bg: #ffd23f;
+  --brick-mobile-fg: #0a0a0a;
+
+  /* Multi-Color Koto AWS Spectrum (matched to Koto AWS gallery heatmaps & earth grounds) */
+  --brick-volt-lime-bg: #6fd649;
+  --brick-volt-lime-fg: #0a0a0a;
+  --brick-bubble-pink-bg: #ee68b5;
+  --brick-bubble-pink-fg: #0a0a0a;
+  --brick-aws-tangerine-bg: #ec5a13;
+  --brick-aws-tangerine-fg: #0a0a0a;
+  --brick-electric-violet-bg: #8855ff;
+  --brick-electric-violet-fg: #0a0a0a;
+  --brick-cyan-pulse-bg: #2d7ff9;
+  --brick-cyan-pulse-fg: #0a0a0a;
+  --brick-sun-amber-bg: #d9a514;
+  --brick-sun-amber-fg: #0a0a0a;
+  --brick-cobalt-ink-bg: #1b4fd8;
+  --brick-cobalt-ink-fg: #f4f1ea;
+  --brick-crimson-core-bg: #a83814;
+  --brick-crimson-core-fg: #f4f1ea;
+  --brick-obsidian-bg: #0d1b2a;
+  --brick-obsidian-fg: #f4f1ea;
+  --brick-chalk-bg: #f4f1ea;
+  --brick-chalk-fg: #0a0a0a;
+  --brick-moss-olive-bg: #4a5422;
+  --brick-moss-olive-fg: #f4f1ea;
+  --brick-warm-tan-bg: #a8996e;
+  --brick-warm-tan-fg: #0a0a0a;
+  --brick-plum-maroon-bg: #5e1332;
+  --brick-plum-maroon-fg: #f4f1ea;
+  --brick-petrol-teal-bg: #227487;
+  --brick-petrol-teal-fg: #f4f1ea;
+  --brick-deep-espresso-bg: #211b14;
+  --brick-deep-espresso-fg: #f4f1ea;
+  --brick-forest-moss-bg: #3b6e28;
+  --brick-forest-moss-fg: #f4f1ea;
+
+  /* Optional Koto Canvas Accent */
+  --canvas-olive: #4e5528;
+  --canvas-olive-fg: #f7f5f0;
+
+  /* Named Koto AWS Combination Variables */
+  --triad-aws-1: var(--brick-aws-tangerine-bg);
+  --triad-aws-2: var(--brick-bubble-pink-bg);
+  --triad-aws-3: var(--brick-volt-lime-bg);
+  --triad-earth-1: var(--brick-moss-olive-bg);
+  --triad-earth-2: var(--brick-warm-tan-bg);
+  --triad-earth-3: var(--brick-volt-lime-bg);
+  --triad-swiss-1: var(--brick-cobalt-ink-bg);
+  --triad-swiss-2: var(--brick-cyan-pulse-bg);
+  --triad-swiss-3: var(--brick-bubble-pink-bg);
+  --triad-terminal-1: var(--brick-obsidian-bg);
+  --triad-terminal-2: var(--brick-electric-violet-bg);
+  --triad-terminal-3: var(--brick-cyan-pulse-bg);
+  --triad-signal-1: var(--brick-crimson-core-bg);
+  --triad-signal-2: var(--brick-warm-tan-bg);
+  --triad-signal-3: var(--brick-obsidian-bg);
+
+  --brick-size-sm: 32px;
+  --brick-size-md: 48px;
+  --brick-size-lg: 64px;
+  --brick-radius: 0px;
+}
+
+[data-theme='dark'] {
+  --paper: #0a0a0a;
+  --paper-2: #121212;
+  --ink: #f3f0e8;
+  --ink-soft: rgba(243, 240, 232, 0.64);
+  --muted: rgba(243, 240, 232, 0.68);
+  --line: rgba(243, 240, 232, 0.14);
+  --line-strong: rgba(243, 240, 232, 0.3);
+  --tonal-1: #121212;
+  --tonal-2: #1a1a1a;
+  --tonal-3: #242424;
+  --glass: color-mix(in srgb, var(--paper) 72%, rgba(243, 240, 232, 0.1));
+  --glass-edge: rgba(243, 240, 232, 0.16);
+  --focus: #f3f0e8;
+}
