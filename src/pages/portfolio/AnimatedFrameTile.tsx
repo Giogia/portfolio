@@ -26,7 +26,7 @@ export function AnimatedFrameTile({
   intervalMs = 2600,
 }: AnimatedFrameTileProps) {
   const [step, setStep] = useState(0);
-  const total = 1 + icons.length;
+  const CYCLE_LEN = 5;
 
   useEffect(() => {
     if (
@@ -39,10 +39,11 @@ export function AnimatedFrameTile({
     return () => window.clearInterval(id);
   }, [intervalMs]);
 
-  const idx = step % total;
-  const isLogo = idx === 0;
-  const iconId = isLogo ? icons[0] : icons[idx - 1];
-  const bgTone = isLogo ? logoTone : iconTones[(idx - 1) % iconTones.length];
+  const showGuest = icons.length > 0 && step % CYCLE_LEN === 3;
+  const isLogo = !showGuest;
+  const guestIdx = Math.floor(step / CYCLE_LEN) % Math.max(icons.length, 1);
+  const iconId = icons[guestIdx];
+  const bgTone = isLogo ? logoTone : iconTones[guestIdx % iconTones.length];
   const enterClass = step > 0 ? ENTER_CLASSES[step % ENTER_CLASSES.length] : '';
 
   return (

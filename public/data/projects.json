@@ -2,57 +2,6 @@
   "version": "2.0.0",
   "projects": [
     {
-      "id": "mia-design-system",
-      "slug": "mia-design-system",
-      "title": "Mia Platform Design System",
-      "subtitle": "Open-source component library, design tokens, and dark-mode architecture adopted across platform surfaces.",
-      "year": "2020 — 2024",
-      "role": "Design System Maintainer · Full-Stack",
-      "visibility": "public",
-      "tier": "primary",
-      "cvPriority": 1,
-      "featured": true,
-      "triad": "editorial-swiss",
-      "tags": ["Design System", "Open Source", "Tokens", "Theming"],
-      "brickIds": ["figma", "react", "typescript", "css"],
-      "summary": "Maintained the public Mia-Platform design-system component library, aligning Figma design tokens, Storybook documentation, and accessible React primitives with platform-wide dark mode themification.",
-      "highlights": [
-        "Maintained reusable React + TypeScript components paired with Figma tokens and public Storybook docs.",
-        "Led platform themification (light/dark mode) and modular microfrontend back-office UI patterns.",
-        "Balanced API ergonomics and visual consistency across multiple product engineering squads."
-      ],
-      "stat": {
-        "value": "OSS",
-        "label": "Public component library & docs"
-      },
-      "media": [
-        {
-          "type": "live-iframe",
-          "title": "Mia Platform Design System docs",
-          "caption": "Click-to-activate live preview of the public design system documentation.",
-          "embedUrl": "https://mia-platform.github.io/design-system/",
-          "url": "https://mia-platform.github.io/design-system/",
-          "clickToActivate": true,
-          "aspectRatio": "16 / 10"
-        }
-      ],
-      "engineering": [
-        {
-          "challenge": "Keep visual craft, theming, and component APIs consistent across independently developed UI surfaces.",
-          "approach": "Standardized semantic CSS tokens, strict TypeScript prop contracts, and documented component states in Storybook.",
-          "tradeoff": "Favoring composable primitives over monolithic mega-components required extra integration examples up front.",
-          "outcome": "Predictable theming and shared accessibility defaults across the public design system."
-        }
-      ],
-      "links": [
-        {
-          "label": "Live Design System",
-          "url": "https://mia-platform.github.io/design-system/",
-          "kind": "live"
-        }
-      ]
-    },
-    {
       "id": "fankee-fan-platform",
       "slug": "fankee-fan-platform",
       "title": "Fankee — Web & Mobile",
@@ -62,7 +11,7 @@
       "visibility": "nda-safe-public",
       "tier": "primary",
       "ndaNote": "Publicly visible web & mobile functionality and generic engineering ownership only. No internal product decisions, private metrics, or proprietary infrastructure are disclosed.",
-      "cvPriority": 2,
+      "cvPriority": 1,
       "featured": true,
       "triad": "aws-deployed",
       "tags": ["Web + Mobile", "NDA-Safe Public", "Media UI", "Responsive"],
@@ -105,6 +54,57 @@
         {
           "label": "Public Library",
           "url": "https://fankee.com/library",
+          "kind": "live"
+        }
+      ]
+    },
+    {
+      "id": "mia-design-system",
+      "slug": "mia-design-system",
+      "title": "Mia Platform Design System",
+      "subtitle": "Open-source component library, design tokens, and dark-mode architecture adopted across platform surfaces.",
+      "year": "2020 — 2024",
+      "role": "Design System Maintainer · Full-Stack",
+      "visibility": "public",
+      "tier": "primary",
+      "cvPriority": 2,
+      "featured": true,
+      "triad": "editorial-swiss",
+      "tags": ["Design System", "Open Source", "Tokens", "Theming"],
+      "brickIds": ["figma", "react", "typescript", "css"],
+      "summary": "Maintained the public Mia-Platform design-system component library, aligning Figma design tokens, Storybook documentation, and accessible React primitives with platform-wide dark mode themification.",
+      "highlights": [
+        "Maintained reusable React + TypeScript components paired with Figma tokens and public Storybook docs.",
+        "Led platform themification (light/dark mode) and modular microfrontend back-office UI patterns.",
+        "Balanced API ergonomics and visual consistency across multiple product engineering squads."
+      ],
+      "stat": {
+        "value": "OSS",
+        "label": "Public component library & docs"
+      },
+      "media": [
+        {
+          "type": "live-iframe",
+          "title": "Mia Platform Design System docs",
+          "caption": "Click-to-activate live preview of the public design system documentation.",
+          "embedUrl": "https://mia-platform.github.io/design-system/",
+          "url": "https://mia-platform.github.io/design-system/",
+          "clickToActivate": true,
+          "aspectRatio": "16 / 10"
+        }
+      ],
+      "engineering": [
+        {
+          "challenge": "Keep visual craft, theming, and component APIs consistent across independently developed UI surfaces.",
+          "approach": "Standardized semantic CSS tokens, strict TypeScript prop contracts, and documented component states in Storybook.",
+          "tradeoff": "Favoring composable primitives over monolithic mega-components required extra integration examples up front.",
+          "outcome": "Predictable theming and shared accessibility defaults across the public design system."
+        }
+      ],
+      "links": [
+        {
+          "label": "Live Design System",
+          "url": "https://mia-platform.github.io/design-system/",
           "kind": "live"
         }
       ]
