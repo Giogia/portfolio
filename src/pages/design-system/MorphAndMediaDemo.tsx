@@ -78,24 +78,44 @@ export function MorphAndMediaDemo({ triad, autoPlay }: MorphAndMediaDemoProps) {
           style={{ alignItems: 'center', flexWrap: 'wrap', gap: 10 }}
         >
           <span>Tiled Image &amp; Video Engine — Hover Canvas to Ripple</span>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
             <div className="seg" role="group" aria-label="Tiled media source" style={{ flexWrap: 'wrap' }}>
-              <button type="button" aria-pressed={mode === 'diagonal-wave'} onClick={() => setMode('diagonal-wave')} data-cursor="chip">
+              <button type="button" disabled={Boolean(customMedia)} aria-pressed={mode === 'diagonal-wave'} onClick={() => setMode('diagonal-wave')} data-cursor="chip">
                 Brick Wave
               </button>
-              <button type="button" aria-pressed={mode === 'torus-gear'} onClick={() => { setMode('torus-gear'); setPaletteIdx(1); setTileSize(8); }} data-cursor="chip">
+              <button type="button" disabled={Boolean(customMedia)} aria-pressed={mode === 'torus-gear'} onClick={() => { setMode('torus-gear'); setPaletteIdx(1); setTileSize(8); }} data-cursor="chip">
                 3D Gear
               </button>
-              <button type="button" aria-pressed={mode === 'tower-scroll'} onClick={() => { setMode('tower-scroll'); setPaletteIdx(0); setTileSize(8); }} data-cursor="chip">
+              <button type="button" disabled={Boolean(customMedia)} aria-pressed={mode === 'tower-scroll'} onClick={() => { setMode('tower-scroll'); setPaletteIdx(0); setTileSize(8); }} data-cursor="chip">
                 Tower
               </button>
-              <button type="button" aria-pressed={mode === 'portrait'} onClick={() => { setMode('portrait'); setTileSize(15); }} data-cursor="chip">
+              <button type="button" disabled={Boolean(customMedia)} aria-pressed={mode === 'portrait'} onClick={() => { setMode('portrait'); setTileSize(15); }} data-cursor="chip">
                 Portrait Photo
               </button>
-              <button type="button" aria-pressed={mode === 'custom'} onClick={() => fileInputRef.current?.click()} data-cursor="chip">
-                {customMedia ? 'Custom File ✓' : 'Tile Image / Video…'}
-              </button>
             </div>
+            <button
+              type="button"
+              className="btn ghost btn--sm"
+              onClick={() => fileInputRef.current?.click()}
+              data-cursor="chip"
+            >
+              {customMedia ? 'Replace file' : 'Upload image / video'}
+            </button>
+            {customMedia && (
+              <button
+                type="button"
+                className="btn ghost btn--sm"
+                onClick={() => {
+                  URL.revokeObjectURL(customMedia.url);
+                  setCustomMedia(null);
+                  setMode('diagonal-wave');
+                  if (fileInputRef.current) fileInputRef.current.value = '';
+                }}
+                data-cursor="chip"
+              >
+                Clear upload
+              </button>
+            )}
             <input
               ref={fileInputRef}
               type="file"

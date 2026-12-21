@@ -8,6 +8,7 @@ import {
 
 const NAV_ICONS: readonly BrickIconId[] = ['react', 'figma', 'webgl', 'typescript', 'vite', 'ai'];
 const TONE_POOL = KOTO_PALETTE.map((t) => t.id).filter((id) => id !== 'chalk');
+
 const ROW_STACKS: { year: string; title: string; label: string; icons: BrickIconId[]; ms: number }[] = [
   { year: '2026', title: 'Fankee — Web & Mobile', label: 'Interactive', icons: ['react', 'typescript', 'figma', 'css'], ms: 2300 },
   { year: '2024', title: 'Mia Design System', label: 'Design System', icons: ['figma', 'css', 'react', 'vite'], ms: 2800 },
@@ -21,24 +22,41 @@ export function InteractionSection() {
       <section className="ds-band" id="motion">
         <div className="ds-band-label mono">
           <span>(06) — Motion</span>
-          <span>Hover · Loop</span>
+          <span>Hover · Tonal · Brick Step</span>
         </div>
         <h2 className="ds-display reveal" data-cursor="difference">
           Earn every move.
         </h2>
         <p className="ds-prose reveal reveal-d1" data-cursor="lens">
-          Calm monochrome surfaces use three restrained motion verbs: lift on hover, tonal fill
-          shift on hover, and a soft ambient scale that pauses under reduced motion.
+          Three motion verbs used directly across the site — hover lift on buttons and swatches,
+          tonal shift on index rows, and directional icon stepping inside live Tech Bricks.
         </p>
         <div className="motion-row">
           <div className="motion-tile lift reveal">
-            <span className="mono">Hover lift</span>
+            <div>
+              <span className="mono" style={{ display: 'block', marginBottom: 6 }}>Hover lift</span>
+              <span className="mono soft">Buttons &amp; swatches</span>
+            </div>
           </div>
           <div className="motion-tile shift reveal reveal-d1">
-            <span className="mono">Tonal shift</span>
+            <div>
+              <span className="mono" style={{ display: 'block', marginBottom: 6 }}>Tonal shift</span>
+              <span className="mono soft">Project rows &amp; panels</span>
+            </div>
           </div>
-          <div className="motion-tile loop-pulse reveal reveal-d2">
-            <span className="mono">Ambient loop</span>
+          <div className="motion-tile reveal reveal-d2" style={{ justifyContent: 'space-between', alignItems: 'flex-end' }}>
+            <div>
+              <span className="mono" style={{ display: 'block', marginBottom: 6 }}>Directional step</span>
+              <span className="mono soft">Live Tech Bricks</span>
+            </div>
+            <TechBrick
+              icon="react"
+              size="md"
+              animateIcon
+              cycleIcons={NAV_ICONS}
+              cycleIntervalMs={1900}
+              decorative
+            />
           </div>
         </div>
       </section>
@@ -67,7 +85,7 @@ export function InteractionSection() {
         </h2>
         <p className="ds-prose reveal reveal-d1" data-cursor="lens">
           Fixed UI chrome stays monochrome; live tiles ride alongside it as animated stack
-          indicators, brand marks, and ambient motion — never as static color clutter.
+          indicators and brand marks — never as static color clutter.
         </p>
 
         <div className="comp-stack">
@@ -102,27 +120,27 @@ export function InteractionSection() {
           </div>
 
           <div className="specimen reveal" data-cursor="surface">
+            <div className="work-stage-wrap">
+              <KineticBrickStage pattern="harmonic-bar" triad="earth-volt" unitPx={42} intervalMs={1600} />
+            </div>
             <div className="section-head-demo mono" data-cursor="lens">
               <span>(02) — Selected</span>
               <span>/04</span>
             </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 32, alignItems: 'flex-end', justifyContent: 'space-between' }}>
-              <p
-                style={{
-                  fontSize: 'clamp(28px, 4vw, 44px)',
-                  fontWeight: 700,
-                  letterSpacing: '-0.035em',
-                  lineHeight: 1.0,
-                }}
-                data-cursor="difference"
-              >
-                Interactive work.
-              </p>
-              <KineticBrickStage pattern="harmonic-bar" triad="earth-volt" unitPx={30} intervalMs={1600} />
-            </div>
+            <p
+              style={{
+                fontSize: 'clamp(28px, 4vw, 44px)',
+                fontWeight: 700,
+                letterSpacing: '-0.035em',
+                lineHeight: 1.0,
+              }}
+              data-cursor="difference"
+            >
+              Interactive work.
+            </p>
           </div>
 
-          <div className="specimen reveal" data-cursor="surface">
+          <div className="specimen work-list reveal" data-cursor="surface">
             {ROW_STACKS.map((row, rowIdx) => (
               <a
                 key={row.title}
@@ -131,9 +149,10 @@ export function InteractionSection() {
                 onClick={(e) => e.preventDefault()}
                 data-cursor="row"
               >
-                <span className="mono soft">{row.year}</span>
+                <span className="work-row__year mono soft">{row.year}</span>
                 <span className="title">{row.title}</span>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 12 }}>
+                <span className="work-row__meta">
+                  <span className="mono soft">{row.label}</span>
                   <span className="tile-cluster" aria-hidden="true">
                     {row.icons.slice(0, 3).map((id, i) => (
                       <TechBrick
@@ -149,34 +168,31 @@ export function InteractionSection() {
                       />
                     ))}
                   </span>
-                  <span className="mono soft">{row.label}</span>
                 </span>
               </a>
             ))}
           </div>
 
           <div className="specimen reveal" data-cursor="surface">
-            <div>
-              <div className="cta-row">
-                <a
-                  className="btn interactive-pulse"
-                  href="#components"
-                  onClick={(e) => e.preventDefault()}
-                  data-cursor="action"
-                  data-magnetic
-                >
-                  View work
-                </a>
-                <a
-                  className="btn ghost interactive-pulse"
-                  href="#components"
-                  onClick={(e) => e.preventDefault()}
-                  data-cursor="action"
-                  data-magnetic
-                >
-                  Get in touch
-                </a>
-              </div>
+            <div className="cta-row">
+              <a
+                className="btn interactive-pulse"
+                href="#components"
+                onClick={(e) => e.preventDefault()}
+                data-cursor="action"
+                data-magnetic
+              >
+                View work
+              </a>
+              <a
+                className="btn ghost interactive-pulse"
+                href="#components"
+                onClick={(e) => e.preventDefault()}
+                data-cursor="action"
+                data-magnetic
+              >
+                Get in touch
+              </a>
             </div>
           </div>
         </div>

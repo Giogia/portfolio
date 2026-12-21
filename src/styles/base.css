@@ -120,11 +120,30 @@ svg {
   display: inline-flex;
   flex-wrap: wrap;
   max-width: 100%;
-  border-radius: 18px;
+  border-radius: 20px;
   background: var(--tonal-1);
   overflow: visible;
+  padding: 6px;
+  gap: 6px;
+}
+
+.glass-bar .seg {
   padding: 3px;
   gap: 3px;
+  border-radius: 18px;
+}
+
+@media (max-width: 720px) {
+  .seg {
+    padding: 12px;
+    gap: 8px;
+    border-radius: 22px;
+  }
+  .glass-bar .seg {
+    padding: 3px;
+    gap: 3px;
+    border-radius: 18px;
+  }
 }
 
 .seg button,
@@ -145,6 +164,12 @@ svg {
 .seg a[aria-current='page'] {
   background: var(--ink);
   color: var(--paper);
+}
+
+.seg button:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 /* Design System Page Layout */

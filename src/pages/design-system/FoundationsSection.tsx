@@ -1,5 +1,28 @@
-import { KOTO_PALETTE } from '../../components/bricks';
+import { KOTO_PALETTE, type BrickTone } from '../../components/bricks';
 import { TechBricksSection } from './TechBricksSection';
+
+const SWATCH_ORDER: readonly BrickTone[] = [
+  'aws-tangerine',
+  'obsidian',
+  'volt-lime',
+  'warm-tan',
+  'electric-violet',
+  'moss-olive',
+  'bubble-pink',
+  'deep-espresso',
+  'sun-amber',
+  'cobalt-ink',
+  'chalk',
+  'plum-maroon',
+  'cyan-pulse',
+  'crimson-core',
+  'petrol-teal',
+  'forest-moss',
+];
+
+const MIXED_PALETTE = SWATCH_ORDER.map(
+  (id) => KOTO_PALETTE.find((tone) => tone.id === id) ?? KOTO_PALETTE[0]
+);
 
 const EDITORIAL_SWATCHES = [
   { name: 'Paper', token: '--paper', bg: 'var(--paper)', fg: 'var(--ink)' },
@@ -75,7 +98,7 @@ export function FoundationsSection() {
         </p>
 
         <div className="ds-swatch-grid">
-          {KOTO_PALETTE.map((tone) => (
+          {MIXED_PALETTE.map((tone) => (
             <div
               key={tone.id}
               className="ds-swatch reveal"

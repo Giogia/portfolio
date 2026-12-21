@@ -1,51 +1,51 @@
 const RADII = [
-  { label: '0px (brick / block)', value: '0px' },
-  { label: 'radius-4', value: '4px' },
-  { label: 'radius-8', value: '8px' },
-  { label: 'radius-16', value: '16px' },
-  { label: 'radius-pill (toolbar)', value: '999px' },
+  { label: '0px · Brick & Frame', value: '0px' },
+  { label: '4px · Micro', value: '4px' },
+  { label: '8px · Control', value: '8px' },
+  { label: '16px · Panel', value: '16px' },
+  { label: '999px · Floating Pill', value: '999px' },
 ];
 
 const TYPE_LEVELS = [
   {
-    id: '01',
-    name: 'Display',
-    specs: ['Space Grotesk 700', '-0.035em', '36–64px', 'leading 1.02'],
+    tier: 'Level 01 · Display',
+    meta: 'Space Grotesk 700 · -0.035em · 36–64px',
+    surface: 'var(--paper-2)',
     sample: (
       <div>
         <p className="ds-display" style={{ marginBottom: 20 }} data-cursor="difference">
           Giovanni Tommasi
         </p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 40, marginBottom: 20 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 40 }}>
           <div>
             <p className="koto-stat">+75%</p>
-            <p className="koto-stat-caption" style={{ marginTop: 6 }}>Tabular stat</p>
+            <p className="koto-stat-caption" style={{ marginTop: 6 }}>Tabular display figure</p>
           </div>
           <div>
             <p className="koto-stat">60fps</p>
-            <p className="koto-stat-caption" style={{ marginTop: 6 }}>Tabular stat</p>
+            <p className="koto-stat-caption" style={{ marginTop: 6 }}>Tabular display figure</p>
           </div>
         </div>
       </div>
     ),
   },
   {
-    id: '02',
-    name: 'Body',
-    specs: ['Space Grotesk 400', '17px', '62ch measure', 'leading 1.58'],
+    tier: 'Level 02 · Body',
+    meta: 'Space Grotesk 400 · 17px · 62ch measure · 1.58 leading',
+    surface: 'var(--tonal-1)',
     sample: (
-      <p className="ds-prose" style={{ marginBottom: 20 }} data-cursor="lens">
+      <p className="ds-prose" data-cursor="lens">
         Product and design-minded engineering — shipping media-heavy experiences, design systems,
         and interactive graphics end to end.
       </p>
     ),
   },
   {
-    id: '03',
-    name: 'Mono / meta',
-    specs: ['JetBrains Mono 500', '12px', 'uppercase', '+0.06em'],
+    tier: 'Level 03 · Mono / Meta',
+    meta: 'JetBrains Mono 500 · 12px · uppercase · +0.06em',
+    surface: 'var(--paper-2)',
     sample: (
-      <p className="mono" style={{ fontSize: 14, marginBottom: 20 }} data-cursor="lens">
+      <p className="mono" style={{ fontSize: 14 }} data-cursor="lens">
         Interactive · 2026 · Open ↗
       </p>
     ),
@@ -58,37 +58,26 @@ export function TypeSpaceMaterialsSection() {
       <section className="ds-band" id="type">
         <div className="ds-band-label mono">
           <span>(03) — Typography</span>
-          <span>3 levels · Space Grotesk + JetBrains Mono</span>
+          <span>Space Grotesk · Mono</span>
         </div>
         <h2 className="ds-display reveal" data-cursor="difference">
-          Three levels.
+          One display face.
         </h2>
         <p className="ds-prose reveal reveal-d1" data-cursor="lens">
-          Contrast comes from scale and weight, never boxes: a heavy display voice, a calm reading
-          voice, and a mono meta voice.
+          Space Grotesk for brand and UI. JetBrains Mono for indexes and meta. No Inter — keep the
+          voice intentional.
         </p>
 
         <div className="type-levels">
           {TYPE_LEVELS.map((level) => (
-            <div key={level.id} className="type-level reveal" data-cursor="surface">
-              <div className="type-level__head">
-                <span className="type-level__index">{level.id}</span>
-                <span className="mono">{level.name}</span>
+            <div key={level.tier} className="type-level reveal" data-cursor="surface">
+              <div className="type-level__head mono">
+                <span style={{ color: 'var(--ink)' }}>{level.tier}</span>
               </div>
-              <div className="type-level__body">
+              <div className="type-band" style={{ background: level.surface }}>
                 {level.sample}
-                <div className="type-level__specs">
-                  {level.specs.map((spec) => (
-                    <span
-                      key={spec}
-                      className="koto-tag"
-                      style={{ background: 'var(--ink)', color: 'var(--paper)' }}
-                    >
-                      {spec}
-                    </span>
-                  ))}
-                </div>
               </div>
+              <p className="type-level__meta">{level.meta}</p>
             </div>
           ))}
         </div>
@@ -134,7 +123,7 @@ export function TypeSpaceMaterialsSection() {
       <section className="ds-band" id="materials">
         <div className="ds-band-label mono">
           <span>(05) — Materials</span>
-          <span>Tonal · Glass · Geometry</span>
+          <span>Tonal · Glass · Radii</span>
         </div>
         <h2 className="ds-display reveal" data-cursor="difference">
           Surfaces, not shadows.
@@ -154,29 +143,32 @@ export function TypeSpaceMaterialsSection() {
             <span className="mono" data-cursor="lens">Tonal 3</span>
           </div>
         </div>
-        <div className="glass-panel reveal reveal-d2" data-cursor="surface">
-          <span className="mono soft" data-cursor="lens">
-            Flat tonal sample
-          </span>
-          <span
-            style={{ fontSize: 22, letterSpacing: '-0.025em', fontWeight: 700, maxWidth: '20em' }}
-            data-cursor="difference"
-          >
-            Real glass lives on the top control bar, not on every block.
-          </span>
-        </div>
-        <div className="ds-meta-grid">
-          {RADII.map((r) => (
-            <div
-              key={r.label}
-              className="ds-panel reveal"
-              style={{ background: 'var(--tonal-1)', borderRadius: r.value }}
-              data-cursor="surface"
-            >
-              <span className="mono soft">{r.label}</span>
-              <span className="mono">{r.value}</span>
-            </div>
-          ))}
+
+        <div style={{ marginTop: 72 }}>
+          <div className="ds-band-label mono">
+            <span>Corner Radii</span>
+            <span>0 · 4 · 8 · 16 · pill</span>
+          </div>
+          <h3 className="ds-display reveal" data-cursor="difference">
+            Sharp to pill.
+          </h3>
+          <p className="ds-prose reveal reveal-d1" style={{ marginBottom: 28 }} data-cursor="lens">
+            Sharp 0px corners anchor Tech Bricks, media frames, and section panels; 4–16px softens
+            secondary surfaces; full pills stay reserved for floating toolbar controls.
+          </p>
+          <div className="ds-meta-grid" style={{ marginTop: 0 }}>
+            {RADII.map((r) => (
+              <div
+                key={r.label}
+                className="ds-panel reveal"
+                style={{ background: 'var(--tonal-1)', borderRadius: r.value }}
+                data-cursor="surface"
+              >
+                <span className="mono soft">{r.label}</span>
+                <span className="mono">{r.value}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </>

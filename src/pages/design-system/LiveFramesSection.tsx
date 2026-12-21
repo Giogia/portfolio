@@ -3,11 +3,15 @@ import {
   BrickWord,
   TechBrick,
   TiledMediaCanvas,
+  type BrickIconId,
 } from '../../components/bricks';
 
 const FANKEE_URL =
   'https://fankee.com/library?trackId=0dbd1dd4-d08f-4b97-98b8-3dc0f2d03070&search=Spaces';
 const MIA_DS_URL = 'https://mia-platform.github.io/design-system/';
+
+const FANKEE_ICONS: readonly BrickIconId[] = ['react', 'typescript', 'figma', 'css'];
+const MIA_ICONS: readonly BrickIconId[] = ['figma', 'css', 'react', 'vite'];
 
 export function LiveFramesSection() {
   const [phoneError, setPhoneError] = useState(false);
@@ -31,7 +35,15 @@ export function LiveFramesSection() {
         <div className="embed-stack reveal">
           <div className="device phone">
             <div className="device-chrome">
-              <TechBrick icon="react" size="sm" animateIcon cycleIcons={['react', 'typescript', 'figma', 'ai']} cycleIntervalMs={2200} decorative />
+              <TechBrick
+                icon={FANKEE_ICONS[0]}
+                size="sm"
+                animateIcon
+                cycleIcons={FANKEE_ICONS}
+                cycleIndex={0}
+                cycleIntervalMs={2400}
+                decorative
+              />
               <a className="url" href={FANKEE_URL} target="_blank" rel="noreferrer">
                 fankee.com/library
               </a>
@@ -59,12 +71,15 @@ export function LiveFramesSection() {
 
           <div className="device desktop">
             <div className="device-chrome">
-              <div className="dots" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </div>
-              <TechBrick icon="figma" size="sm" animateIcon cycleIcons={['figma', 'css', 'react', 'vite']} cycleIntervalMs={2600} decorative />
+              <TechBrick
+                icon={MIA_ICONS[0]}
+                size="sm"
+                animateIcon
+                cycleIcons={MIA_ICONS}
+                cycleIndex={0}
+                cycleIntervalMs={2600}
+                decorative
+              />
               <a className="url" href={MIA_DS_URL} target="_blank" rel="noreferrer">
                 mia-platform.github.io/design-system
               </a>

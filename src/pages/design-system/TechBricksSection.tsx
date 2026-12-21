@@ -24,8 +24,8 @@ export function TechBricksSection() {
   return (
     <section className="ds-band" id="tech-bricks">
       <div className="ds-band-label mono">
-        <span>(02c) — Kinetic Tech Bricks &amp; Tiled Media</span>
-        <span>Multi-Color Waves · Typewriter · Tiled Media</span>
+        <span>(02c) — Tech Bricks</span>
+        <span>Waves · Type · Media</span>
       </div>
       <h2 className="ds-display reveal" data-cursor="difference">
         Structured waves.
@@ -39,16 +39,7 @@ export function TechBricksSection() {
       </p>
 
       <div style={{ marginTop: 40 }}>
-        <div className="palette-strip" aria-hidden="true">
-          {activeTones.map((tone) => (
-            <span key={tone} style={{ background: `var(--brick-${tone}-bg)` }} />
-          ))}
-        </div>
-        <p className="mono soft" style={{ marginTop: 14 }}>
-          {BRICK_TRIADS[triad].description}
-        </p>
-
-        <div className="seg" role="group" aria-label="Color pattern" style={{ marginTop: 20 }}>
+        <div className="seg" role="group" aria-label="Color pattern">
           {BRICK_TRIAD_LIST.map((t) => (
             <button
               key={t.id}
@@ -61,6 +52,15 @@ export function TechBricksSection() {
             </button>
           ))}
         </div>
+
+        <div className="palette-strip" aria-hidden="true">
+          {activeTones.map((tone) => (
+            <span key={tone} style={{ background: `var(--brick-${tone}-bg)` }} />
+          ))}
+        </div>
+        <p className="mono soft" style={{ marginTop: 14 }}>
+          {BRICK_TRIADS[triad].description}
+        </p>
       </div>
 
       <div className="comp-stack">
@@ -69,7 +69,7 @@ export function TechBricksSection() {
             className="section-head-demo mono"
             style={{ alignItems: 'center', flexWrap: 'wrap', gap: 12 }}
           >
-            <span>Choreographed Wave Patterns ({activeTones.length}-Color Spectrum)</span>
+            <span>Wave patterns</span>
             <div className="seg" role="group" aria-label="Kinetic motion toggle">
               <button
                 type="button"
@@ -81,13 +81,15 @@ export function TechBricksSection() {
               </button>
             </div>
           </div>
-          <KineticBrickStage
-            pattern={pattern}
-            triad={triad}
-            autoPlay={playing}
-            unitPx={pattern === 'conveyor-4x3' ? 52 : 46}
-            intervalMs={pattern === 'staircase' ? 760 : 1450}
-          />
+          <div className="kinetic-stage-box">
+            <KineticBrickStage
+              pattern={pattern}
+              triad={triad}
+              autoPlay={playing}
+              unitPx={pattern === 'conveyor-4x3' ? 52 : 46}
+              intervalMs={pattern === 'staircase' ? 760 : 1450}
+            />
+          </div>
           <div className="seg" role="group" aria-label="Wave pattern" style={{ marginTop: 28 }}>
             {WAVE_PATTERNS.map((wp) => (
               <button
@@ -105,8 +107,8 @@ export function TechBricksSection() {
 
         <div className="specimen reveal" data-cursor="surface">
           <div className="section-head-demo mono">
-            <span>BrickWord — Typewriter Reveal &amp; Full-Word Wave</span>
-            <span>Hover or click phrase to replay</span>
+            <span>Text effects</span>
+            <span>Hover or click phrase</span>
           </div>
           <div style={{ display: 'grid', gap: 72 }}>
             <div>
@@ -114,12 +116,12 @@ export function TechBricksSection() {
                 as="p"
                 text="Change happens brick by brick."
                 mode="typewriter"
-                hoverMode="wave"
+                hoverMode="none"
                 triad={triad}
                 startDelayMs={180}
                 className="ds-display"
               />
-              <p className="mono soft" style={{ marginTop: 14 }}>
+              <p style={{ marginTop: 12, fontSize: 13, color: 'var(--muted)' }}>
                 Typewriter cursor bricks (click to replay)
               </p>
             </div>
@@ -134,7 +136,7 @@ export function TechBricksSection() {
                 repeatMs={playing ? 5200 : 0}
                 className="ds-display"
               />
-              <p className="mono soft" style={{ marginTop: 14 }}>
+              <p style={{ marginTop: 12, fontSize: 13, color: 'var(--muted)' }}>
                 Full-word wave sweep (hover or live loop)
               </p>
             </div>

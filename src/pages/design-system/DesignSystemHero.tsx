@@ -30,16 +30,13 @@ export function DesignSystemHero() {
           and media into modular tiles.
         </p>
 
-        <div>
+        <div className="ds-hero__stage-wrap">
           <KineticBrickStage
             pattern="staircase"
             triad="aws-deployed"
             unitPx={42}
             intervalMs={780}
           />
-          <p className="mono soft" style={{ marginTop: 12 }}>
-            Staircase wave · Click to step cascade
-          </p>
         </div>
       </div>
     </header>
