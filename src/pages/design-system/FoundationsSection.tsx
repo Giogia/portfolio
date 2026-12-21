@@ -1,5 +1,4 @@
 import { KOTO_PALETTE, type BrickTone } from '../../components/bricks';
-import { TechBricksSection } from './TechBricksSection';
 
 const SWATCH_ORDER: readonly BrickTone[] = [
   'aws-tangerine',
@@ -86,7 +85,7 @@ export function FoundationsSection() {
 
       <section className="ds-band" id="brick-palette">
         <div className="ds-band-label mono">
-          <span>(02b) — Tokens</span>
+          <span>(03) — Tokens</span>
           <span>16 colors · WCAG AA+</span>
         </div>
         <h2 className="ds-display reveal" data-cursor="difference">
@@ -117,8 +116,6 @@ export function FoundationsSection() {
           ))}
         </div>
       </section>
-
-      <TechBricksSection />
     </>
   );
 }

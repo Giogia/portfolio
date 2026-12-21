@@ -21,7 +21,7 @@ export function LiveFramesSection() {
     <>
       <section className="ds-band" id="embeds">
         <div className="ds-band-label mono">
-          <span>(09) — Live frames</span>
+          <span>(11) — Live frames</span>
           <span>Mobile · Desktop</span>
         </div>
         <h2 className="ds-display reveal" data-cursor="difference">

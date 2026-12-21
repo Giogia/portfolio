@@ -20,6 +20,7 @@ body.has-cursor button {
   .cursor-dot,
   .cursor-ring,
   .cursor-seg,
+  .desktop-only,
   #secondary {
     display: none !important;
   }
@@ -367,6 +368,10 @@ body.has-cursor.cursor-chip .cursor-ring {
 
 /* Starter component specimens — pure monochrome, separated by spacing & tonal fills */
 .comp-stack { margin-top: 48px; display: grid; gap: 56px; }
+#tech-bricks .comp-stack {
+  margin-top: clamp(72px, 10vh, 112px);
+  gap: clamp(72px, 10vh, 112px);
+}
 .specimen {
   padding: 0;
   background: transparent;
@@ -468,10 +473,11 @@ body.has-cursor.cursor-chip .cursor-ring {
 .btn.ghost { background: var(--paper-2); color: var(--ink); }
 .btn.ghost:hover { background: var(--ink); color: var(--paper); }
 .btn--sm {
-  padding: 8px 14px;
+  padding: 13px 18px;
   font-family: var(--f-mono);
   font-size: 11px;
   font-weight: 500;
+  line-height: 1.2;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -569,6 +575,11 @@ body.has-cursor.cursor-chip .cursor-ring {
 }
 .ds-footer__banner {
   margin-top: 40px;
+}
+@media (max-width: 720px) {
+  .ds-footer__banner .tiled-media {
+    aspect-ratio: 12 / 5 !important;
+  }
 }
 .ds-footer .mono { color: var(--ink); }
 

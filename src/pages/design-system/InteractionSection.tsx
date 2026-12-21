@@ -5,6 +5,7 @@ import {
   TechBrick,
   type BrickIconId,
 } from '../../components/bricks';
+import { TechBricksSection } from './TechBricksSection';
 
 const NAV_ICONS: readonly BrickIconId[] = ['react', 'figma', 'webgl', 'typescript', 'vite', 'ai'];
 const TONE_POOL = KOTO_PALETTE.map((t) => t.id).filter((id) => id !== 'chalk');
@@ -21,7 +22,7 @@ export function InteractionSection() {
     <>
       <section className="ds-band" id="motion">
         <div className="ds-band-label mono">
-          <span>(06) — Motion</span>
+          <span>(07) — Motion</span>
           <span>Hover · Tonal · Brick Step</span>
         </div>
         <h2 className="ds-display reveal" data-cursor="difference">
@@ -61,9 +62,11 @@ export function InteractionSection() {
         </div>
       </section>
 
+      <TechBricksSection />
+
       <section className="ds-band" id="secondary">
         <div className="ds-band-label mono">
-          <span>(07) — Cursor modes</span>
+          <span>(09) — Cursor modes</span>
           <span>Desktop only</span>
         </div>
         <h2 className="ds-display reveal" data-cursor="difference">
@@ -77,7 +80,7 @@ export function InteractionSection() {
 
       <section className="ds-band" id="components">
         <div className="ds-band-label mono">
-          <span>(08) — Starter components</span>
+          <span>(10) — Starter components</span>
           <span>Monochrome portfolio shells</span>
         </div>
         <h2 className="ds-display reveal" data-cursor="difference">
@@ -127,15 +130,7 @@ export function InteractionSection() {
               <span>(02) — Selected</span>
               <span>/04</span>
             </div>
-            <p
-              style={{
-                fontSize: 'clamp(28px, 4vw, 44px)',
-                fontWeight: 700,
-                letterSpacing: '-0.035em',
-                lineHeight: 1.0,
-              }}
-              data-cursor="difference"
-            >
+            <p className="ds-display" style={{ marginBottom: 0 }} data-cursor="difference">
               Interactive work.
             </p>
           </div>

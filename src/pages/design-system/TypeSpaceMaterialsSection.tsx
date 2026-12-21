@@ -57,7 +57,7 @@ export function TypeSpaceMaterialsSection() {
     <>
       <section className="ds-band" id="type">
         <div className="ds-band-label mono">
-          <span>(03) — Typography</span>
+          <span>(04) — Typography</span>
           <span>Space Grotesk · Mono</span>
         </div>
         <h2 className="ds-display reveal" data-cursor="difference">
@@ -85,7 +85,7 @@ export function TypeSpaceMaterialsSection() {
 
       <section className="ds-band" id="space">
         <div className="ds-band-label mono">
-          <span>(04) — Space</span>
+          <span>(05) — Space</span>
           <span>Rhythm</span>
         </div>
         <h2 className="ds-display reveal" data-cursor="difference">
@@ -122,7 +122,7 @@ export function TypeSpaceMaterialsSection() {
 
       <section className="ds-band" id="materials">
         <div className="ds-band-label mono">
-          <span>(05) — Materials</span>
+          <span>(06) — Materials</span>
           <span>Tonal · Glass · Radii</span>
         </div>
         <h2 className="ds-display reveal" data-cursor="difference">

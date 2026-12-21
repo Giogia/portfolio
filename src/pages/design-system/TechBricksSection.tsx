@@ -1,9 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
+  BRICK_ANIMATIONS,
+  BRICK_ICON_LIST,
   BRICK_TRIADS,
   BRICK_TRIAD_LIST,
   BrickWord,
   KineticBrickStage,
+  TechBrick,
   type BrickTriadId,
   type KineticWavePattern,
 } from '../../components/bricks';
@@ -19,12 +22,29 @@ export function TechBricksSection() {
   const [triad, setTriad] = useState<BrickTriadId>('aws-deployed');
   const [pattern, setPattern] = useState<KineticWavePattern>('conveyor-4x3');
   const [playing, setPlaying] = useState(true);
+  const [step, setStep] = useState(0);
+
   const activeTones = BRICK_TRIADS[triad].tones;
+  const colorList = (
+    BRICK_TRIADS[triad].description.split(' — ')[1] ?? BRICK_TRIADS[triad].description
+  ).replace(/\.$/, '');
+  const count = BRICK_ICON_LIST.length;
+  const activeItem = BRICK_ICON_LIST[step % count];
+  const activeTone = activeTones[step % activeTones.length];
+  const activeMotion = BRICK_ANIMATIONS[step % BRICK_ANIMATIONS.length];
+  const next = () => setStep((s) => (s + 1) % count);
+
+  useEffect(() => {
+    if (!playing || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = window.setInterval(next, 1750);
+    return () => window.clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playing]);
 
   return (
     <section className="ds-band" id="tech-bricks">
       <div className="ds-band-label mono">
-        <span>(02c) — Tech Bricks</span>
+        <span>(08) — Tech Bricks</span>
         <span>Waves · Type · Media</span>
       </div>
       <h2 className="ds-display reveal" data-cursor="difference">
@@ -38,8 +58,50 @@ export function TechBricksSection() {
         quantize real images or videos into live brick mosaics.
       </p>
 
-      <div style={{ marginTop: 40 }}>
-        <div className="seg" role="group" aria-label="Color pattern">
+      <div
+        className="specimen reveal"
+        style={{ marginTop: 'clamp(64px, 9vh, 96px)' }}
+        data-cursor="surface"
+      >
+        <div className="section-head-demo mono">
+          <span>Tile (6-Axis Logo Choreography)</span>
+          <span>
+            {step + 1}/{count}
+          </span>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
+          <span onMouseEnter={next}>
+            <TechBrick
+              icon={activeItem.id}
+              tone={activeTone}
+              size="xl"
+              label={`${activeItem.label} (${activeItem.category})`}
+              animateIcon
+              onClick={next}
+            />
+          </span>
+          <div>
+            <p style={{ fontWeight: 700, fontSize: 22, letterSpacing: '-0.02em', marginBottom: 4 }}>
+              {activeItem.label}
+            </p>
+            <p className="mono soft">Category · {activeItem.category}</p>
+            <p className="mono soft">Entrance · {activeMotion}</p>
+          </div>
+        </div>
+      </div>
+
+      <div style={{ marginTop: 'clamp(64px, 9vh, 96px)' }}>
+        <div className="section-head-demo mono">
+          <span>
+            Palette<span className="desktop-only"> ({colorList})</span>
+          </span>
+        </div>
+        <div className="palette-strip" style={{ marginTop: 0 }} aria-hidden="true">
+          {activeTones.map((tone) => (
+            <span key={tone} style={{ background: `var(--brick-${tone}-bg)` }} />
+          ))}
+        </div>
+        <div className="seg" role="group" aria-label="Color pattern" style={{ marginTop: 24 }}>
           {BRICK_TRIAD_LIST.map((t) => (
             <button
               key={t.id}
@@ -52,15 +114,6 @@ export function TechBricksSection() {
             </button>
           ))}
         </div>
-
-        <div className="palette-strip" aria-hidden="true">
-          {activeTones.map((tone) => (
-            <span key={tone} style={{ background: `var(--brick-${tone}-bg)` }} />
-          ))}
-        </div>
-        <p className="mono soft" style={{ marginTop: 14 }}>
-          {BRICK_TRIADS[triad].description}
-        </p>
       </div>
 
       <div className="comp-stack">
@@ -70,16 +123,15 @@ export function TechBricksSection() {
             style={{ alignItems: 'center', flexWrap: 'wrap', gap: 12 }}
           >
             <span>Wave patterns</span>
-            <div className="seg" role="group" aria-label="Kinetic motion toggle">
-              <button
-                type="button"
-                aria-pressed={playing}
-                onClick={() => setPlaying((p) => !p)}
-                data-cursor="chip"
-              >
-                {playing ? 'Live motion' : 'Paused'}
-              </button>
-            </div>
+            <button
+              type="button"
+              className={playing ? 'btn btn--sm' : 'btn ghost btn--sm'}
+              aria-pressed={playing}
+              onClick={() => setPlaying((p) => !p)}
+              data-cursor="chip"
+            >
+              {playing ? 'Live motion' : 'Paused'}
+            </button>
           </div>
           <div className="kinetic-stage-box">
             <KineticBrickStage
@@ -108,7 +160,6 @@ export function TechBricksSection() {
         <div className="specimen reveal" data-cursor="surface">
           <div className="section-head-demo mono">
             <span>Text effects</span>
-            <span>Hover or click phrase</span>
           </div>
           <div style={{ display: 'grid', gap: 72 }}>
             <div>
@@ -143,7 +194,7 @@ export function TechBricksSection() {
           </div>
         </div>
 
-        <MorphAndMediaDemo triad={triad} autoPlay={playing} />
+        <MorphAndMediaDemo autoPlay={playing} />
       </div>
     </section>
   );

@@ -58,10 +58,10 @@ export function TiledMediaCanvas({
       const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const cssW = Math.max(120, Math.round(rect.width || 560));
-      const cssH = Math.max(80, Math.round(rect.height || 315));
+      const cssH = Math.max(40, Math.round(rect.height || 315));
       const cell = Math.max(7, tileSize);
-      const cols = Math.max(8, Math.floor(cssW / cell));
-      const rows = Math.max(6, Math.floor(cssH / cell));
+      const cols = Math.max(4, Math.round(cssW / cell));
+      const rows = Math.max(2, Math.round(cssH / cell));
       const drawW = cols * cell;
       const drawH = rows * cell;
 

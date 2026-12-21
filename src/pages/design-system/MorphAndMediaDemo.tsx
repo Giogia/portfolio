@@ -1,13 +1,8 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import portraitUrl from '../../../assets/portrait.jpg';
 import {
-  BRICK_ANIMATIONS,
-  BRICK_ICON_LIST,
-  BRICK_TRIADS,
   TILED_PALETTES,
-  TechBrick,
   TiledMediaCanvas,
-  type BrickTriadId,
   type TiledProceduralScene,
 } from '../../components/bricks';
 
@@ -20,31 +15,15 @@ const TILE_SIZES = [
 ] as const;
 
 interface MorphAndMediaDemoProps {
-  triad: BrickTriadId;
   autoPlay: boolean;
 }
 
-export function MorphAndMediaDemo({ triad, autoPlay }: MorphAndMediaDemoProps) {
-  const [step, setStep] = useState(0);
+export function MorphAndMediaDemo({ autoPlay }: MorphAndMediaDemoProps) {
   const [mode, setMode] = useState<MediaMode>('diagonal-wave');
   const [paletteIdx, setPaletteIdx] = useState(0);
   const [tileSize, setTileSize] = useState<number>(24);
   const [customMedia, setCustomMedia] = useState<{ url: string; isVideo: boolean } | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-
-  const count = BRICK_ICON_LIST.length;
-  const activeItem = BRICK_ICON_LIST[step % count];
-  const tones = BRICK_TRIADS[triad].tones;
-  const activeTone = tones[step % tones.length];
-  const activeMotion = BRICK_ANIMATIONS[step % BRICK_ANIMATIONS.length];
-  const next = () => setStep((s) => (s + 1) % count);
-
-  useEffect(() => {
-    if (!autoPlay || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const id = window.setInterval(next, 1750);
-    return () => window.clearInterval(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoPlay]);
 
   useEffect(
     () => () => {
@@ -77,7 +56,10 @@ export function MorphAndMediaDemo({ triad, autoPlay }: MorphAndMediaDemoProps) {
           className="section-head-demo mono"
           style={{ alignItems: 'center', flexWrap: 'wrap', gap: 10 }}
         >
-          <span>Tiled Image &amp; Video Engine — Hover Canvas to Ripple</span>
+          <span>
+            Tiled Image &amp; Video Engine
+            <span className="desktop-only"> — Hover Canvas to Ripple</span>
+          </span>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
             <div className="seg" role="group" aria-label="Tiled media source" style={{ flexWrap: 'wrap' }}>
               <button type="button" disabled={Boolean(customMedia)} aria-pressed={mode === 'diagonal-wave'} onClick={() => setMode('diagonal-wave')} data-cursor="chip">
@@ -166,32 +148,6 @@ export function MorphAndMediaDemo({ triad, autoPlay }: MorphAndMediaDemoProps) {
           className="tiled-demo__canvas"
           alt="Real-time Tech Brick tiled media stage"
         />
-      </div>
-
-      <div className="specimen reveal" data-cursor="surface">
-        <div className="section-head-demo mono">
-          <span>Single-Tile 6-Axis Logo Choreography ({step + 1}/{count})</span>
-          <span>Hover or click tile</span>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-          <span onMouseEnter={next}>
-            <TechBrick
-              icon={activeItem.id}
-              tone={activeTone}
-              size="xl"
-              label={`${activeItem.label} (${activeItem.category})`}
-              animateIcon
-              onClick={next}
-            />
-          </span>
-          <div>
-            <p style={{ fontWeight: 700, fontSize: 22, letterSpacing: '-0.02em', marginBottom: 4 }}>
-              {activeItem.label}
-            </p>
-            <p className="mono soft">Category · {activeItem.category}</p>
-            <p className="mono soft">Entrance · {activeMotion}</p>
-          </div>
-        </div>
       </div>
     </>
   );
