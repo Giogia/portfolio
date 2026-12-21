@@ -44,7 +44,7 @@ export function TechBricksSection() {
   return (
     <section className="ds-band" id="tech-bricks">
       <div className="ds-band-label mono">
-        <span>(08) — Tech Bricks</span>
+        <span>(09) — Tech Bricks</span>
         <span>Waves · Type · Media</span>
       </div>
       <h2 className="ds-display reveal" data-cursor="difference">
@@ -128,7 +128,8 @@ export function TechBricksSection() {
               className={playing ? 'btn btn--sm' : 'btn ghost btn--sm'}
               aria-pressed={playing}
               onClick={() => setPlaying((p) => !p)}
-              data-cursor="chip"
+              data-cursor="action"
+              data-magnetic
             >
               {playing ? 'Live motion' : 'Paused'}
             </button>

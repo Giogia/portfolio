@@ -58,7 +58,7 @@ export function MorphAndMediaDemo({ autoPlay }: MorphAndMediaDemoProps) {
         >
           <span>
             Tiled Image &amp; Video Engine
-            <span className="desktop-only"> — Hover Canvas to Ripple</span>
+            <span className="desktop-only"> (Hover Canvas to Ripple)</span>
           </span>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
             <div className="seg" role="group" aria-label="Tiled media source" style={{ flexWrap: 'wrap' }}>
@@ -79,7 +79,8 @@ export function MorphAndMediaDemo({ autoPlay }: MorphAndMediaDemoProps) {
               type="button"
               className="btn ghost btn--sm"
               onClick={() => fileInputRef.current?.click()}
-              data-cursor="chip"
+              data-cursor="action"
+              data-magnetic
             >
               {customMedia ? 'Replace file' : 'Upload image / video'}
             </button>
@@ -93,7 +94,8 @@ export function MorphAndMediaDemo({ autoPlay }: MorphAndMediaDemoProps) {
                   setMode('diagonal-wave');
                   if (fileInputRef.current) fileInputRef.current.value = '';
                 }}
-                data-cursor="chip"
+                data-cursor="action"
+                data-magnetic
               >
                 Clear upload
               </button>

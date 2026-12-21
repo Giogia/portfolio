@@ -21,8 +21,10 @@ export function LiveFramesSection() {
     <>
       <section className="ds-band" id="embeds">
         <div className="ds-band-label mono">
-          <span>(11) — Live frames</span>
-          <span>Mobile · Desktop</span>
+          <span>(12) — Live frames</span>
+          <span>
+            Mobile<span className="desktop-only"> · Desktop</span>
+          </span>
         </div>
         <h2 className="ds-display reveal" data-cursor="difference">
           <BrickWord text="Real product chrome." mode="typewriter" hoverMode="wave" triad="terminal-shader" />

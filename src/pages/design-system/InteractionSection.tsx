@@ -6,6 +6,7 @@ import {
   type BrickIconId,
 } from '../../components/bricks';
 import { TechBricksSection } from './TechBricksSection';
+import { CursorModesSection } from './CursorModesSection';
 
 const NAV_ICONS: readonly BrickIconId[] = ['react', 'figma', 'webgl', 'typescript', 'vite', 'ai'];
 const TONE_POOL = KOTO_PALETTE.map((t) => t.id).filter((id) => id !== 'chalk');
@@ -22,7 +23,7 @@ export function InteractionSection() {
     <>
       <section className="ds-band" id="motion">
         <div className="ds-band-label mono">
-          <span>(07) — Motion</span>
+          <span>(08) — Motion</span>
           <span>Hover · Tonal · Brick Step</span>
         </div>
         <h2 className="ds-display reveal" data-cursor="difference">
@@ -64,23 +65,11 @@ export function InteractionSection() {
 
       <TechBricksSection />
 
-      <section className="ds-band" id="secondary">
-        <div className="ds-band-label mono">
-          <span>(09) — Cursor modes</span>
-          <span>Desktop only</span>
-        </div>
-        <h2 className="ds-display reveal" data-cursor="difference">
-          Reactive cursor.
-        </h2>
-        <p className="ds-prose reveal reveal-d1" data-cursor="lens">
-          On by default on desktop. Remaps as you move across type, titles, surfaces, buttons, and
-          rows. Hidden on touch devices — this section does not appear on mobile.
-        </p>
-      </section>
+      <CursorModesSection />
 
       <section className="ds-band" id="components">
         <div className="ds-band-label mono">
-          <span>(10) — Starter components</span>
+          <span>(11) — Starter components</span>
           <span>Monochrome portfolio shells</span>
         </div>
         <h2 className="ds-display reveal" data-cursor="difference">

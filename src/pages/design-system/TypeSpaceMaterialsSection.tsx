@@ -70,13 +70,16 @@ export function TypeSpaceMaterialsSection() {
 
         <div className="type-levels">
           {TYPE_LEVELS.map((level) => (
-            <div key={level.tier} className="type-level reveal" data-cursor="surface">
+            <div
+              key={level.tier}
+              className="type-band reveal"
+              style={{ background: level.surface }}
+              data-cursor="surface"
+            >
               <div className="type-level__head mono">
                 <span style={{ color: 'var(--ink)' }}>{level.tier}</span>
               </div>
-              <div className="type-band" style={{ background: level.surface }}>
-                {level.sample}
-              </div>
+              {level.sample}
               <p className="type-level__meta">{level.meta}</p>
             </div>
           ))}
@@ -123,7 +126,7 @@ export function TypeSpaceMaterialsSection() {
       <section className="ds-band" id="materials">
         <div className="ds-band-label mono">
           <span>(06) — Materials</span>
-          <span>Tonal · Glass · Radii</span>
+          <span>Tonal · Glass</span>
         </div>
         <h2 className="ds-display reveal" data-cursor="difference">
           Surfaces, not shadows.
@@ -143,32 +146,32 @@ export function TypeSpaceMaterialsSection() {
             <span className="mono" data-cursor="lens">Tonal 3</span>
           </div>
         </div>
+      </section>
 
-        <div style={{ marginTop: 72 }}>
-          <div className="ds-band-label mono">
-            <span>Corner Radii</span>
-            <span>0 · 4 · 8 · 16 · pill</span>
-          </div>
-          <h3 className="ds-display reveal" data-cursor="difference">
-            Sharp to pill.
-          </h3>
-          <p className="ds-prose reveal reveal-d1" style={{ marginBottom: 28 }} data-cursor="lens">
-            Sharp 0px corners anchor Tech Bricks, media frames, and section panels; 4–16px softens
-            secondary surfaces; full pills stay reserved for floating toolbar controls.
-          </p>
-          <div className="ds-meta-grid" style={{ marginTop: 0 }}>
-            {RADII.map((r) => (
-              <div
-                key={r.label}
-                className="ds-panel reveal"
-                style={{ background: 'var(--tonal-1)', borderRadius: r.value }}
-                data-cursor="surface"
-              >
-                <span className="mono soft">{r.label}</span>
-                <span className="mono">{r.value}</span>
-              </div>
-            ))}
-          </div>
+      <section className="ds-band" id="radii">
+        <div className="ds-band-label mono">
+          <span>(07) — Corner Radii</span>
+          <span>0 · 4 · 8 · 16 · pill</span>
+        </div>
+        <h2 className="ds-display reveal" data-cursor="difference">
+          Sharp to pill.
+        </h2>
+        <p className="ds-prose reveal reveal-d1" data-cursor="lens">
+          Sharp 0px corners anchor Tech Bricks, media frames, and section panels; 4–16px softens
+          secondary surfaces; full pills stay reserved for floating toolbar controls.
+        </p>
+        <div className="ds-meta-grid">
+          {RADII.map((r) => (
+            <div
+              key={r.label}
+              className="ds-panel reveal"
+              style={{ background: 'var(--tonal-1)', borderRadius: r.value }}
+              data-cursor="surface"
+            >
+              <span className="mono soft">{r.label}</span>
+              <span className="mono">{r.value}</span>
+            </div>
+          ))}
         </div>
       </section>
     </>

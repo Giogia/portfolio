@@ -60,14 +60,16 @@ body.has-cursor .cursor-ring {
     border-color 0.25s ease, background 0.25s ease, backdrop-filter 0.25s ease, opacity 0.2s ease;
 }
 
+body.has-cursor.cursor-lens { cursor: text; }
 body.has-cursor.cursor-lens .cursor-dot { opacity: 0; }
 body.has-cursor.cursor-lens .cursor-ring {
   width: 108px;
   height: 108px;
   border-width: 1.5px;
-  background: color-mix(in srgb, var(--paper) 18%, transparent);
-  backdrop-filter: contrast(1.15) saturate(1.2) brightness(1.06);
-  -webkit-backdrop-filter: contrast(1.15) saturate(1.2) brightness(1.06);
+  background: color-mix(in srgb, var(--paper) 14%, transparent);
+  backdrop-filter: url(#cursor-lens-magnify) contrast(1.08) brightness(1.04);
+  -webkit-backdrop-filter: contrast(1.12) saturate(1.15) brightness(1.05);
+  box-shadow: inset 0 0 18px color-mix(in srgb, var(--ink) 7%, transparent);
 }
 
 body.has-cursor.cursor-difference .cursor-dot,
@@ -87,13 +89,19 @@ body.has-cursor.cursor-surface .cursor-ring {
   background: rgba(255, 255, 255, 0.12);
 }
 
+body.has-cursor.cursor-action,
+body.has-cursor.cursor-action a,
+body.has-cursor.cursor-action button {
+  cursor: pointer;
+}
 body.has-cursor.cursor-action .cursor-dot { opacity: 0; }
 body.has-cursor.cursor-action .cursor-ring {
-  width: 96px;
-  height: 40px;
-  border-radius: var(--radius-pill);
-  background: var(--ink);
-  border-color: var(--ink);
+  width: 104px;
+  height: 44px;
+  border-radius: 0;
+  border-width: 1px;
+  border-color: rgba(255, 255, 255, 0.55);
+  background: transparent;
   mix-blend-mode: difference;
 }
 
@@ -583,15 +591,11 @@ body.has-cursor.cursor-chip .cursor-ring {
 }
 .ds-footer .mono { color: var(--ink); }
 
-/* Typography levels — tier label above, specimen box, details below */
+/* Typography levels — tier label, specimen, and details inside clean tonal box */
 .type-levels {
   margin-top: 48px;
   display: grid;
-  gap: 44px;
-}
-.type-level {
-  display: grid;
-  gap: 10px;
+  gap: 32px;
 }
 .type-level__head {
   display: flex;
@@ -605,7 +609,98 @@ body.has-cursor.cursor-chip .cursor-ring {
   color: var(--muted);
 }
 .type-band {
-  padding: clamp(28px, 4vw, 44px);
+  padding: clamp(32px, 4.5vw, 48px) clamp(28px, 4vw, 44px);
+  display: grid;
+  gap: clamp(36px, 5vw, 56px);
+}
+
+.cursor-grid {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+.cursor-card {
+  background: var(--tonal-1);
+  padding: 20px;
+  display: grid;
+  gap: 18px;
+  transition: background 0.25s var(--ease);
+}
+.cursor-card:hover { background: var(--tonal-2); }
+.cursor-card__stage {
+  height: 76px;
+  display: grid;
+  place-items: center;
+}
+.cursor-preview {
+  display: block;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+  position: relative;
+}
+.cursor-preview--default { width: 28px; height: 28px; }
+.cursor-preview--default::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.cursor-preview--lens {
+  width: 56px;
+  height: 56px;
+  border-width: 1.5px;
+  background: color-mix(in srgb, var(--paper) 18%, transparent);
+}
+.cursor-preview--difference {
+  width: 44px;
+  height: 44px;
+  border-width: 2px;
+}
+.cursor-preview--difference::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.cursor-preview--surface {
+  width: 64px;
+  height: 64px;
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.cursor-preview--action {
+  width: 72px;
+  height: 28px;
+  border-radius: 0;
+  border-width: 1px;
+  border-color: color-mix(in srgb, var(--ink) 55%, transparent);
+  background: transparent;
+}
+.cursor-preview--link {
+  width: 38px;
+  height: 38px;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.cursor-preview--row {
+  width: 84px;
+  height: 3px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--ink);
+}
+.cursor-preview--chip {
+  width: 24px;
+  height: 24px;
+  border-width: 2px;
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
 }
 
 /* Mobile width safety */
