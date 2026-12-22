@@ -5,6 +5,8 @@ interface ThesisPdfCarouselProps {
   pdfHref: string;
   logoSrc?: string;
   logoAlt?: string;
+  logoHref?: string;
+  className?: string;
 }
 
 export function ThesisPdfCarousel({
@@ -12,6 +14,8 @@ export function ThesisPdfCarousel({
   pdfHref,
   logoSrc,
   logoAlt = 'Politecnico di Milano',
+  logoHref,
+  className = '',
 }: ThesisPdfCarouselProps) {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const rafRef = useRef(0);
@@ -68,18 +72,35 @@ export function ThesisPdfCarousel({
   const counter = `${String(activeIndex + 1).padStart(2, '0')} / ${String(pageCount).padStart(2, '0')}`;
 
   return (
-    <div className="device pf-pdf-device" data-cursor="surface">
+    <div className={`device pf-pdf-device ${className}`.trim()} data-cursor="surface">
       <div className="device-chrome pf-device-chrome">
         <div className="pf-device-chrome__left">
-          {logoSrc && (
-            <span
-              className="tech-brick tech-brick--sm pf-brand-tile"
-              style={{ background: 'var(--brick-cobalt-ink-bg)' }}
-              title={logoAlt}
-            >
-              <img src={logoSrc} alt={logoAlt} className="pf-brand-tile__img" />
-            </span>
-          )}
+          {logoSrc &&
+            (logoHref ? (
+              <a
+                href={logoHref}
+                className="pf-brick-link"
+                aria-label={`${logoAlt} — About & Education`}
+                title={`${logoAlt} — About & Education`}
+                data-cursor="chip"
+              >
+                <span
+                  className="tech-brick tech-brick--sm pf-brand-tile"
+                  style={{ background: 'var(--brick-cobalt-ink-bg)' }}
+                  aria-hidden="true"
+                >
+                  <img src={logoSrc} alt="" className="pf-brand-tile__img" />
+                </span>
+              </a>
+            ) : (
+              <span
+                className="tech-brick tech-brick--sm pf-brand-tile"
+                style={{ background: 'var(--brick-cobalt-ink-bg)' }}
+                title={logoAlt}
+              >
+                <img src={logoSrc} alt={logoAlt} className="pf-brand-tile__img" />
+              </span>
+            ))}
           <span className="url">Giovanni-Tommasi-Thesis.pdf</span>
         </div>
 

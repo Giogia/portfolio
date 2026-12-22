@@ -56,7 +56,7 @@ export function HeroPortraitStage() {
   }, []);
 
   const triggerScan = useCallback(() => {
-    if (reducedMotion || scanningRef.current || !inViewRef.current) return;
+    if (reducedMotion || scanningRef.current || !inViewRef.current || document.hidden) return;
     scanningRef.current = true;
     setScanKey((k) => k + 1);
     setScanning(true);
@@ -79,13 +79,19 @@ export function HeroPortraitStage() {
         : null;
     if (node && io) io.observe(node);
 
+    const onVisibility = () => {
+      if (document.hidden && scanningRef.current) stopScan();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
     const waveId = window.setInterval(() => {
-      if (inViewRef.current) setWaveTick((t) => t + 1);
+      if (inViewRef.current && !document.hidden) setWaveTick((t) => t + 1);
     }, 780);
     const firstScanId = window.setTimeout(triggerScan, 1400);
     const scanLoopId = window.setInterval(triggerScan, 6200);
     return () => {
       io?.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
       window.clearInterval(waveId);
       window.clearTimeout(firstScanId);
       window.clearInterval(scanLoopId);

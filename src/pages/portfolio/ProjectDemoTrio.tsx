@@ -44,7 +44,10 @@ export function ProjectDemoTrio({
   return (
     <div ref={trackRef} className="pf-trio" aria-label={`${project.title} live screens`}>
       {items.map((item, i) => (
-        <div key={item.embedUrl ?? item.title} className="pf-trio__item">
+        <div
+          key={item.embedUrl ?? item.title}
+          className={`pf-trio__item reveal${i === 1 ? ' reveal-d1' : i === 2 ? ' reveal-d2' : ''}`}
+        >
           <ProjectDemoStage
             project={project}
             media={item}

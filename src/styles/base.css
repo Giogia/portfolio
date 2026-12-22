@@ -302,7 +302,7 @@ svg {
   }
 }
 
-@media (max-width: 385px) {
+@media (max-width: 430px) {
   .glass-bar.pf-nav .pf-nav__left {
     display: none;
   }

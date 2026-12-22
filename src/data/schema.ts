@@ -1,8 +1,10 @@
 import type {
   BrickCategory,
+  BrickGroup,
   BrickIconId,
   BrickTone,
   BrickTriadId,
+  BrickUsageLink,
   PixelMotif,
 } from '../components/bricks';
 
@@ -77,7 +79,10 @@ export interface BrickCatalogEntry {
   label: string;
   category: BrickCategory;
   defaultTone: BrickTone;
-  group: 'frontend' | 'graphics' | 'systems' | 'ai' | 'design' | 'mobile';
+  group: BrickGroup;
+  url: string;
+  description?: string;
+  usedIn?: BrickUsageLink[];
   featured: boolean;
 }
 

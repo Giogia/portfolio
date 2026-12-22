@@ -102,7 +102,9 @@ export function TiledMediaCanvas({
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const canAnimate = playing && !prefersReduced;
     let inView = rowScan;
+    let docHidden = document.hidden;
     let rafId = 0;
+    let lastFrameNow = 0;
     let cancelled = false;
     let scanStart: number | null = null;
     let cssW = 560;
@@ -117,13 +119,23 @@ export function TiledMediaCanvas({
     measure();
 
     const scheduleNext = () => {
-      if (cancelled || !canAnimate || !inView) return;
+      if (cancelled || !canAnimate || !inView || docHidden) return;
       rafId = window.requestAnimationFrame(renderFrame);
     };
 
     const renderFrame = (now: number) => {
       rafId = 0;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const isDissolving = dissolvingRef.current && !rowScan;
+      const ptr = pointerRef.current;
+      const highRate = rowScan || isDissolving || (hoverReveal && ptr.active);
+      const minInterval = highRate ? 0 : imageSrc && tileSize <= 8 ? 1000 / 24 : 1000 / 28;
+      if (canAnimate && minInterval > 0 && lastFrameNow > 0 && now - lastFrameNow < minInterval) {
+        scheduleNext();
+        return;
+      }
+      lastFrameNow = now;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, imageSrc ? 2 : 1.5);
       const cell = Math.max(3, tileSize);
       const cols = Math.max(4, Math.ceil(cssW / cell));
       const rows = Math.max(2, Math.ceil(cssH / cell));
@@ -169,7 +181,6 @@ export function TiledMediaCanvas({
         pixels = cachedPixels;
       }
 
-      const isDissolving = dissolvingRef.current && !rowScan;
       if (rowScan) {
         ctx.clearRect(0, 0, cssW, cssH);
         if (imageSrc && !pixels) {
@@ -198,12 +209,16 @@ export function TiledMediaCanvas({
           : 0;
       const aspect = cssW / cssH;
       const bandCount = palette.bands.length;
-      const ptr = pointerRef.current;
       const seed = paletteIndex * 11 + 3;
+      const useStamps = cell >= 15;
+      const useGlyphs = cell >= 7 && cell < 15;
+      const bandStamps = useStamps ? palette.bands.map((b) => getBrickStamp(b.icon, b.fg)) : null;
 
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.font = `700 ${Math.max(6, Math.round(cell * 0.54))}px "JetBrains Mono", monospace`;
+      if (useGlyphs) {
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = `700 ${Math.max(6, Math.round(cell * 0.54))}px "JetBrains Mono", monospace`;
+      }
 
       for (let r = 0; r < rows; r += 1) {
         const ny = (r + 0.5) / rows;
@@ -268,7 +283,8 @@ export function TiledMediaCanvas({
           }
 
           const dithered = Math.min(0.999, Math.max(0, lum + BAYER_2X2[r % 2][c % 2]));
-          const chosen = palette.bands[Math.min(bandCount - 1, Math.floor(dithered * bandCount))];
+          const bandIdx = Math.min(bandCount - 1, Math.floor(dithered * bandCount));
+          const chosen = palette.bands[bandIdx];
           const x = offsetX + c * cell;
           const y = offsetY + r * cell;
           const sCell = cell * tileScale;
@@ -278,13 +294,13 @@ export function TiledMediaCanvas({
           ctx.fillRect(sx, sy, sCell, sCell);
 
           if (tileScale > 0.55) {
-            if (cell >= 15) {
-              const stamp = getBrickStamp(chosen.icon, chosen.fg);
+            if (bandStamps) {
+              const stamp = bandStamps[bandIdx];
               if (stamp) {
                 const s = sCell * 0.58;
                 ctx.drawImage(stamp, sx + (sCell - s) * 0.5, sy + (sCell - s) * 0.5, s, s);
               }
-            } else if (cell >= 7) {
+            } else if (useGlyphs) {
               ctx.fillStyle = chosen.fg;
               ctx.fillText(chosen.glyph, x + cell * 0.5, y + cell * 0.53);
             }
@@ -320,6 +336,25 @@ export function TiledMediaCanvas({
         : null;
     ro?.observe(canvas);
 
+    const syncPlayback = () => {
+      if (inView && !docHidden) {
+        if (videoEl && canAnimate) void videoEl.play().catch(() => {});
+        if (!rafId && canAnimate) rafId = window.requestAnimationFrame(renderFrame);
+      } else {
+        if (videoEl) videoEl.pause();
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      }
+    };
+
+    const onVisibility = () => {
+      docHidden = document.hidden;
+      syncPlayback();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
     const io =
       !rowScan && typeof IntersectionObserver !== 'undefined'
         ? new IntersectionObserver(
@@ -327,16 +362,7 @@ export function TiledMediaCanvas({
               const visible = entries.some((e) => e.isIntersecting);
               if (visible === inView) return;
               inView = visible;
-              if (inView) {
-                if (videoEl && canAnimate) void videoEl.play().catch(() => {});
-                if (!rafId) rafId = window.requestAnimationFrame(renderFrame);
-              } else {
-                if (videoEl) videoEl.pause();
-                if (rafId) {
-                  window.cancelAnimationFrame(rafId);
-                  rafId = 0;
-                }
-              }
+              syncPlayback();
             },
             { rootMargin: '80px' }
           )
@@ -376,6 +402,7 @@ export function TiledMediaCanvas({
       cancelled = true;
       if (rafId) window.cancelAnimationFrame(rafId);
       if (stampTimer !== null) window.clearTimeout(stampTimer);
+      document.removeEventListener('visibilitychange', onVisibility);
       ro?.disconnect();
       io?.disconnect();
       if (videoEl) {

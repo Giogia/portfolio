@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BRICK_ICONS, TechBrick, type BrickTone } from '../../components/bricks';
 import type { ProjectEntry } from '../../data/schema';
+import { useIsActiveInView } from '../../hooks/useIsActiveInView';
 
 interface ProjectBreakdownProps {
   project: ProjectEntry;
@@ -10,10 +11,12 @@ interface ProjectBreakdownProps {
 
 export function ProjectBreakdown({ project, tones, onClose }: ProjectBreakdownProps) {
   const [step, setStep] = useState(0);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const isActive = useIsActiveInView(rootRef);
   const count = project.brickIds.length;
 
   useEffect(() => {
-    if (count <= 1) return;
+    if (!isActive || count <= 1) return;
     if (
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -22,7 +25,7 @@ export function ProjectBreakdown({ project, tones, onClose }: ProjectBreakdownPr
     }
     const id = window.setInterval(() => setStep((s) => s + 1), 2200);
     return () => window.clearInterval(id);
-  }, [count]);
+  }, [isActive, count]);
 
   const activeIdx = count > 0 ? step % count : 0;
   const activeIconId = project.brickIds[activeIdx];
@@ -31,7 +34,7 @@ export function ProjectBreakdown({ project, tones, onClose }: ProjectBreakdownPr
   const next = () => setStep((s) => s + 1);
 
   return (
-    <div className="pf-breakdown">
+    <div ref={rootRef} className="pf-breakdown">
       <div className="pf-breakdown__header">
         {activeIconId && activeMeta ? (
           <div className="pf-breakdown__tile">
@@ -46,7 +49,17 @@ export function ProjectBreakdown({ project, tones, onClose }: ProjectBreakdownPr
               />
             </span>
             <div>
-              <p className="pf-breakdown__tile-name">{activeMeta.label}</p>
+              <p className="pf-breakdown__tile-name">
+                <a
+                  href={activeMeta.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="pf-breakdown__tile-link"
+                  data-cursor="link"
+                >
+                  {activeMeta.label} ↗
+                </a>
+              </p>
               <p className="mono soft">Category · {activeMeta.category}</p>
               <p className="mono soft">
                 {activeIdx + 1}/{count}

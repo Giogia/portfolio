@@ -1,7 +1,8 @@
-import { useEffect, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { BRICK_ICONS, type BrickIconId } from './brickIcons';
 import { BRICK_TRIADS, type BrickTriadId } from './brickPalettes';
 import { BrickIconStage } from './BrickIconStage';
+import { useIsActiveInView } from '../../hooks/useIsActiveInView';
 import './bricks.css';
 
 export type KineticWavePattern = 'staircase' | 'conveyor-4x3' | 'harmonic-bar';
@@ -40,13 +41,15 @@ export function KineticBrickStage({
   className = '',
 }: KineticBrickStageProps) {
   const [waveTick, setWaveTick] = useState(3);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const isActive = useIsActiveInView(stageRef);
 
   useEffect(() => {
-    if (!autoPlay || intervalMs <= 0) return;
+    if (!isActive || !autoPlay || intervalMs <= 0) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const id = window.setInterval(() => setWaveTick((t) => t + 1), intervalMs);
     return () => window.clearInterval(id);
-  }, [autoPlay, intervalMs]);
+  }, [isActive, autoPlay, intervalMs]);
 
   const tones = BRICK_TRIADS[triad].tones;
   const advance = () => setWaveTick((t) => t + 1);
@@ -63,6 +66,7 @@ export function KineticBrickStage({
     const gap = Math.round(unitPx * 0.28);
     return (
       <div
+        ref={stageRef}
         className={`kinetic-matrix ${className}`.trim()}
         style={{ gridTemplateColumns: `repeat(${cols}, ${unitPx}px)`, gap: `${gap}px` }}
         onClick={advance}
@@ -104,6 +108,7 @@ export function KineticBrickStage({
     const maxTileHeight = Math.ceil(unitPx * 2.8 * 1.14);
     return (
       <div
+        ref={stageRef}
         className={`kinetic-harmonic ${className}`.trim()}
         style={{ minHeight: maxTileHeight }}
         onClick={advance}
@@ -142,6 +147,7 @@ export function KineticBrickStage({
   const phase = waveTick % 8;
   return (
     <div
+      ref={stageRef}
       className={`kinetic-stage ${className}`.trim()}
       style={{ width: unitPx * 4, height: unitPx * 4 }}
       onClick={advance}

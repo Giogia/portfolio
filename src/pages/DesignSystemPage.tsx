@@ -1,99 +1,22 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { TopNavBar } from '../components/TopNavBar';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 import { DesignSystemHero } from './design-system/DesignSystemHero';
-import { ReactiveCursor } from './design-system/ReactiveCursor';
 import { FoundationsSection } from './design-system/FoundationsSection';
 import { TypeSpaceMaterialsSection } from './design-system/TypeSpaceMaterialsSection';
 import { InteractionSection } from './design-system/InteractionSection';
 import { LiveFramesSection } from './design-system/LiveFramesSection';
-import './design-system/design-system.css';
-
-const CURSOR_STORAGE_KEY = 'ds-cursor';
-
-function getInitialCursor(): boolean {
-  if (typeof window === 'undefined') return true;
-  try {
-    const saved = window.localStorage.getItem(CURSOR_STORAGE_KEY);
-    return saved === null ? true : saved === '1';
-  } catch {
-    return true;
-  }
-}
 
 export function DesignSystemPage() {
-  const [cursorEnabled, setCursorEnabled] = useState<boolean>(getInitialCursor);
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(CURSOR_STORAGE_KEY, cursorEnabled ? '1' : '0');
-    } catch {
-      // Ignore storage access errors.
-    }
-  }, [cursorEnabled]);
-
-  useEffect(() => {
-    if (
-      !('IntersectionObserver' in window) ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      return;
-    }
-
-    const els = Array.from(document.querySelectorAll('.reveal'));
-    const pending = els.filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.98);
-    pending.forEach((el) => el.classList.add('reveal-pending'));
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.remove('reveal-pending');
-            entry.target.classList.add('in');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.01, rootMargin: '0px' }
-    );
-
-    pending.forEach((el) => observer.observe(el));
-    return () => {
-      observer.disconnect();
-      pending.forEach((el) => el.classList.remove('reveal-pending'));
-    };
-  }, []);
+  useScrollReveal();
 
   return (
-    <>
-      <ReactiveCursor enabled={cursorEnabled} />
-
-      <TopNavBar
-        ariaLabel="Design system controls"
-        navGroupLabel="Navigation"
-        cursorEnabled={cursorEnabled}
-        onToggleCursor={() => setCursorEnabled((c) => !c)}
-        navItems={
-          <>
-            <a href={import.meta.env.BASE_URL} data-cursor="chip">
-              Home
-            </a>
-            <Link to="/design-system" aria-current="page" data-cursor="chip">
-              System
-            </Link>
-          </>
-        }
-      />
-
-      <main className="ds-main">
-        <div className="ds-wrap">
-          <DesignSystemHero />
-          <FoundationsSection />
-          <TypeSpaceMaterialsSection />
-          <InteractionSection />
-          <LiveFramesSection />
-        </div>
-      </main>
-    </>
+    <main className="ds-main">
+      <div className="ds-wrap">
+        <DesignSystemHero />
+        <FoundationsSection />
+        <TypeSpaceMaterialsSection />
+        <InteractionSection />
+        <LiveFramesSection />
+      </div>
+    </main>
   );
 }

@@ -156,7 +156,7 @@ const STAMP_CACHE = new Map<string, HTMLImageElement>();
 /**
  * Rasterizes minimal SVG paths matching our BrickIconId registry into cacheable tintable Image stamps.
  */
-const ICON_SVG_PATHS: Record<BrickIconId, string> = {
+const ICON_SVG_PATHS: Partial<Record<BrickIconId, string>> = {
   react: '<circle cx="12" cy="12" r="2.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" fill="none" stroke="FG" stroke-width="2.2"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)" fill="none" stroke="FG" stroke-width="2.2"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)" fill="none" stroke="FG" stroke-width="2.2"/>',
   typescript: '<rect x="4" y="6" width="16" height="3.2"/><rect x="10.4" y="6" width="3.2" height="13"/>',
   javascript: '<circle cx="8" cy="12" r="3"/><circle cx="16" cy="12" r="3"/>',
@@ -173,13 +173,15 @@ const ICON_SVG_PATHS: Record<BrickIconId, string> = {
   node: '<circle cx="12" cy="7.5" r="2.8"/><circle cx="7.8" cy="15.5" r="2.8"/><circle cx="16.2" cy="15.5" r="2.8"/>',
 };
 
+const FALLBACK_ICON_PATH = '<polygon points="12,3 21,12 12,21 3,12"/>';
+
 export function getBrickStamp(icon: BrickIconId, fg: string): HTMLImageElement | null {
   if (typeof Image === 'undefined' || !BRICK_ICONS[icon]) return null;
   const key = `${icon}:${fg}`;
   const cached = STAMP_CACHE.get(key);
   if (cached) return cached.complete ? cached : null;
 
-  const body = ICON_SVG_PATHS[icon].replaceAll('FG', fg);
+  const body = (ICON_SVG_PATHS[icon] ?? FALLBACK_ICON_PATH).replaceAll('FG', fg);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="${fg}">${body}</svg>`;
   const img = new Image();
   img.src = `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;

@@ -39,10 +39,12 @@ export function SupportingProofSection({
   archive,
   profile,
 }: SupportingProofSectionProps) {
+  const githubReposUrl = `${(profile?.contact.github ?? 'https://github.com/Giogia').replace(/\/+$/, '')}?tab=repositories&q=&type=&language=&sort=stargazers`;
+
   return (
     <>
       <section className="ds-band" id="proof" aria-label="Supporting proof and archive">
-        <div className="pf-proof-wave">
+        <div className="pf-proof-wave reveal">
           <KineticBrickStage
             pattern="harmonic-bar"
             triad="aws-deployed"
@@ -50,11 +52,11 @@ export function SupportingProofSection({
             intervalMs={1400}
           />
         </div>
-        <div className="ds-band-label mono">
+        <div className="ds-band-label mono reveal">
           <span>(02) — Supporting Proof</span>
           <span>Competitions · Publications · Open Source</span>
         </div>
-        <h2 className="ds-display reveal" data-cursor="difference">
+        <h2 className="ds-display reveal reveal-d1" data-cursor="difference">
           Research &amp; shipped proof.
         </h2>
 
@@ -62,7 +64,11 @@ export function SupportingProofSection({
           {secondary.map((item, idx) => {
             const stackTones = PROOF_STACK_TONES[item.id] ?? BRICK_TRIADS[item.triad].tones;
             return (
-              <div key={item.id} className="work-row reveal" data-cursor="row">
+              <div
+                key={item.id}
+                className={`work-row reveal${idx % 2 === 1 ? ' reveal-d1' : ''}`}
+                data-cursor="row"
+              >
                 <span className="work-row__year mono soft">{item.year}</span>
                 <div style={{ display: 'grid', gap: 6, minWidth: 0 }}>
                   <span className="title">{item.title}</span>
@@ -114,19 +120,39 @@ export function SupportingProofSection({
 
         {archive.length > 0 && (
           <div style={{ marginTop: 72 }}>
-            <div className="ds-band-label mono">
-              <span>Archive — More on GitHub</span>
-              <span>{archive.length} Repositories</span>
+            <div className="ds-band-label mono reveal">
+              <span>Archive</span>
+              <a
+                href={githubReposUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="pf-band-link"
+                data-cursor="link"
+              >
+                More on GitHub
+              </a>
             </div>
             <div className="work-list">
-              {archive.map((item) => (
-                <div key={item.id} className="work-row pf-archive-row reveal" data-cursor="row">
+              {archive.map((item, idx) => (
+                <div
+                  key={item.id}
+                  className={`work-row pf-archive-row reveal${idx % 3 === 1 ? ' reveal-d1' : idx % 3 === 2 ? ' reveal-d2' : ''}`}
+                  data-cursor="row"
+                >
                   <span className="work-row__year mono soft pf-archive-row__year">
                     {item.year}
                   </span>
                   <div className="pf-archive-row__body">
                     <span className="title">{item.title}</span>
                     <span className="ds-prose">{item.subtitle}</span>
+                    {item.brickIds.length > 0 && (
+                      <StackBrickCluster
+                        icons={item.brickIds}
+                        maxCount={4}
+                        intervalMs={3000 + idx * 340}
+                        className="pf-archive-row__tiles"
+                      />
+                    )}
                   </div>
                   {(ARCHIVE_VISUALS[item.id] || item.posterUrl) && (
                     <div className="pf-archive-thumb pf-archive-row__thumb">
@@ -165,6 +191,18 @@ export function SupportingProofSection({
                   </div>
                 </div>
               ))}
+            </div>
+            <div className="pf-archive-more reveal reveal-d1">
+              <a
+                href={githubReposUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn ghost"
+                data-cursor="action"
+                data-magnetic
+              >
+                View more
+              </a>
             </div>
           </div>
         )}

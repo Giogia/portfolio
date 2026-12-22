@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BRICK_ICONS, type BrickIconId } from '../../components/bricks';
+import { useIsActiveInView } from '../../hooks/useIsActiveInView';
 
 interface AnimatedFrameTileProps {
   logoSrc: string;
@@ -28,9 +29,12 @@ export function AnimatedFrameTile({
   intervalMs = 2600,
 }: AnimatedFrameTileProps) {
   const [step, setStep] = useState(0);
+  const tileRef = useRef<HTMLSpanElement | null>(null);
+  const isActive = useIsActiveInView(tileRef);
   const CYCLE_LEN = 5;
 
   useEffect(() => {
+    if (!isActive) return;
     if (
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -39,7 +43,7 @@ export function AnimatedFrameTile({
     }
     const id = window.setInterval(() => setStep((s) => s + 1), intervalMs);
     return () => window.clearInterval(id);
-  }, [intervalMs]);
+  }, [isActive, intervalMs]);
 
   const showGuest = icons.length > 0 && step % CYCLE_LEN === 3;
   const isLogo = !showGuest;
@@ -50,6 +54,7 @@ export function AnimatedFrameTile({
 
   return (
     <span
+      ref={tileRef}
       className="tech-brick tech-brick--sm pf-brand-tile pf-frame-tile"
       style={{
         background: `var(--brick-${bgTone}-bg)`,

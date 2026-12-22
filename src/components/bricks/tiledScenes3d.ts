@@ -1,34 +1,16 @@
-type Vec3 = [number, number, number];
-
 function clamp01(v: number): number {
   return v < 0 ? 0 : v > 1 ? 1 : v;
-}
-
-function norm3(v: Vec3): Vec3 {
-  const len = Math.hypot(v[0], v[1], v[2]) || 1;
-  return [v[0] / len, v[1] / len, v[2] / len];
-}
-
-function dot3(a: Vec3, b: Vec3): number {
-  return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-}
-
-function cross3(a: Vec3, b: Vec3): Vec3 {
-  return [
-    a[1] * b[2] - a[2] * b[1],
-    a[2] * b[0] - a[0] * b[2],
-    a[0] * b[1] - a[1] * b[0],
-  ];
 }
 
 function sdBox(px: number, py: number, pz: number, bx: number, by: number, bz: number): number {
   const qx = Math.abs(px) - bx;
   const qy = Math.abs(py) - by;
   const qz = Math.abs(pz) - bz;
-  const ox = Math.max(qx, 0);
-  const oy = Math.max(qy, 0);
-  const oz = Math.max(qz, 0);
-  return Math.hypot(ox, oy, oz) + Math.min(Math.max(qx, Math.max(qy, qz)), 0);
+  const ox = qx > 0 ? qx : 0;
+  const oy = qy > 0 ? qy : 0;
+  const oz = qz > 0 ? qz : 0;
+  const m = qx > qy ? (qx > qz ? qx : qz) : qy > qz ? qy : qz;
+  return Math.hypot(ox, oy, oz) + (m < 0 ? m : 0);
 }
 
 /** Symmetric gabled roof prism running along X with ridge at z = 0. */
@@ -37,33 +19,16 @@ function sdRoofPrism(px: number, py: number, pz: number): number {
   const qx = Math.abs(px) - 0.67;
   const slope = (Math.abs(pz) * 0.48 + ry * 0.58) / 0.7534 - 0.184;
   const bottom = -0.24 - ry;
-  const tri = Math.max(slope, bottom);
-  const ox = Math.max(qx, 0);
-  const ot = Math.max(tri, 0);
-  return Math.hypot(ox, ot) + Math.min(Math.max(qx, tri), 0);
+  const tri = slope > bottom ? slope : bottom;
+  const ox = qx > 0 ? qx : 0;
+  const ot = tri > 0 ? tri : 0;
+  const m = qx > tri ? qx : tri;
+  return Math.hypot(ox, ot) + (m < 0 ? m : 0);
 }
 
-function makeCameraRay(
-  nx: number,
-  ny: number,
-  aspect: number,
-  ro: Vec3,
-  target: Vec3,
-  focal: number
-): Vec3 {
-  const fwd = norm3([target[0] - ro[0], target[1] - ro[1], target[2] - ro[2]]);
-  const right = norm3(cross3(fwd, [0, 1, 0]));
-  const up = cross3(right, fwd);
-  const sx = (nx - 0.5) * Math.min(aspect, 2.2);
-  const sy = 0.5 - ny;
-  return norm3([
-    fwd[0] * focal + right[0] * sx + up[0] * sy,
-    fwd[1] * focal + right[1] * sx + up[1] * sy,
-    fwd[2] * focal + right[2] * sx + up[2] * sy,
-  ]);
-}
+let hitMat = 0;
 
-function mapHouse(px: number, py: number, pz: number): [number, number] {
+function mapHouseDist(px: number, py: number, pz: number, recordMat: boolean): number {
   const walls = sdBox(px, py + 0.02, pz, 0.56, 0.34, 0.46);
   const roof = sdRoofPrism(px, py, pz);
   const chimney = sdBox(px - 0.34, py - 0.65, pz + 0.18, 0.09, 0.22, 0.09);
@@ -83,37 +48,120 @@ function mapHouse(px: number, py: number, pz: number): [number, number] {
     d = plinth;
     mat = 1;
   }
-  return [d, mat];
+  if (recordMat) hitMat = mat;
+  return d;
 }
 
-function houseNormal(px: number, py: number, pz: number): Vec3 {
-  const e = 0.008;
-  return norm3([
-    mapHouse(px + e, py, pz)[0] - mapHouse(px - e, py, pz)[0],
-    mapHouse(px, py + e, pz)[0] - mapHouse(px, py - e, pz)[0],
-    mapHouse(px, py, pz + e)[0] - mapHouse(px, py, pz - e)[0],
-  ]);
+const SUN_LEN = Math.hypot(0.62, 0.72, 0.42);
+const SUN_X = 0.62 / SUN_LEN;
+const SUN_Y = 0.72 / SUN_LEN;
+const SUN_Z = 0.42 / SUN_LEN;
+
+interface HouseCamCache {
+  t: number;
+  aspect: number;
+  roX: number;
+  roY: number;
+  roZ: number;
+  fwdX: number;
+  fwdY: number;
+  fwdZ: number;
+  rightX: number;
+  rightY: number;
+  rightZ: number;
+  upX: number;
+  upY: number;
+  upZ: number;
+  scaleX: number;
+}
+
+const houseCam: HouseCamCache = {
+  t: Number.NaN,
+  aspect: Number.NaN,
+  roX: 0,
+  roY: 0,
+  roZ: 0,
+  fwdX: 0,
+  fwdY: 0,
+  fwdZ: 0,
+  rightX: 0,
+  rightY: 0,
+  rightZ: 0,
+  upX: 0,
+  upY: 0,
+  upZ: 0,
+  scaleX: 1,
+};
+
+function updateHouseCam(t: number, aspect: number): void {
+  if (houseCam.t === t && houseCam.aspect === aspect) return;
+  houseCam.t = t;
+  houseCam.aspect = aspect;
+
+  const yaw = 0.58 + t * 0.42;
+  const dist = 3.55;
+  const roX = Math.sin(yaw) * dist;
+  const roY = 1.38 + Math.sin(t * 0.35) * 0.14;
+  const roZ = Math.cos(yaw) * dist;
+  houseCam.roX = roX;
+  houseCam.roY = roY;
+  houseCam.roZ = roZ;
+
+  const fx = -roX;
+  const fy = 0.12 - roY;
+  const fz = -roZ;
+  const fl = Math.hypot(fx, fy, fz) || 1;
+  const fwdX = fx / fl;
+  const fwdY = fy / fl;
+  const fwdZ = fz / fl;
+  houseCam.fwdX = fwdX;
+  houseCam.fwdY = fwdY;
+  houseCam.fwdZ = fwdZ;
+
+  // right = normalize(cross(fwd, [0, 1, 0])) = normalize([-fwdZ, 0, fwdX])
+  const rl = Math.hypot(fwdZ, fwdX) || 1;
+  const rightX = -fwdZ / rl;
+  const rightY = 0;
+  const rightZ = fwdX / rl;
+  houseCam.rightX = rightX;
+  houseCam.rightY = rightY;
+  houseCam.rightZ = rightZ;
+
+  // up = cross(right, fwd)
+  houseCam.upX = rightY * fwdZ - rightZ * fwdY;
+  houseCam.upY = rightZ * fwdX - rightX * fwdZ;
+  houseCam.upZ = rightX * fwdY - rightY * fwdX;
+  houseCam.scaleX = aspect < 2.2 ? aspect : 2.2;
 }
 
 /**
- * Orbiting 3D architectural house rendered via compact SDF raymarching.
+ * Orbiting 3D architectural house rendered via zero-allocation SDF raymarching.
  * Designed for crisp Koto multi-band tiling (walls, pitched roof, chimney, glowing windows, plinth).
  */
 export function sampleHouse3D(nx: number, ny: number, t: number, aspect: number): number {
-  const yaw = 0.58 + t * 0.42;
-  const dist = 3.55;
-  const ro: Vec3 = [Math.sin(yaw) * dist, 1.38 + Math.sin(t * 0.35) * 0.14, Math.cos(yaw) * dist];
-  const rd = makeCameraRay(nx, ny, aspect, ro, [0, 0.12, 0], 1.52);
+  updateHouseCam(t, aspect);
+
+  const sx = (nx - 0.5) * houseCam.scaleX;
+  const sy = 0.5 - ny;
+  const focal = 1.52;
+  const rx = houseCam.fwdX * focal + houseCam.rightX * sx + houseCam.upX * sy;
+  const ry = houseCam.fwdY * focal + houseCam.rightY * sx + houseCam.upY * sy;
+  const rz = houseCam.fwdZ * focal + houseCam.rightZ * sx + houseCam.upZ * sy;
+  const rLen = Math.hypot(rx, ry, rz) || 1;
+  const rdX = rx / rLen;
+  const rdY = ry / rLen;
+  const rdZ = rz / rLen;
 
   let d = 0.6;
   let mat = 0;
-  for (let i = 0; i < 22; i += 1) {
-    const px = ro[0] + rd[0] * d;
-    const py = ro[1] + rd[1] * d;
-    const pz = ro[2] + rd[2] * d;
-    const [h, m] = mapHouse(px, py, pz);
+  const { roX, roY, roZ } = houseCam;
+  for (let i = 0; i < 18; i += 1) {
+    const px = roX + rdX * d;
+    const py = roY + rdY * d;
+    const pz = roZ + rdZ * d;
+    const h = mapHouseDist(px, py, pz, true);
     if (h < 0.01) {
-      mat = m;
+      mat = hitMat;
       break;
     }
     d += h;
@@ -122,16 +170,20 @@ export function sampleHouse3D(nx: number, ny: number, t: number, aspect: number)
 
   if (mat === 0) return 0.04;
 
-  const px = ro[0] + rd[0] * d;
-  const py = ro[1] + rd[1] * d;
-  const pz = ro[2] + rd[2] * d;
-  const n = houseNormal(px, py, pz);
-  const sun = norm3([0.62, 0.72, 0.42]);
-  const diff = Math.max(0, dot3(n, sun));
+  const px = roX + rdX * d;
+  const py = roY + rdY * d;
+  const pz = roZ + rdZ * d;
+  const e = 0.008;
+  const nxv = mapHouseDist(px + e, py, pz, false) - mapHouseDist(px - e, py, pz, false);
+  const nyv = mapHouseDist(px, py + e, pz, false) - mapHouseDist(px, py - e, pz, false);
+  const nzv = mapHouseDist(px, py, pz + e, false) - mapHouseDist(px, py, pz - e, false);
+  const nl = Math.hypot(nxv, nyv, nzv) || 1;
+  const diffRaw = (nxv * SUN_X + nyv * SUN_Y + nzv * SUN_Z) / nl;
+  const diff = diffRaw > 0 ? diffRaw : 0;
 
   if (mat === 1) {
-    const gx = Math.abs(((px * 2.2) % 1 + 1) % 1 - 0.5);
-    const gz = Math.abs(((pz * 2.2) % 1 + 1) % 1 - 0.5);
+    const gx = Math.abs((((px * 2.2) % 1) + 1) % 1 - 0.5);
+    const gz = Math.abs((((pz * 2.2) % 1) + 1) % 1 - 0.5);
     const onGrid = gx > 0.44 || gz > 0.44;
     return onGrid ? 0.34 : 0.18 + diff * 0.06;
   }
@@ -160,17 +212,15 @@ export function sampleHouse3D(nx: number, ny: number, t: number, aspect: number)
  * Two orbiting phase attractors emit curved contour ripples spanning all palette bands.
  */
 export function sampleNeuralRaytrace(nx: number, ny: number, t: number, aspect: number): number {
-  const s = Math.min(aspect, 2.2);
+  const s = aspect < 2.2 ? aspect : 2.2;
   let x = (nx - 0.5) * s * 2.2;
   let y = (ny - 0.5) * 2.2;
 
-  // Gentle domain warp so latent contour lines bend organically
   const wx = x + Math.sin(y * 2.1 + t * 0.55) * 0.34;
   const wy = y + Math.cos(x * 1.9 - t * 0.48) * 0.34;
   x = wx;
   y = wy;
 
-  // Two orbiting wave attractors
   const ax1 = Math.cos(t * 0.42) * 0.72;
   const ay1 = Math.sin(t * 0.36) * 0.46;
   const ax2 = -Math.cos(t * 0.33 + 0.9) * 0.68;
@@ -179,7 +229,6 @@ export function sampleNeuralRaytrace(nx: number, ny: number, t: number, aspect: 
   const r1 = Math.hypot(x - ax1, y - ay1);
   const r2 = Math.hypot(x - ax2, y - ay2);
 
-  // Interference + slow radial flow
   const w1 = Math.sin(r1 * 5.6 - t * 1.5);
   const w2 = Math.cos(r2 * 4.8 + t * 1.2);
   const ridge = Math.sin((x * 0.8 + y * 0.6) * 2.4 + Math.sin(r1 - r2) * 1.8 - t * 0.75);
@@ -206,7 +255,7 @@ export function sampleRagChat(nx: number, ny: number, t: number): number {
 export function sampleVideoTimeline(nx: number, ny: number, t: number): number {
   const cx = Math.abs(nx - 0.5) * 1.6;
   const cy = Math.abs(ny - 0.5);
-  const boxDist = Math.max(cx, cy);
+  const boxDist = cx > cy ? cx : cy;
   const bx = Math.floor(nx * 4);
   const by = Math.floor(ny * 3);
   const step = Math.sin(boxDist * 14.0 - t * 2.1) * 0.36;

@@ -1,4 +1,4 @@
-import type { RefObject } from 'react';
+import type { CSSProperties, RefObject } from 'react';
 import { BrickWord } from '../../components/bricks';
 import type { ProfileDataset } from '../../data/schema';
 import { HeroPortraitStage } from './HeroPortraitStage';
@@ -14,7 +14,10 @@ export function PortfolioHero({ profile, titleRef }: PortfolioHeroProps) {
 
   return (
     <header className="ds-hero pf-hero" aria-label="Portfolio hero">
-      <p className="mono soft">
+      <p
+        className="mono soft pf-hero-in"
+        style={{ '--pf-in-delay': '0ms' } as CSSProperties}
+      >
         {profile?.heroEyebrow ?? 'Design & UX Engineer · Milan, IT'}
       </p>
 
@@ -38,22 +41,36 @@ export function PortfolioHero({ profile, titleRef }: PortfolioHeroProps) {
 
       <div className="ds-hero__split pf-hero__split">
         <div className="pf-hero__bio">
-          <p className="ds-prose pf-hero__copy" data-cursor="lens">
+          <p
+            className="ds-prose pf-hero__copy pf-hero-in"
+            style={{ '--pf-in-delay': '80ms' } as CSSProperties}
+            data-cursor="lens"
+          >
             {profile?.heroHook ??
               'Design & Product Engineer building scalable UI systems and media-rich web experiences.'}
           </p>
-          <p className="ds-prose pf-hero__copy" data-cursor="lens">
+          <p
+            className="ds-prose pf-hero__copy pf-hero-in"
+            style={{ '--pf-in-delay': '140ms' } as CSSProperties}
+            data-cursor="lens"
+          >
             {profile?.heroProof ??
               "Building web and native mobile at Fankee · Former maintainer of Mia-Platform's open-source design system · Background in interactive graphics & computer vision."}
           </p>
         </div>
 
         <div className="pf-hero__right">
-          <div className="pf-hero__stage-wrap">
+          <div
+            className="pf-hero__stage-wrap pf-hero-in"
+            style={{ '--pf-in-delay': '100ms' } as CSSProperties}
+          >
             <HeroPortraitStage />
           </div>
 
-          <div className="cta-row pf-hero__ctas">
+          <div
+            className="cta-row pf-hero__ctas pf-hero-in"
+            style={{ '--pf-in-delay': '180ms' } as CSSProperties}
+          >
             <a
               className="btn interactive-pulse"
               href="#work"
@@ -93,7 +110,10 @@ export function PortfolioHero({ profile, titleRef }: PortfolioHeroProps) {
             </a>
           </div>
 
-          <div className="pf-hero__contact mono soft">
+          <div
+            className="pf-hero__contact mono soft pf-hero-in"
+            style={{ '--pf-in-delay': '240ms' } as CSSProperties}
+          >
             <a href={`mailto:${email}`} data-cursor="link">
               Email
             </a>

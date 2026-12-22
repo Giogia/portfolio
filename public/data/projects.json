@@ -94,7 +94,7 @@
       "featured": true,
       "triad": "editorial-swiss",
       "tags": ["Design System", "Open Source", "Tokens", "Theming"],
-      "brickIds": ["figma", "react", "typescript", "css"],
+      "brickIds": ["figma", "react", "typescript", "storybook", "stenciljs", "antdesign", "kubernetes"],
       "summary": "Maintained the public Mia-Platform design-system component library, aligning Figma design tokens, Storybook documentation, and accessible React primitives with platform-wide dark mode themification.",
       "highlights": [
         "Maintained reusable React + TypeScript components paired with Figma tokens and public Storybook docs.",
@@ -145,7 +145,7 @@
       "featured": true,
       "triad": "terminal-shader",
       "tags": ["MSc Thesis", "AI / ML", "Computer Vision", "Raytracing"],
-      "brickIds": ["python", "pytorch", "webgl", "ai"],
+      "brickIds": ["python", "pytorch", "blender", "opencv"],
       "summary": "Master's thesis exploring novel-view synthesis from synchronized multi-depth-camera captures. Combines variational autoencoders with volumetric raytracing to reconstruct unseen 3D viewpoints.",
       "highlights": [
         "Built end-to-end synthetic dataset and camera calibration pipeline using Python and Blender.",
@@ -291,7 +291,7 @@
       "featured": false,
       "triad": "editorial-swiss",
       "tags": ["Publication", "AVI 2018", "Python", "Swift"],
-      "brickIds": ["python", "swift", "ai"],
+      "brickIds": ["python", "swift", "opencv", "arduino"],
       "summary": "Interactive educational prototype featuring real-time object recognition, embedded hardware feedback, and a Swift mobile companion evaluated in a study with 160 children.",
       "highlights": [
         "Published at AVI 2018 alongside open-source Python prototype code.",
@@ -332,7 +332,7 @@
       "featured": false,
       "triad": "terminal-shader",
       "tags": ["Archive", "TypeScript", "Applied AI"],
-      "brickIds": ["typescript", "react", "ai"],
+      "brickIds": ["typescript", "react", "nextjs", "claude", "vercel"],
       "summary": "End-to-end RAG chatbot challenge pairing a TypeScript frontend and backend service.",
       "highlights": ["Full-stack TypeScript monorepo (`frontend` + `backend` + `docs`)."],
       "media": [],
@@ -370,7 +370,7 @@
       "featured": false,
       "triad": "aws-deployed",
       "tags": ["Media App", "TypeScript", "Streaming UI"],
-      "brickIds": ["typescript", "react", "node", "css"],
+      "brickIds": ["typescript", "react", "mui", "graphql", "relay", "mongodb", "docker"],
       "summary": "Sample full-stack application (`video-manager-api` + `video-manager-ui` + Docker Compose) for organizing video libraries into folders and streaming playback in the browser.",
       "highlights": [
         "Structured clean separation between streaming API and TypeScript UI client.",
@@ -407,7 +407,7 @@
       "triad": "earth-volt",
       "posterUrl": "https://raw.githubusercontent.com/Giogia/3d_room/master/Poster.jpg",
       "tags": ["Archive", "Python", "3D Visualization"],
-      "brickIds": ["python", "webgl"],
+      "brickIds": ["python", "opencv", "blender", "webgl"],
       "summary": "Depth-network extrusion and perspective reconstruction turning a single room photo into an interactive 3D model.",
       "highlights": ["Depth estimation, perspective recovery, and 3D extrusion pipeline (2★ on GitHub)."],
       "media": [],

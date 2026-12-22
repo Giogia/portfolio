@@ -4,6 +4,7 @@ import jiaoTongLogo from '../../../assets/logos/JiaoTong-2x.png';
 import portraitUrl from '../../../assets/portrait.jpg';
 import { TiledMediaCanvas } from '../../components/bricks';
 import type { ProfileDataset } from '../../data/schema';
+import { ToolsSection } from './ToolsSection';
 
 const EDU_LOGOS: Record<string, { src: string; alt: string; tone: string }> = {
   'Politecnico di Milano': { src: politecnicoLogo, alt: 'Politecnico di Milano', tone: 'cobalt-ink' },
@@ -19,7 +20,7 @@ export function AboutSection({ profile }: AboutSectionProps) {
 
   return (
     <section className="ds-band" id="about" aria-label="About, education, and contact">
-      <div className="ds-band-label mono">
+      <div className="ds-band-label mono reveal">
         <span>(03) — About &amp; Contact</span>
         <span>{profile?.location ?? 'Milan, IT'}</span>
       </div>
@@ -28,14 +29,14 @@ export function AboutSection({ profile }: AboutSectionProps) {
         <h2 className="ds-display reveal pf-about-title" data-cursor="difference">
           Built to ship.
         </h2>
-        <p className="ds-lead pf-about-lead" data-cursor="lens">
+        <p className="ds-lead pf-about-lead reveal reveal-d1" data-cursor="lens">
           {profile?.seeking ??
             'Open to UX Engineer, Design Engineer, and Product SWE roles across Europe.'}
         </p>
 
         <button
           type="button"
-          className={`pf-about-photo${revealed ? ' is-revealed' : ''}`}
+          className={`pf-about-photo reveal reveal-d2${revealed ? ' is-revealed' : ''}`}
           aria-pressed={revealed}
           aria-label={revealed ? 'Show animated tiled portrait' : 'Reveal portrait photo'}
           onClick={() => setRevealed((r) => !r)}
@@ -67,7 +68,7 @@ export function AboutSection({ profile }: AboutSectionProps) {
           return (
             <div
               key={edu.school}
-              className="type-band"
+              className={`type-band reveal${idx % 2 === 1 ? ' reveal-d1' : ''}`}
               style={{
                 background: idx % 2 === 0 ? 'var(--paper-2)' : 'var(--tonal-1)',
                 gap: 12,
@@ -95,6 +96,8 @@ export function AboutSection({ profile }: AboutSectionProps) {
           );
         })}
       </div>
+
+      <ToolsSection />
     </section>
   );
 }

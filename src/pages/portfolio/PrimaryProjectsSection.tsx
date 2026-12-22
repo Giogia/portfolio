@@ -73,8 +73,8 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
           };
 
           return (
-            <article key={project.id} className="pf-project reveal">
-              <div className="ds-band-label mono" style={{ marginBottom: 0 }}>
+            <article key={project.id} className="pf-project">
+              <div className="ds-band-label mono reveal" style={{ marginBottom: 0 }}>
                 <span>
                   0{idx + 1} / 0{projects.length} — {project.tags[0] ?? 'Featured'}
                 </span>
@@ -84,7 +84,7 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
               </div>
 
               <div className="pf-project__head">
-                <div className="pf-project__title-wrap">
+                <div className="pf-project__title-wrap reveal">
                   <h2 className="ds-display" style={{ marginBottom: 10 }} data-cursor="difference">
                     {project.title}
                   </h2>
@@ -94,19 +94,28 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
                 </div>
 
                 <StackBrickCluster
+                  className="reveal reveal-d2"
                   icons={project.brickIds}
                   tones={stackTones}
                   intervalMs={2700 + idx * 320}
                   ariaLabel="Project stack"
                   trailing={(PROJECT_LOGO_TILES[project.id] ?? []).map((logo) => (
-                    <span
+                    <a
                       key={logo.alt}
-                      className="tech-brick tech-brick--sm pf-brand-tile"
-                      style={{ background: `var(--brick-${logo.tone}-bg)` }}
-                      title={logo.alt}
+                      href="#about"
+                      className="pf-brick-link"
+                      aria-label={`${logo.alt} — About & Education`}
+                      title={`${logo.alt} — About & Education`}
+                      data-cursor="chip"
                     >
-                      <img src={logo.src} alt={logo.alt} className="pf-brand-tile__img" />
-                    </span>
+                      <span
+                        className="tech-brick tech-brick--sm pf-brand-tile"
+                        style={{ background: `var(--brick-${logo.tone}-bg)` }}
+                        aria-hidden="true"
+                      >
+                        <img src={logo.src} alt="" className="pf-brand-tile__img" />
+                      </span>
+                    </a>
                   ))}
                 />
               </div>
@@ -120,12 +129,15 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
                         stackTones={stackTones}
                         brandLogo={FRAME_BRAND_LOGOS[project.id]}
                         preset={preset}
+                        className="reveal"
                       />
                       <ThesisPdfCarousel
+                        className="reveal reveal-d1"
                         pageCount={87}
                         pdfHref="assets/docs/Giovanni-Tommasi-Thesis.pdf"
                         logoSrc={politecnicoLogo}
                         logoAlt="Politecnico di Milano"
+                        logoHref="#about"
                       />
                     </div>
                   );
@@ -147,16 +159,17 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
                     stackTones={stackTones}
                     brandLogo={FRAME_BRAND_LOGOS[project.id]}
                     preset={preset}
+                    className="reveal"
                   />
                 );
               })()}
 
               <div className="pf-project__foot">
                 <div style={{ display: 'grid', gap: 20, minWidth: 0 }}>
-                  <p className="ds-prose" data-cursor="lens">
+                  <p className="ds-prose reveal" data-cursor="lens">
                     {project.summary}
                   </p>
-                  <div className="cta-row">
+                  <div className="cta-row reveal reveal-d1">
                     <button
                       type="button"
                       className="btn ghost btn--sm"
@@ -184,7 +197,7 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
                 </div>
 
                 {project.stat && (
-                  <div className="pf-project__stat">
+                  <div className="pf-project__stat reveal reveal-d2">
                     <p className="koto-stat">{project.stat.value}</p>
                     <p className="koto-stat-caption" style={{ marginTop: 6 }}>
                       {project.stat.label}
