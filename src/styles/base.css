@@ -108,6 +108,7 @@ svg {
   justify-content: center;
   align-items: center;
   gap: 8px;
+  width: max-content;
   max-width: calc(100vw - 24px);
   padding: 6px;
   border-radius: 20px;
@@ -128,6 +129,7 @@ svg {
 }
 
 .glass-bar .seg {
+  justify-content: center;
   padding: 3px;
   gap: 3px;
   border-radius: 18px;
@@ -143,6 +145,13 @@ svg {
     padding: 3px;
     gap: 3px;
     border-radius: 18px;
+  }
+  .glass-bar .seg a,
+  .glass-bar .seg button {
+    padding: 6px 10px;
+  }
+  .glass-bar .seg button.seg-icon {
+    padding: 6px 9px;
   }
 }
 
@@ -161,6 +170,20 @@ svg {
   transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
+.seg button.seg-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 10px;
+}
+
+.seg button.seg-icon svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+  flex-shrink: 0;
+}
+
 .seg button[aria-pressed='true'],
 .seg a[aria-current='page'] {
   background: var(--ink);
@@ -171,6 +194,175 @@ svg {
   opacity: 0.36;
   cursor: not-allowed;
   pointer-events: none;
+}
+
+/* Shared Top Navigation Bar (used by PortfolioPage & DesignSystemPage) */
+.pf-nav__left {
+  display: flex;
+  align-items: center;
+  max-width: 0;
+  margin-right: -8px;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition:
+    max-width 360ms var(--ease),
+    margin-right 360ms var(--ease),
+    opacity 240ms var(--ease);
+}
+
+.pf-nav__left.is-visible {
+  max-width: 56px;
+  margin-right: 0;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pf-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 11px;
+  border-radius: 999px;
+  background: var(--tonal-1);
+  color: var(--ink);
+  font-family: var(--f-display);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  transform: translateY(4px) scale(0.92);
+  transition:
+    background var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease),
+    transform 320ms var(--ease),
+    letter-spacing 360ms var(--ease),
+    opacity 240ms var(--ease);
+}
+
+.pf-nav__left.is-visible .pf-nav__brand {
+  transform: translateY(0) scale(1);
+}
+
+.pf-nav__brand:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.pf-nav__anchors a.is-active,
+.pf-nav__anchors a:not([aria-current='page']):hover {
+  color: var(--ink);
+}
+
+.pf-nav__anchors a[aria-current='page'],
+.pf-nav__anchors a[aria-current='page']:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@media (max-width: 720px) {
+  .glass-bar.pf-nav {
+    width: calc(100vw - 24px);
+    max-width: 460px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 5px;
+    padding: 5px;
+  }
+  .glass-bar.pf-nav .pf-nav__left {
+    flex: 0 0 auto;
+    max-width: 0;
+    margin-right: -5px;
+    min-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    justify-content: flex-start;
+  }
+  .glass-bar.pf-nav .pf-nav__left.is-visible {
+    max-width: 42px;
+    margin-right: 0;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .glass-bar.pf-nav .pf-nav__brand {
+    opacity: 0;
+    transform: translateY(6px) scale(0.88);
+    letter-spacing: 0.14em;
+    padding: 8px 8px;
+    font-size: 11px;
+  }
+  .glass-bar.pf-nav .pf-nav__left.is-visible .pf-nav__brand {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    letter-spacing: -0.04em;
+    pointer-events: auto;
+  }
+  .glass-bar.pf-nav .pf-nav__anchors {
+    flex-wrap: nowrap;
+    margin-inline: auto;
+  }
+  .glass-bar.pf-nav .pf-nav__theme {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+  .glass-bar.pf-nav .seg a,
+  .glass-bar.pf-nav .seg button.seg-icon {
+    padding: 6px 8px;
+  }
+}
+
+@media (max-width: 520px) {
+  .glass-bar.pf-nav .pf-nav__theme {
+    transition: gap 320ms var(--ease);
+  }
+  .glass-bar.pf-nav .pf-nav__theme button.seg-icon {
+    max-width: 36px;
+    overflow: hidden;
+    padding: 6px 7px;
+    transition:
+      max-width 320ms var(--ease),
+      padding 320ms var(--ease),
+      opacity 200ms var(--ease),
+      background var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease);
+  }
+  .glass-bar.pf-nav.pf-nav--brand-compact .pf-nav__theme {
+    gap: 0;
+  }
+  .glass-bar.pf-nav.pf-nav--brand-compact .pf-nav__theme button[aria-pressed='true'] {
+    max-width: 0;
+    padding-inline: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .glass-bar.pf-nav.pf-nav--brand-compact .pf-nav__theme button[aria-pressed='false'] {
+    color: var(--ink);
+  }
+  .glass-bar.pf-nav .seg a {
+    padding: 6px 6.5px;
+    font-size: 10.5px;
+  }
+}
+
+@media (max-width: 350px) {
+  .glass-bar.pf-nav .seg a {
+    padding: 6px 5px;
+    font-size: 10px;
+  }
+  .glass-bar.pf-nav .seg button.seg-icon {
+    padding: 6px 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-nav__left,
+  .pf-nav__brand,
+  .glass-bar.pf-nav .pf-nav__theme,
+  .glass-bar.pf-nav .pf-nav__theme button.seg-icon {
+    transition: none !important;
+  }
 }
 
 /* Design System Page Layout */

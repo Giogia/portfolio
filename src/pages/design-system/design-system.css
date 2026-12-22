@@ -133,30 +133,46 @@ body.has-cursor.cursor-chip .cursor-ring {
 .reveal {
   opacity: 1;
   transform: none;
-  filter: none;
-  transition: opacity 0.65s var(--ease), transform 0.75s var(--ease), filter 0.65s var(--ease);
+  transition: opacity 0.5s var(--ease), transform 0.55s var(--ease);
 }
 .reveal.reveal-pending {
   opacity: 0;
-  transform: translateY(20px) scale(0.99);
-  filter: blur(1.5px);
+  transform: translateY(14px);
 }
 .reveal.reveal-pending.in {
   opacity: 1;
   transform: none;
-  filter: none;
 }
 .reveal-d1 { transition-delay: 0.08s; }
 .reveal-d2 { transition-delay: 0.16s; }
 .reveal-d3 { transition-delay: 0.24s; }
+
+@keyframes ds-hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ds-hero-in {
+  animation: ds-hero-in 0.5s var(--ease) var(--ds-in-delay, 0ms) both;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .reveal,
   .reveal.reveal-pending {
     opacity: 1;
     transform: none;
-    filter: none;
     transition: none;
+  }
+  .ds-hero-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -179,7 +195,6 @@ body.has-cursor.cursor-chip .cursor-ring {
   }
   .ds-hero {
     min-height: calc(100svh - 116px);
-    min-height: calc(100dvh - 116px);
     padding: 24px 0 40px;
     display: flex;
     flex-direction: column;
@@ -269,6 +284,9 @@ body.has-cursor.cursor-chip .cursor-ring {
 .ds-swatch {
   transition: transform 0.35s var(--ease);
 }
+.ds-swatch.reveal {
+  transition: opacity 0.5s var(--ease), transform 0.55s var(--ease);
+}
 .ds-swatch:hover {
   transform: translateY(-2px);
 }
@@ -346,6 +364,9 @@ body.has-cursor.cursor-chip .cursor-ring {
   display: flex;
   align-items: flex-end;
   transition: transform 0.4s var(--ease), background 0.35s ease;
+}
+.motion-tile.reveal {
+  transition: transform 0.55s var(--ease), background 0.35s ease, opacity 0.5s var(--ease);
 }
 .motion-tile.lift:hover { transform: translateY(-6px); }
 .motion-tile.shift:hover { background: var(--tonal-3); }
@@ -425,6 +446,10 @@ body.has-cursor.cursor-chip .cursor-ring {
   margin-inline: -14px;
   border-radius: 0;
   transition: padding-left 0.35s var(--ease), background 0.22s var(--ease);
+}
+.work-row.reveal {
+  transition: padding-left 0.35s var(--ease), background 0.22s var(--ease), opacity 0.5s var(--ease),
+    transform 0.55s var(--ease);
 }
 .work-row:hover { padding-left: 24px; background: var(--paper-2); }
 .work-row .title {

@@ -1,117 +1,944 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "bricks": [
-    {
-      "id": "react",
-      "label": "React",
-      "category": "frontend",
-      "defaultTone": "cobalt-ink",
-      "group": "frontend",
-      "featured": true
-    },
     {
       "id": "typescript",
       "label": "TypeScript",
       "category": "frontend",
       "defaultTone": "cobalt-ink",
-      "group": "frontend",
-      "featured": true
+      "group": "languages",
+      "url": "https://www.typescriptlang.org",
+      "featured": true,
+      "description": "Primary language across the Mia-Platform design system, RAG Chatbot, Video Manager, this portfolio, and public web products.",
+      "usedIn": [
+        {
+          "label": "Fankee",
+          "url": "https://fankee.com"
+        },
+        {
+          "label": "Mia DS Repo",
+          "url": "https://github.com/mia-platform/design-system"
+        }
+      ]
     },
     {
       "id": "javascript",
       "label": "JavaScript",
       "category": "frontend",
       "defaultTone": "sun-amber",
-      "group": "frontend",
-      "featured": true
+      "group": "languages",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+      "featured": true,
+      "description": "Built the custom Room Planner WebGL 2.0 graphics engine, Conway Game of Life, and interactive browser prototypes.",
+      "usedIn": [
+        {
+          "label": "Room Planner Live",
+          "url": "https://giogia.github.io/Room-Planner-WebGL/"
+        },
+        {
+          "label": "Room Planner Repo",
+          "url": "https://github.com/Giogia/Room-Planner-WebGL"
+        }
+      ]
     },
     {
-      "id": "vite",
-      "label": "Vite",
+      "id": "python",
+      "label": "Python",
+      "category": "ai",
+      "defaultTone": "cobalt-ink",
+      "group": "languages",
+      "url": "https://www.python.org",
+      "featured": true,
+      "description": "Powered the Neural Scene Rendering MSc thesis, 3D Room Reconstruction, Abbot AVI 2018 research, and Hash Code 2022.",
+      "usedIn": [
+        {
+          "label": "Neural Scene Rendering",
+          "url": "https://github.com/Giogia/Neural-Scene-Rendering"
+        },
+        {
+          "label": "Abbot Repo",
+          "url": "https://github.com/Giogia/Abbot"
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "label": "Java",
+      "category": "systems",
+      "defaultTone": "crimson-core",
+      "group": "languages",
+      "url": "https://www.java.com",
+      "featured": false,
+      "description": "Used for core software engineering coursework and the Lorenzo il Magnifico board-game project at Politecnico di Milano.",
+      "usedIn": [
+        {
+          "label": "Lorenzo il Magnifico",
+          "url": "https://github.com/Giogia/Lorenzo-il-Magnifico"
+        }
+      ]
+    },
+    {
+      "id": "swift",
+      "label": "Swift",
+      "category": "mobile",
+      "defaultTone": "aws-tangerine",
+      "group": "languages",
+      "url": "https://www.swift.org",
+      "featured": true,
+      "description": "Built the native iPad companion app for the Abbot AVI 2018 educational study evaluated with 160 children.",
+      "usedIn": [
+        {
+          "label": "Abbot iPad App",
+          "url": "https://github.com/Giogia/Abbot-app"
+        },
+        {
+          "label": "Abbot Paper PDF",
+          "url": "assets/docs/Giovanni-Tommasi-Abbot-AVI-2018.pdf"
+        }
+      ]
+    },
+    {
+      "id": "react",
+      "label": "React",
       "category": "frontend",
-      "defaultTone": "volt-lime",
+      "defaultTone": "cyan-pulse",
       "group": "frontend",
-      "featured": true
+      "url": "https://react.dev",
+      "featured": true,
+      "description": "Core UI library for the Mia-Platform open-source design system, RAG Chatbot, Video Manager, and this portfolio.",
+      "usedIn": [
+        {
+          "label": "Fankee",
+          "url": "https://fankee.com"
+        },
+        {
+          "label": "Mia DS Repo",
+          "url": "https://github.com/mia-platform/design-system"
+        }
+      ]
     },
     {
-      "id": "css",
-      "label": "CSS",
+      "id": "reactnative",
+      "label": "React Native",
+      "category": "mobile",
+      "defaultTone": "petrol-teal",
+      "group": "frontend",
+      "url": "https://reactnative.dev",
+      "featured": true,
+      "description": "Built cross-platform native iOS and Android UI flows, responsive media playback ergonomics, and mobile prototypes.",
+      "usedIn": [
+        {
+          "label": "All GitHub Repos",
+          "url": "https://github.com/Giogia?tab=repositories&q=&type=&language=&sort=stargazers"
+        }
+      ]
+    },
+    {
+      "id": "expo",
+      "label": "Expo",
+      "category": "mobile",
+      "defaultTone": "obsidian",
+      "group": "frontend",
+      "url": "https://expo.dev",
+      "featured": true,
+      "description": "Used for managed React Native builds, native device APIs, and rapid iOS and Android iteration workflows.",
+      "usedIn": [
+        {
+          "label": "All GitHub Repos",
+          "url": "https://github.com/Giogia?tab=repositories&q=&type=&language=&sort=stargazers"
+        }
+      ]
+    },
+    {
+      "id": "nextjs",
+      "label": "Next.js",
+      "category": "frontend",
+      "defaultTone": "obsidian",
+      "group": "frontend",
+      "url": "https://nextjs.org",
+      "featured": true,
+      "description": "Used for full-stack TypeScript web apps and prototypes including the RAG Chatbot challenge.",
+      "usedIn": [
+        {
+          "label": "RAG Chatbot Live",
+          "url": "https://eloquent-ai-challenge.vercel.app"
+        },
+        {
+          "label": "RAG Chatbot Repo",
+          "url": "https://github.com/Giogia/Rag-Chatbot-Eloquent-AI"
+        }
+      ]
+    },
+    {
+      "id": "redux",
+      "label": "Redux",
+      "category": "frontend",
+      "defaultTone": "electric-violet",
+      "group": "frontend",
+      "url": "https://redux.js.org",
+      "featured": false,
+      "description": "Managed complex client-side application state across full-stack React web interfaces.",
+      "usedIn": [
+        {
+          "label": "All GitHub Repos",
+          "url": "https://github.com/Giogia?tab=repositories&q=&type=&language=&sort=stargazers"
+        }
+      ]
+    },
+    {
+      "id": "tailwind",
+      "label": "Tailwind CSS",
+      "category": "design",
+      "defaultTone": "petrol-teal",
+      "group": "frontend",
+      "url": "https://tailwindcss.com",
+      "featured": true,
+      "description": "Utility-first styling for rapid responsive layouts and modern TypeScript web prototypes.",
+      "usedIn": [
+        {
+          "label": "RAG Chatbot Live",
+          "url": "https://eloquent-ai-challenge.vercel.app"
+        },
+        {
+          "label": "RAG Chatbot Repo",
+          "url": "https://github.com/Giogia/Rag-Chatbot-Eloquent-AI"
+        }
+      ]
+    },
+    {
+      "id": "antdesign",
+      "label": "Ant Design",
+      "category": "design",
+      "defaultTone": "cobalt-ink",
+      "group": "frontend",
+      "url": "https://ant.design",
+      "featured": false,
+      "description": "Foundation component library customized and extended inside the Mia-Platform open-source design system.",
+      "usedIn": [
+        {
+          "label": "Mia DS Live",
+          "url": "https://mia-platform.github.io/design-system/"
+        },
+        {
+          "label": "Mia DS Repo",
+          "url": "https://github.com/mia-platform/design-system"
+        }
+      ]
+    },
+    {
+      "id": "mui",
+      "label": "MUI",
+      "category": "design",
+      "defaultTone": "cyan-pulse",
+      "group": "frontend",
+      "url": "https://mui.com",
+      "featured": false,
+      "description": "Built the responsive folder browsing and video-streaming interface for Video Manager (Synthesia).",
+      "usedIn": [
+        {
+          "label": "Video Manager",
+          "url": "https://github.com/Giogia/video-manager"
+        }
+      ]
+    },
+    {
+      "id": "stenciljs",
+      "label": "StencilJS",
+      "category": "frontend",
+      "defaultTone": "electric-violet",
+      "group": "frontend",
+      "url": "https://stenciljs.com",
+      "featured": false,
+      "description": "Authored modular Web Components for Mia-Platform microfrontend back-office surfaces.",
+      "usedIn": [
+        {
+          "label": "Mia DS Repo",
+          "url": "https://github.com/mia-platform/design-system"
+        },
+        {
+          "label": "Custom Plugin Lib",
+          "url": "https://github.com/Giogia/custom-plugin-lib"
+        }
+      ]
+    },
+    {
+      "id": "storybook",
+      "label": "Storybook",
       "category": "design",
       "defaultTone": "bubble-pink",
-      "group": "design",
-      "featured": true
+      "group": "frontend",
+      "url": "https://storybook.js.org",
+      "featured": true,
+      "description": "Maintained interactive component documentation, states, and token previews for Mia-Platform Design System.",
+      "usedIn": [
+        {
+          "label": "Mia DS Live",
+          "url": "https://mia-platform.github.io/design-system/"
+        },
+        {
+          "label": "Mia DS Repo",
+          "url": "https://github.com/mia-platform/design-system"
+        }
+      ]
     },
     {
       "id": "figma",
       "label": "Figma",
       "category": "design",
       "defaultTone": "bubble-pink",
-      "group": "design",
-      "featured": true
+      "group": "frontend",
+      "url": "https://www.figma.com",
+      "featured": true,
+      "description": "Bridged design tokens, UI specs, and component contracts across Mia-Platform Design System and product work.",
+      "usedIn": [
+        {
+          "label": "Fankee",
+          "url": "https://fankee.com"
+        },
+        {
+          "label": "Mia DS Live",
+          "url": "https://mia-platform.github.io/design-system/"
+        }
+      ]
     },
     {
-      "id": "webgl",
-      "label": "WebGL",
-      "category": "graphics",
-      "defaultTone": "aws-tangerine",
-      "group": "graphics",
-      "featured": true
-    },
-    {
-      "id": "threejs",
-      "label": "Three.js",
-      "category": "graphics",
-      "defaultTone": "crimson-core",
-      "group": "graphics",
-      "featured": false
-    },
-    {
-      "id": "canvas",
-      "label": "Canvas 2D",
-      "category": "graphics",
-      "defaultTone": "aws-tangerine",
-      "group": "graphics",
-      "featured": false
-    },
-    {
-      "id": "python",
-      "label": "Python",
-      "category": "ai",
+      "id": "vite",
+      "label": "Vite",
+      "category": "frontend",
       "defaultTone": "electric-violet",
-      "group": "ai",
-      "featured": true
+      "group": "frontend",
+      "url": "https://vite.dev",
+      "featured": true,
+      "description": "Fast bundler and dev server powering this portfolio, design-system showcase, and `/tiles` explorer.",
+      "usedIn": [
+        {
+          "label": "Portfolio Repo",
+          "url": "https://github.com/Giogia/portfolio"
+        },
+        {
+          "label": "Design System",
+          "url": "/design-system",
+          "internal": true
+        }
+      ]
     },
     {
-      "id": "pytorch",
-      "label": "PyTorch",
-      "category": "ai",
-      "defaultTone": "electric-violet",
-      "group": "ai",
-      "featured": false
-    },
-    {
-      "id": "ai",
-      "label": "MCP / AI",
-      "category": "ai",
-      "defaultTone": "cyan-pulse",
-      "group": "ai",
-      "featured": true
-    },
-    {
-      "id": "swift",
-      "label": "iOS / Swift",
-      "category": "mobile",
-      "defaultTone": "sun-amber",
-      "group": "mobile",
-      "featured": true
+      "id": "css",
+      "label": "CSS",
+      "category": "design",
+      "defaultTone": "cobalt-ink",
+      "group": "frontend",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+      "featured": true,
+      "description": "Authored semantic design tokens, dark-mode themification, editorial layouts, and reduced-motion animations.",
+      "usedIn": [
+        {
+          "label": "Fankee",
+          "url": "https://fankee.com"
+        },
+        {
+          "label": "Design System",
+          "url": "/design-system",
+          "internal": true
+        }
+      ]
     },
     {
       "id": "node",
       "label": "Node.js",
       "category": "systems",
+      "defaultTone": "forest-moss",
+      "group": "backend",
+      "url": "https://nodejs.org",
+      "featured": true,
+      "description": "Runtime for backend APIs, tooling scripts, build generators, and Hash Code 2022 experiments.",
+      "usedIn": [
+        {
+          "label": "Hash Code 2022",
+          "url": "https://github.com/Gophing-Around/qualification-round-2022"
+        },
+        {
+          "label": "Portfolio Repo",
+          "url": "https://github.com/Giogia/portfolio"
+        }
+      ]
+    },
+    {
+      "id": "fastify",
+      "label": "Fastify",
+      "category": "systems",
       "defaultTone": "obsidian",
-      "group": "systems",
-      "featured": true
+      "group": "backend",
+      "url": "https://fastify.dev",
+      "featured": false,
+      "description": "High-throughput Node.js service framework used for lightweight backend APIs at Mia-Platform.",
+      "usedIn": [
+        {
+          "label": "Mia DS Repo",
+          "url": "https://github.com/mia-platform/design-system"
+        }
+      ]
+    },
+    {
+      "id": "graphql",
+      "label": "GraphQL",
+      "category": "systems",
+      "defaultTone": "bubble-pink",
+      "group": "backend",
+      "url": "https://graphql.org",
+      "featured": false,
+      "description": "Typed API query layer powering folder navigation and media streaming inside Video Manager (Synthesia).",
+      "usedIn": [
+        {
+          "label": "Video Manager",
+          "url": "https://github.com/Giogia/video-manager"
+        }
+      ]
+    },
+    {
+      "id": "relay",
+      "label": "Relay",
+      "category": "systems",
+      "defaultTone": "aws-tangerine",
+      "group": "backend",
+      "url": "https://relay.dev",
+      "featured": false,
+      "description": "GraphQL client managing normalized caching and data fetching inside Video Manager (Synthesia).",
+      "usedIn": [
+        {
+          "label": "Video Manager",
+          "url": "https://github.com/Giogia/video-manager"
+        }
+      ]
+    },
+    {
+      "id": "supabase",
+      "label": "Supabase",
+      "category": "systems",
+      "defaultTone": "volt-lime",
+      "group": "backend",
+      "url": "https://supabase.com",
+      "featured": true,
+      "description": "Used in full-stack TypeScript prototypes for auth, Postgres storage, and rapid backend workflows.",
+      "usedIn": [
+        {
+          "label": "All GitHub Repos",
+          "url": "https://github.com/Giogia?tab=repositories&q=&type=&language=&sort=stargazers"
+        }
+      ]
+    },
+    {
+      "id": "mongodb",
+      "label": "MongoDB",
+      "category": "systems",
+      "defaultTone": "forest-moss",
+      "group": "backend",
+      "url": "https://www.mongodb.com",
+      "featured": false,
+      "description": "Document and GridFS file storage powering video persistence and metadata in Video Manager (Synthesia).",
+      "usedIn": [
+        {
+          "label": "Video Manager",
+          "url": "https://github.com/Giogia/video-manager"
+        }
+      ]
+    },
+    {
+      "id": "postgres",
+      "label": "Postgres",
+      "category": "systems",
+      "defaultTone": "cobalt-ink",
+      "group": "backend",
+      "url": "https://www.postgresql.org",
+      "featured": false,
+      "description": "Relational database schema design and querying across full-stack web applications.",
+      "usedIn": [
+        {
+          "label": "All GitHub Repos",
+          "url": "https://github.com/Giogia?tab=repositories&q=&type=&language=&sort=stargazers"
+        }
+      ]
+    },
+    {
+      "id": "docker",
+      "label": "Docker",
+      "category": "systems",
+      "defaultTone": "cyan-pulse",
+      "group": "cloud",
+      "url": "https://www.docker.com",
+      "featured": false,
+      "description": "Containerized the multi-service Video Manager API and UI stack via Docker Compose and Mia-Platform workflows.",
+      "usedIn": [
+        {
+          "label": "Video Manager",
+          "url": "https://github.com/Giogia/video-manager"
+        }
+      ]
+    },
+    {
+      "id": "kubernetes",
+      "label": "Kubernetes",
+      "category": "systems",
+      "defaultTone": "cobalt-ink",
+      "group": "cloud",
+      "url": "https://kubernetes.io",
+      "featured": false,
+      "description": "Deployed and operated composable microservice architectures on the Mia-Platform digital integration hub.",
+      "usedIn": [
+        {
+          "label": "Mia DS Repo",
+          "url": "https://github.com/mia-platform/design-system"
+        }
+      ]
+    },
+    {
+      "id": "vercel",
+      "label": "Vercel",
+      "category": "systems",
+      "defaultTone": "obsidian",
+      "group": "cloud",
+      "url": "https://vercel.com",
+      "featured": true,
+      "description": "Live deployment host for the RAG Chatbot (Eloquent AI) prototype and preview environments.",
+      "usedIn": [
+        {
+          "label": "RAG Chatbot Live",
+          "url": "https://eloquent-ai-challenge.vercel.app"
+        }
+      ]
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "category": "systems",
+      "defaultTone": "obsidian",
+      "group": "cloud",
+      "url": "https://github.com",
+      "featured": true,
+      "description": "Managed open-source repositories, CI/CD workflows with GitHub Actions, sprint tracking in GitHub Projects, and GitHub Pages deploys.",
+      "usedIn": [
+        {
+          "label": "All GitHub Repos",
+          "url": "https://github.com/Giogia?tab=repositories&q=&type=&language=&sort=stargazers"
+        },
+        {
+          "label": "Mia DS Repo",
+          "url": "https://github.com/mia-platform/design-system"
+        }
+      ]
+    },
+    {
+      "id": "gitlab",
+      "label": "GitLab",
+      "category": "systems",
+      "defaultTone": "aws-tangerine",
+      "group": "cloud",
+      "url": "https://gitlab.com",
+      "featured": false,
+      "description": "CI/CD pipelines, code reviews, and release automation across Mia-Platform product repositories.",
+      "usedIn": [
+        {
+          "label": "Mia DS Repo",
+          "url": "https://github.com/mia-platform/design-system"
+        }
+      ]
+    },
+    {
+      "id": "playwright",
+      "label": "Playwright",
+      "category": "systems",
+      "defaultTone": "volt-lime",
+      "group": "cloud",
+      "url": "https://playwright.dev",
+      "featured": false,
+      "description": "End-to-end browser testing and visual verification across responsive web user flows.",
+      "usedIn": [
+        {
+          "label": "Portfolio Repo",
+          "url": "https://github.com/Giogia/portfolio"
+        }
+      ]
+    },
+    {
+      "id": "jest",
+      "label": "Jest",
+      "category": "systems",
+      "defaultTone": "plum-maroon",
+      "group": "cloud",
+      "url": "https://jestjs.io",
+      "featured": false,
+      "description": "Unit and integration test suite ensuring reliability across Mia-Platform components and TypeScript utilities.",
+      "usedIn": [
+        {
+          "label": "Mia DS Repo",
+          "url": "https://github.com/mia-platform/design-system"
+        }
+      ]
+    },
+    {
+      "id": "claude",
+      "label": "Claude",
+      "category": "ai",
+      "defaultTone": "aws-tangerine",
+      "group": "ai",
+      "url": "https://www.anthropic.com/claude",
+      "featured": true,
+      "description": "AI workflow and coding assistant used across rapid prototyping and applied AI projects like RAG Chatbot.",
+      "usedIn": [
+        {
+          "label": "RAG Chatbot Repo",
+          "url": "https://github.com/Giogia/Rag-Chatbot-Eloquent-AI"
+        },
+        {
+          "label": "Portfolio Repo",
+          "url": "https://github.com/Giogia/portfolio"
+        }
+      ]
+    },
+    {
+      "id": "codex",
+      "label": "Codex",
+      "category": "ai",
+      "defaultTone": "obsidian",
+      "group": "ai",
+      "url": "https://openai.com/codex/",
+      "featured": true,
+      "description": "AI coding agent integrated into iterative engineering workflows, refactoring, and prototype exploration.",
+      "usedIn": [
+        {
+          "label": "Portfolio Repo",
+          "url": "https://github.com/Giogia/portfolio"
+        }
+      ]
+    },
+    {
+      "id": "antigravity",
+      "label": "Antigravity",
+      "category": "ai",
+      "defaultTone": "cobalt-ink",
+      "group": "ai",
+      "url": "https://antigravity.google",
+      "featured": true,
+      "description": "AI-first agentic development platform used across personal projects, rapid prototyping, and building this portfolio.",
+      "usedIn": [
+        {
+          "label": "Portfolio Repo",
+          "url": "https://github.com/Giogia/portfolio"
+        },
+        {
+          "label": "All GitHub Repos",
+          "url": "https://github.com/Giogia?tab=repositories&q=&type=&language=&sort=stargazers"
+        }
+      ]
+    },
+    {
+      "id": "pytorch",
+      "label": "PyTorch",
+      "category": "ai",
+      "defaultTone": "crimson-core",
+      "group": "ai",
+      "url": "https://pytorch.org",
+      "featured": false,
+      "description": "Trained variational autoencoders and volumetric raytracing models for the Neural Scene Rendering MSc thesis.",
+      "usedIn": [
+        {
+          "label": "Neural Scene Rendering",
+          "url": "https://github.com/Giogia/Neural-Scene-Rendering"
+        },
+        {
+          "label": "Thesis PDF",
+          "url": "assets/docs/Giovanni-Tommasi-Thesis.pdf"
+        }
+      ]
+    },
+    {
+      "id": "tensorflow",
+      "label": "TensorFlow",
+      "category": "ai",
+      "defaultTone": "aws-tangerine",
+      "group": "ai",
+      "url": "https://www.tensorflow.org",
+      "featured": false,
+      "description": "Deep-learning experimentation for computer vision and coursework projects between Milan and Shanghai.",
+      "usedIn": [
+        {
+          "label": "Style Transfer",
+          "url": "https://github.com/Giogia/Style-Transfer-gatys-enhancement"
+        },
+        {
+          "label": "SiamFC Tracking",
+          "url": "https://github.com/Giogia/siamfc-object-tracking"
+        }
+      ]
+    },
+    {
+      "id": "keras",
+      "label": "Keras",
+      "category": "ai",
+      "defaultTone": "crimson-core",
+      "group": "ai",
+      "url": "https://keras.io",
+      "featured": false,
+      "description": "Rapid neural-network prototyping for image classification and Fashion-MNIST experiments at Politecnico di Milano.",
+      "usedIn": [
+        {
+          "label": "ML Project",
+          "url": "https://github.com/Giogia/Machine-Learning-Project-2018-2019"
+        }
+      ]
+    },
+    {
+      "id": "scikitlearn",
+      "label": "scikit-learn",
+      "category": "ai",
+      "defaultTone": "sun-amber",
+      "group": "ai",
+      "url": "https://scikit-learn.org",
+      "featured": false,
+      "description": "Classical ML baselines, evaluation metrics, and clustering inside the 2018–2019 Machine Learning project.",
+      "usedIn": [
+        {
+          "label": "ML Project",
+          "url": "https://github.com/Giogia/Machine-Learning-Project-2018-2019"
+        }
+      ]
+    },
+    {
+      "id": "pandas",
+      "label": "Pandas",
+      "category": "ai",
+      "defaultTone": "obsidian",
+      "group": "ai",
+      "url": "https://pandas.pydata.org",
+      "featured": false,
+      "description": "Dataset preprocessing, experiment tracking, and analysis notebooks across academic ML projects.",
+      "usedIn": [
+        {
+          "label": "ML Project",
+          "url": "https://github.com/Giogia/Machine-Learning-Project-2018-2019"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "label": "MCP",
+      "category": "ai",
+      "defaultTone": "deep-espresso",
+      "group": "ai",
+      "url": "https://modelcontextprotocol.io",
+      "featured": true,
+      "description": "Structured Model Context Protocol (MCP) tool design and agent-ready workflows powering modern AI apps and this portfolio.",
+      "usedIn": [
+        {
+          "label": "RAG Chatbot Repo",
+          "url": "https://github.com/Giogia/Rag-Chatbot-Eloquent-AI"
+        },
+        {
+          "label": "Portfolio Repo",
+          "url": "https://github.com/Giogia/portfolio"
+        }
+      ]
+    },
+    {
+      "id": "opencv",
+      "label": "OpenCV",
+      "category": "graphics",
+      "defaultTone": "petrol-teal",
+      "group": "graphics",
+      "url": "https://opencv.org",
+      "featured": false,
+      "description": "Image processing, camera calibration, depth estimation, and object tracking in Abbot, 3D Room, and SJTU research.",
+      "usedIn": [
+        {
+          "label": "Abbot Repo",
+          "url": "https://github.com/Giogia/Abbot"
+        },
+        {
+          "label": "3D Room",
+          "url": "https://github.com/Giogia/3d_room"
+        }
+      ]
+    },
+    {
+      "id": "blender",
+      "label": "Blender",
+      "category": "graphics",
+      "defaultTone": "aws-tangerine",
+      "group": "graphics",
+      "url": "https://www.blender.org",
+      "featured": false,
+      "description": "Generated synthetic multi-camera 3D scenes and training renders for Neural Scene Rendering and Scene Reconstruction.",
+      "usedIn": [
+        {
+          "label": "Neural Scene Rendering",
+          "url": "https://github.com/Giogia/Neural-Scene-Rendering"
+        },
+        {
+          "label": "Scene Reconstruction",
+          "url": "https://github.com/Giogia/Scene-Reconstruction"
+        }
+      ]
+    },
+    {
+      "id": "webgl",
+      "label": "WebGL",
+      "category": "graphics",
+      "defaultTone": "crimson-core",
+      "group": "graphics",
+      "url": "https://www.khronos.org/webgl/",
+      "featured": true,
+      "description": "Built the custom real-time WebGL 2.0 3D engine with picking and orbit cameras for Room Planner.",
+      "usedIn": [
+        {
+          "label": "Room Planner Live",
+          "url": "https://giogia.github.io/Room-Planner-WebGL/"
+        },
+        {
+          "label": "Room Planner Repo",
+          "url": "https://github.com/Giogia/Room-Planner-WebGL"
+        }
+      ]
+    },
+    {
+      "id": "threejs",
+      "label": "Three.js",
+      "category": "graphics",
+      "defaultTone": "obsidian",
+      "group": "graphics",
+      "url": "https://threejs.org",
+      "featured": false,
+      "description": "Web 3D scene composition and shader studies supporting interactive spatial visualizations.",
+      "usedIn": [
+        {
+          "label": "Room Planner Repo",
+          "url": "https://github.com/Giogia/Room-Planner-WebGL"
+        },
+        {
+          "label": "Bubbles UI",
+          "url": "https://github.com/Giogia/bubbles"
+        }
+      ]
+    },
+    {
+      "id": "canvas",
+      "label": "Canvas 2D",
+      "category": "graphics",
+      "defaultTone": "sun-amber",
+      "group": "graphics",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API",
+      "featured": false,
+      "description": "Drives the high-performance tiled media waves, dissolve transitions, and 3D raymarched previews in this portfolio.",
+      "usedIn": [
+        {
+          "label": "Design System",
+          "url": "/design-system",
+          "internal": true
+        },
+        {
+          "label": "Portfolio Repo",
+          "url": "https://github.com/Giogia/portfolio"
+        }
+      ]
+    },
+    {
+      "id": "arduino",
+      "label": "Arduino Nano",
+      "category": "systems",
+      "defaultTone": "petrol-teal",
+      "group": "prototypes",
+      "url": "https://www.arduino.cc",
+      "featured": false,
+      "description": "Programmed embedded LED and accelerometer prototypes (`Abbot-ino`) for the AVI 2018 children study.",
+      "usedIn": [
+        {
+          "label": "Abbot-ino",
+          "url": "https://github.com/Giogia/Abbot-ino"
+        },
+        {
+          "label": "Abbot Paper PDF",
+          "url": "assets/docs/Giovanni-Tommasi-Abbot-AVI-2018.pdf"
+        }
+      ]
+    },
+    {
+      "id": "raspberrypi",
+      "label": "Raspberry Pi",
+      "category": "systems",
+      "defaultTone": "plum-maroon",
+      "group": "prototypes",
+      "url": "https://www.raspberrypi.com",
+      "featured": false,
+      "description": "Edge hardware prototyping for interactive physical-computing experiments and local vision setups.",
+      "usedIn": [
+        {
+          "label": "Abbot Repo",
+          "url": "https://github.com/Giogia/Abbot"
+        }
+      ]
+    },
+    {
+      "id": "finalcut",
+      "label": "Final Cut Pro",
+      "category": "design",
+      "defaultTone": "obsidian",
+      "group": "media",
+      "url": "https://www.apple.com/final-cut-pro/",
+      "featured": false,
+      "description": "Edited travel films and motion pieces, sparking an early interest in digital media and interactive software.",
+      "usedIn": [
+        {
+          "label": "YouTube Channel",
+          "url": "https://www.youtube.com/@giovannitommasi8798/videos"
+        }
+      ]
+    },
+    {
+      "id": "premiere",
+      "label": "Premiere Pro",
+      "category": "design",
+      "defaultTone": "electric-violet",
+      "group": "media",
+      "url": "https://www.adobe.com/products/premiere.html",
+      "featured": false,
+      "description": "Video editing, pacing, and color workflows for motion storytelling and visual demos.",
+      "usedIn": [
+        {
+          "label": "YouTube Channel",
+          "url": "https://www.youtube.com/@giovannitommasi8798/videos"
+        }
+      ]
+    },
+    {
+      "id": "photoshop",
+      "label": "Photoshop",
+      "category": "design",
+      "defaultTone": "cobalt-ink",
+      "group": "media",
+      "url": "https://www.adobe.com/products/photoshop.html",
+      "featured": false,
+      "description": "Raster editing, compositing, and asset preparation across web projects and visual studies.",
+      "usedIn": [
+        {
+          "label": "Instagram @giogia.s",
+          "url": "https://www.instagram.com/giogia.s/"
+        }
+      ]
+    },
+    {
+      "id": "lightroom",
+      "label": "Lightroom",
+      "category": "design",
+      "defaultTone": "cyan-pulse",
+      "group": "media",
+      "url": "https://www.adobe.com/products/photoshop-lightroom.html",
+      "featured": false,
+      "description": "Photo grading and curation for personal photography collections and portfolio imagery.",
+      "usedIn": [
+        {
+          "label": "Instagram @giogia.s",
+          "url": "https://www.instagram.com/giogia.s/"
+        }
+      ]
     }
   ],
   "triads": [
@@ -119,31 +946,67 @@
       "id": "aws-deployed",
       "label": "Thermal Indigo",
       "description": "7-color Koto heatmap — midnight navy, cobalt, violet, magenta, burnt orange, ochre & meadow.",
-      "tones": ["obsidian", "cobalt-ink", "electric-violet", "bubble-pink", "aws-tangerine", "sun-amber", "volt-lime"]
+      "tones": [
+        "obsidian",
+        "cobalt-ink",
+        "electric-violet",
+        "bubble-pink",
+        "aws-tangerine",
+        "sun-amber",
+        "volt-lime"
+      ]
     },
     {
       "id": "earth-volt",
       "label": "Khaki & Prism",
       "description": "6-color stone & olive ground cut with burnt orange, magenta & royal violet.",
-      "tones": ["deep-espresso", "moss-olive", "warm-tan", "aws-tangerine", "bubble-pink", "electric-violet"]
+      "tones": [
+        "deep-espresso",
+        "moss-olive",
+        "warm-tan",
+        "aws-tangerine",
+        "bubble-pink",
+        "electric-violet"
+      ]
     },
     {
       "id": "editorial-swiss",
       "label": "Ochre & Terracotta",
       "description": "6-color warm industrial palette — espresso, rust copper, burnt orange, moss, mustard & stone.",
-      "tones": ["deep-espresso", "crimson-core", "aws-tangerine", "forest-moss", "sun-amber", "warm-tan"]
+      "tones": [
+        "deep-espresso",
+        "crimson-core",
+        "aws-tangerine",
+        "forest-moss",
+        "sun-amber",
+        "warm-tan"
+      ]
     },
     {
       "id": "terminal-shader",
       "label": "Infrared Sunset",
       "description": "6-color contour spectrum — plum maroon, royal violet, burnt orange, ochre, meadow & cerulean.",
-      "tones": ["plum-maroon", "electric-violet", "aws-tangerine", "sun-amber", "volt-lime", "cyan-pulse"]
+      "tones": [
+        "plum-maroon",
+        "electric-violet",
+        "aws-tangerine",
+        "sun-amber",
+        "volt-lime",
+        "cyan-pulse"
+      ]
     },
     {
       "id": "signal-systems",
       "label": "Teal & Copper",
       "description": "6-color alloy palette — midnight slate, petrol teal, rust copper, olive, meadow & ochre.",
-      "tones": ["obsidian", "petrol-teal", "crimson-core", "moss-olive", "volt-lime", "sun-amber"]
+      "tones": [
+        "obsidian",
+        "petrol-teal",
+        "crimson-core",
+        "moss-olive",
+        "volt-lime",
+        "sun-amber"
+      ]
     }
   ]
 }

@@ -1,12 +1,16 @@
 import type {
   BrickCategory,
+  BrickGroup,
   BrickIconId,
   BrickTone,
   BrickTriadId,
+  BrickUsageLink,
   PixelMotif,
 } from '../components/bricks';
 
 export type VisibilityLevel = 'public' | 'nda-safe-public';
+
+export type ProjectTier = 'primary' | 'secondary' | 'archive';
 
 export type ProjectMediaType =
   | 'live-iframe'
@@ -54,6 +58,8 @@ export interface ProjectEntry {
   year: string;
   role: string;
   visibility: VisibilityLevel;
+  tier?: ProjectTier;
+  posterUrl?: string;
   ndaNote?: string;
   cvPriority: number;
   featured: boolean;
@@ -73,7 +79,10 @@ export interface BrickCatalogEntry {
   label: string;
   category: BrickCategory;
   defaultTone: BrickTone;
-  group: 'frontend' | 'graphics' | 'systems' | 'ai' | 'design' | 'mobile';
+  group: BrickGroup;
+  url: string;
+  description?: string;
+  usedIn?: BrickUsageLink[];
   featured: boolean;
 }
 
@@ -120,6 +129,9 @@ export interface ProfileDataset {
   version: string;
   name: string;
   headline: string;
+  heroEyebrow?: string;
+  heroHook?: string;
+  heroProof?: string;
   roleShort: string;
   location: string;
   availability: string;

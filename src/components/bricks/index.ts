@@ -45,9 +45,12 @@ export {
 export {
   BRICK_ICONS,
   BRICK_ICON_LIST,
+  BRICK_GROUPS,
   type BrickCategory,
+  type BrickGroup,
   type BrickIconId,
   type BrickIconMeta,
+  type BrickUsageLink,
 } from './brickIcons';
 export {
   KOTO_PALETTE,

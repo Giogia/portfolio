@@ -6,6 +6,10 @@ const SPA_ROUTE_OVERRIDES = new Set([
   '/portfolio/design-system/',
   '/design-system',
   '/design-system/',
+  '/portfolio/tiles',
+  '/portfolio/tiles/',
+  '/tiles',
+  '/tiles/',
 ]);
 
 function spaDesignSystemFallback(): Plugin {

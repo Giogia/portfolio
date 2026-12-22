@@ -1,53 +1,66 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "projects": [
     {
       "id": "fankee-fan-platform",
       "slug": "fankee-fan-platform",
       "title": "Fankee — Web & Mobile",
-      "subtitle": "Public fan-engagement experiences across music libraries and artist releases.",
-      "year": "2026",
-      "role": "Product & Frontend Engineer",
+      "subtitle": "Unified public fan-engagement product spanning responsive web libraries, audio playback, and mobile surfaces.",
+      "year": "2024 — Present",
+      "role": "Product Engineer (Full Stack)",
       "visibility": "nda-safe-public",
-      "ndaNote": "Publicly visible functionality and generic engineering ownership only. No internal product decisions, private metrics, or proprietary infrastructure are disclosed.",
+      "tier": "primary",
+      "ndaNote": "Publicly visible web & mobile functionality and generic engineering ownership only. No internal product decisions, private metrics, or proprietary infrastructure are disclosed.",
       "cvPriority": 1,
       "featured": true,
       "triad": "aws-deployed",
-      "tags": ["Tier 1", "NDA-Safe Public", "Media UI", "Responsive Web"],
+      "tags": ["Web + Mobile", "NDA-Safe Public", "Media UI", "Responsive"],
       "brickIds": ["react", "typescript", "css", "figma"],
-      "summary": "Public-facing fan-engagement platform spanning web and mobile surfaces. Work focused on browsing media libraries, responsive audio playback interactions, and accessible visual presentation across artist releases.",
+      "summary": "Public-facing fan-engagement platform spanning web and mobile experiences. Focuses on browsing artist releases, responsive media-library navigation, and accessible audio playback ergonomics across screen sizes.",
       "highlights": [
         "Built responsive browsing and track-playback interfaces across mobile and desktop viewports.",
         "Maintained visual consistency and accessible controls across public artist experiences.",
-        "Collaborated on iterative UI polish for fast-loading, media-rich screens."
+        "Delivered iterative UI polish for fast-loading, media-rich screens spanning web and mobile."
       ],
       "stat": {
-        "value": "Web+iOS",
-        "label": "Public cross-device surface coverage"
+        "value": "Web+iOS+Android",
+        "label": "Unified public product surface"
       },
       "media": [
         {
           "type": "live-iframe",
-          "title": "Fankee public library preview",
-          "caption": "Click-to-activate mobile viewport of the public track browsing surface.",
+          "title": "Fankee public library",
+          "caption": "Public Spaces track browsing surface.",
           "embedUrl": "https://fankee.com/library?trackId=0dbd1dd4-d08f-4b97-98b8-3dc0f2d03070&search=Spaces",
-          "url": "https://fankee.com/library",
+          "url": "fankee.com/library",
           "clickToActivate": true,
-          "aspectRatio": "9 / 16"
+          "aspectRatio": "9 / 15"
         },
         {
-          "type": "gallery",
-          "title": "Public interface highlights",
-          "caption": "Placeholder slot for approved public screenshots in Phase 2.",
-          "aspectRatio": "16 / 10"
+          "type": "live-iframe",
+          "title": "Hugel on Fankee",
+          "caption": "Public artist experience on Fankee.",
+          "embedUrl": "https://hugel.fankee.com",
+          "url": "hugel.fankee.com",
+          "clickToActivate": true,
+          "aspectRatio": "9 / 15"
+        },
+        {
+          "type": "live-iframe",
+          "title": "David Guetta on Fankee",
+          "caption": "Public artist experience on Fankee.",
+          "embedUrl": "https://davidguetta.fankee.com",
+          "url": "davidguetta.fankee.com",
+          "clickToActivate": true,
+          "aspectRatio": "9 / 15"
         }
       ],
       "engineering": [
         {
-          "challenge": "Keep media-heavy screens fluid and readable on mobile viewports.",
+          "challenge": "Keep media-heavy browsing and playback screens fluid and legible across mobile and desktop.",
           "approach": "Prioritized lightweight layouts, responsive spacing, and progressive media loading.",
           "tradeoff": "Deferred non-essential decorative effects to preserve interaction responsiveness.",
-          "outcome": "Consistent, responsive browsing experience across desktop and mobile."
+          "outcome": "Consistent, responsive public browsing experience across web and mobile."
         }
       ],
       "links": [
@@ -55,82 +68,89 @@
           "label": "Visit fankee.com",
           "url": "https://fankee.com",
           "kind": "live"
+        },
+        {
+          "label": "App Store",
+          "url": "https://apps.apple.com/app/fankee/id6814910294",
+          "kind": "app-store"
+        },
+        {
+          "label": "Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.fankee.app",
+          "kind": "app-store"
         }
       ]
     },
     {
-      "id": "soundframe-ios",
-      "slug": "soundframe-ios",
-      "title": "SoundFrame iOS",
-      "subtitle": "Mock Phase 1 App Store showcase for a tactile mobile audio & visual capture utility.",
-      "year": "2025",
-      "role": "Creator & iOS Engineer",
+      "id": "mia-design-system",
+      "slug": "mia-design-system",
+      "title": "Mia Platform Design System",
+      "subtitle": "Open-source component library, design tokens, and dark-mode architecture adopted across platform surfaces.",
+      "year": "2020 — 2024",
+      "role": "Design System Maintainer · Full-Stack",
       "visibility": "public",
+      "tier": "primary",
       "cvPriority": 2,
       "featured": true,
       "triad": "editorial-swiss",
-      "tags": ["App Store Mock", "iOS / Swift", "Creative Tool", "WCAG AA"],
-      "brickIds": ["swift", "figma", "canvas"],
-      "summary": "Phase 1 mock entry representing the native iOS App Store showcase module. Designed for rapid audio-clip framing, tactile waveform scrubbing, and shareable visual cards.",
+      "tags": ["Design System", "Open Source", "Tokens", "Theming"],
+      "brickIds": ["figma", "react", "typescript", "storybook", "stenciljs", "antdesign", "kubernetes"],
+      "summary": "Maintained the public Mia-Platform design-system component library, aligning Figma design tokens, Storybook documentation, and accessible React primitives with platform-wide dark mode themification.",
       "highlights": [
-        "One-handed gesture transport with haptic detents and VoiceOver labels.",
-        "Real-time waveform preview rendered with low-overhead 2D graphics.",
-        "Adaptive typography and Dynamic Type support across light and dark modes."
+        "Maintained reusable React + TypeScript components paired with Figma tokens and public Storybook docs.",
+        "Led platform themification (light/dark mode) and modular microfrontend back-office UI patterns.",
+        "Balanced API ergonomics and visual consistency across multiple product engineering squads."
       ],
       "stat": {
-        "value": "4.9★",
-        "label": "Mock App Store rating placeholder"
+        "value": "OSS",
+        "label": "Public component library & docs"
       },
       "media": [
         {
-          "type": "app-store",
-          "title": "SoundFrame on the App Store",
-          "caption": "Phase 1 mock App Store card — replace with live App Store ID in Phase 2.",
-          "appStoreUrl": "https://apps.apple.com/",
+          "type": "live-iframe",
+          "title": "Mia Platform Design System docs",
+          "caption": "Click-to-activate live preview of the public design system documentation.",
+          "embedUrl": "https://mia-platform.github.io/design-system/",
+          "url": "https://mia-platform.github.io/design-system/",
+          "clickToActivate": true,
           "aspectRatio": "16 / 10"
-        },
-        {
-          "type": "pixel-art",
-          "title": "Audio orbit visual study",
-          "caption": "Dithered geometric motif using the Editorial Swiss triad.",
-          "motif": "orbit",
-          "aspectRatio": "16 / 9"
         }
       ],
       "engineering": [
         {
-          "challenge": "Deliver crisp 60fps waveform scrubbing without draining battery.",
-          "approach": "Pre-computed downsampled amplitude buckets and batched canvas redraws.",
-          "tradeoff": "Slightly coarser zoom levels past 8× in exchange for constant memory usage.",
-          "outcome": "Smooth frame pacing on older handheld devices."
+          "challenge": "Keep visual craft, theming, and component APIs consistent across independently developed UI surfaces.",
+          "approach": "Standardized semantic CSS tokens, strict TypeScript prop contracts, and documented component states in Storybook.",
+          "tradeoff": "Favoring composable primitives over monolithic mega-components required extra integration examples up front.",
+          "outcome": "Predictable theming and shared accessibility defaults across the public design system."
         }
       ],
       "links": [
         {
-          "label": "App Store (Mock)",
-          "url": "https://apps.apple.com/",
-          "kind": "app-store"
+          "label": "Live Design System",
+          "url": "https://mia-platform.github.io/design-system/",
+          "kind": "live"
         }
       ]
     },
     {
       "id": "neural-scene-rendering",
       "slug": "neural-scene-rendering",
-      "title": "Neural Scene Rendering",
-      "subtitle": "MSc thesis exploring novel-view synthesis from multi-depth-camera captures.",
+      "title": "Neural Scene Rendering (MSc Thesis)",
+      "subtitle": "Multi-camera 3D scene reconstruction and novel-view synthesis completed between Politecnico di Milano and SJTU.",
       "year": "2020",
-      "role": "MSc Researcher",
+      "role": "MSc Researcher · Politecnico × SJTU",
       "visibility": "public",
+      "tier": "primary",
       "cvPriority": 3,
       "featured": true,
       "triad": "terminal-shader",
-      "tags": ["Thesis Video", "AI / ML", "Computer Vision", "Politecnico × SJTU"],
-      "brickIds": ["python", "pytorch", "webgl", "ai"],
-      "summary": "Master's thesis completed between Politecnico di Milano and Shanghai Jiao Tong University. Combines variational autoencoders with volumetric raytracing to reconstruct novel 3D viewpoints from synchronized depth-camera rigs.",
+      "tags": ["MSc Thesis", "AI / ML", "Computer Vision", "Raytracing"],
+      "brickIds": ["python", "pytorch", "blender", "opencv"],
+      "summary": "Master's thesis exploring novel-view synthesis from synchronized multi-depth-camera captures. Combines variational autoencoders with volumetric raytracing to reconstruct unseen 3D viewpoints.",
       "highlights": [
-        "Built end-to-end data generation and camera calibration pipeline with Blender and Python.",
+        "Built end-to-end synthetic dataset and camera calibration pipeline using Python and Blender.",
         "Trained latent-space view-synthesis models in PyTorch evaluated across multi-angle sequences.",
-        "Presented defense with side-by-side volumetric rendering comparisons."
+        "Published full thesis PDF and open-source training/rendering pipeline."
       ],
       "stat": {
         "value": "109/110",
@@ -138,32 +158,24 @@
       },
       "media": [
         {
-          "type": "video",
-          "title": "Thesis defense & rendering walkthrough",
-          "caption": "Phase 1 mock video slot — hydrate with hosted presentation MP4 in Phase 2.",
-          "url": "https://github.com/Giogia/Neural-Scene-Rendering",
-          "clickToActivate": true,
-          "aspectRatio": "16 / 9"
-        },
-        {
           "type": "pixel-art",
-          "title": "Volumetric spectrum visualization",
-          "caption": "Ordered Bayer dither frame rendered with the Terminal / Shader triad.",
+          "title": "Volumetric view-synthesis study",
+          "caption": "Procedural tiled visual placeholder — thesis reel/figures ready for Phase 2 hydration.",
           "motif": "spectrum",
-          "aspectRatio": "16 / 9"
+          "aspectRatio": "16 / 10"
         }
       ],
       "engineering": [
         {
-          "challenge": "Synthesize geometrically consistent views from sparse depth camera positions.",
-          "approach": "Paired a compact latent encoder with differentiable volumetric ray marching.",
-          "tradeoff": "Lower output resolution during training enabled rapid iteration on single-GPU setups.",
-          "outcome": "Published open-source codebase and full thesis PDF."
+          "challenge": "Synthesize geometrically consistent views from sparse depth-camera positions under single-GPU memory limits.",
+          "approach": "Paired a compact latent encoder with differentiable volumetric ray marching and scheduled learning-rate experiments.",
+          "tradeoff": "Lower training resolution enabled rapid iteration and ablation testing at the cost of fine surface sharpness.",
+          "outcome": "Documented failure modes, evaluation setup, open-source code, and full thesis PDF."
         }
       ],
       "links": [
         {
-          "label": "GitHub Repository",
+          "label": "GitHub Repo",
           "url": "https://github.com/Giogia/Neural-Scene-Rendering",
           "kind": "repo"
         },
@@ -178,55 +190,239 @@
       "id": "room-planner-webgl",
       "slug": "room-planner-webgl",
       "title": "Room Planner (WebGL 2.0)",
-      "subtitle": "Interactive 3D spatial planner with custom browser graphics engine.",
+      "subtitle": "Interactive 3D spatial editor built on a custom browser graphics engine with object picking and camera controls.",
       "year": "2019",
-      "role": "Graphics & Frontend Engineer",
+      "role": "Computer Graphics Project · Politecnico di Milano",
       "visibility": "public",
+      "tier": "primary",
       "cvPriority": 4,
       "featured": true,
       "triad": "signal-systems",
-      "tags": ["WebGL 2.0", "Live Demo", "Interactive 3D", "Zero Heavy Deps"],
-      "brickIds": ["webgl", "threejs", "javascript", "vite"],
-      "summary": "Real-time 3D room editor built directly on WebGL 2.0 for placing, rotating, and inspecting furniture layouts in the browser with custom camera controls and lighting.",
+      "tags": ["WebGL 2.0", "Live Demo", "Interactive 3D", "Graphics Engine"],
+      "brickIds": ["webgl", "javascript", "threejs", "canvas"],
+      "summary": "Real-time 3D room planner built directly on WebGL 2.0 for placing, rotating, and inspecting furniture layouts in the browser with custom camera controls, lighting, and ray-cast picking.",
       "highlights": [
-        "Implemented custom scene graph, ray-casting object picking, and orbit camera math.",
-        "Optimized shader passes and instanced geometry for smooth desktop interaction.",
-        "Designed as a click-to-activate live embed so initial portfolio paint stays fast."
+        "Implemented custom scene graph, coordinate manipulation, ray-cast object picking, and orbit camera math.",
+        "Optimized shader passes and static geometry buffers for smooth desktop interaction.",
+        "Shipped as a live browser demo alongside public source code (17 stars, 3 forks on GitHub)."
       ],
       "stat": {
         "value": "60fps",
-        "label": "Target interactive render budget"
+        "label": "Target budget · 17★ GitHub"
       },
       "media": [
         {
           "type": "live-iframe",
-          "title": "Interactive WebGL 2.0 demo slot",
-          "caption": "Click-to-activate sandbox frame so WebGL never blocks initial load.",
-          "embedUrl": "https://github.com/Giogia/Room-Planner-WebGL",
-          "url": "https://github.com/Giogia/Room-Planner-WebGL",
+          "title": "Room Planner WebGL live demo",
+          "caption": "Click-to-activate sandbox frame so WebGL never blocks initial portfolio paint.",
+          "embedUrl": "https://giogia.github.io/Room-Planner-WebGL/",
+          "url": "https://giogia.github.io/Room-Planner-WebGL/",
           "clickToActivate": true,
           "aspectRatio": "16 / 10"
-        },
-        {
-          "type": "pixel-art",
-          "title": "Spatial rocket motif",
-          "caption": "Dithered Signal / Systems preview frame used under reduced motion.",
-          "motif": "rocket",
-          "aspectRatio": "16 / 9"
         }
       ],
       "engineering": [
         {
-          "challenge": "Support real-time object dragging and shadows in plain WebGL 2.0.",
+          "challenge": "Support real-time object dragging, collision awareness, and shadows inside plain WebGL 2.0.",
           "approach": "Separated picking passes from lit rendering and cached static room buffers.",
-          "tradeoff": "Simplified dynamic shadow filtering to keep shader compilation instant.",
-          "outcome": "Fast startup and responsive manipulation without large 3D framework overhead."
+          "tradeoff": "Simplified dynamic shadow filtering to keep shader compilation instant and frame pacing steady.",
+          "outcome": "Fast startup and responsive 3D manipulation without heavy framework overhead."
         }
       ],
       "links": [
         {
-          "label": "GitHub Repository",
+          "label": "Live Demo",
+          "url": "https://giogia.github.io/Room-Planner-WebGL/",
+          "kind": "live"
+        },
+        {
+          "label": "GitHub Repo",
           "url": "https://github.com/Giogia/Room-Planner-WebGL",
+          "kind": "repo"
+        }
+      ]
+    },
+    {
+      "id": "hash-code-2022",
+      "slug": "hash-code-2022",
+      "title": "Google Hash Code 2022",
+      "subtitle": "Ranked 99th worldwide (peak 26th during the live qualification round) with team Gophing Around.",
+      "year": "2022",
+      "role": "Algorithm Engineer · Team Gophing Around",
+      "visibility": "public",
+      "tier": "secondary",
+      "cvPriority": 5,
+      "featured": false,
+      "triad": "signal-systems",
+      "tags": ["Competition", "Algorithms"],
+      "brickIds": ["python", "node"],
+      "summary": "Global team programming competition solution scoring 3,360,259 points under strict time constraints.",
+      "highlights": [
+        "99th worldwide final ranking (peak 26th live).",
+        "Score: 3,360,259 points."
+      ],
+      "media": [],
+      "engineering": [
+        {
+          "challenge": "Optimize NP-hard scheduling heuristics across large test inputs within a 4-hour live round.",
+          "approach": "Iterated fast greedy baselines and local search scoring tuned per input distribution.",
+          "tradeoff": "Traded theoretical optimality for predictable runtime and rapid experimentation.",
+          "outcome": "Top-100 global finish."
+        }
+      ],
+      "links": [
+        {
+          "label": "GitHub Repo",
+          "url": "https://github.com/Gophing-Around/qualification-round-2022",
+          "kind": "repo"
+        }
+      ]
+    },
+    {
+      "id": "abbot-avi-2018",
+      "slug": "abbot-avi-2018",
+      "title": "Abbot — AVI 2018 Publication",
+      "subtitle": "Accepted paper at the International Conference on Advanced Visual Interfaces combining computer vision, hardware, and a Swift mobile app.",
+      "year": "2018",
+      "role": "Co-Author & Prototype Engineer",
+      "visibility": "public",
+      "tier": "secondary",
+      "cvPriority": 6,
+      "featured": false,
+      "triad": "editorial-swiss",
+      "tags": ["Publication", "AVI 2018", "Python", "Swift"],
+      "brickIds": ["python", "swift", "opencv", "arduino"],
+      "summary": "Interactive educational prototype featuring real-time object recognition, embedded hardware feedback, and a Swift mobile companion evaluated in a study with 160 children.",
+      "highlights": [
+        "Published at AVI 2018 alongside open-source Python prototype code.",
+        "Evaluated object-recognition interaction loop in a 160-child user study."
+      ],
+      "media": [],
+      "engineering": [
+        {
+          "challenge": "Make object-recognition feedback tangible and reliable for young learners.",
+          "approach": "Combined local HTTP server, embedded LED/accelerometer hardware, and a simple mobile interface.",
+          "tradeoff": "Prioritized deterministic, fast feedback states over complex on-device UI chrome.",
+          "outcome": "Peer-reviewed AVI 2018 publication and reproducible repository."
+        }
+      ],
+      "links": [
+        {
+          "label": "Paper PDF",
+          "url": "assets/docs/Giovanni-Tommasi-Abbot-AVI-2018.pdf",
+          "kind": "paper"
+        },
+        {
+          "label": "GitHub Repo",
+          "url": "https://github.com/Giogia/Abbot",
+          "kind": "repo"
+        }
+      ]
+    },
+    {
+      "id": "rag-chatbot-eloquent-ai",
+      "slug": "rag-chatbot-eloquent-ai",
+      "title": "RAG Chatbot (Eloquent AI)",
+      "subtitle": "Full-stack TypeScript retrieval-augmented chatbot prototype with live frontend and backend.",
+      "year": "2025",
+      "role": "Full-Stack Developer",
+      "visibility": "public",
+      "tier": "archive",
+      "cvPriority": 7,
+      "featured": false,
+      "triad": "terminal-shader",
+      "tags": ["Archive", "TypeScript", "Applied AI"],
+      "brickIds": ["typescript", "react", "nextjs", "claude", "vercel"],
+      "summary": "End-to-end RAG chatbot challenge pairing a TypeScript frontend and backend service.",
+      "highlights": ["Full-stack TypeScript monorepo (`frontend` + `backend` + `docs`)."],
+      "media": [],
+      "engineering": [
+        {
+          "challenge": "Wire retrieval-augmented responses into a clean conversational web UI.",
+          "approach": "Separated frontend chat state from backend retrieval endpoints.",
+          "tradeoff": "Scoped strictly to challenge deliverables rather than heavy platform features.",
+          "outcome": "Deployed prototype and public source repo."
+        }
+      ],
+      "links": [
+        {
+          "label": "Live Demo",
+          "url": "https://eloquent-ai-challenge.vercel.app",
+          "kind": "live"
+        },
+        {
+          "label": "GitHub Repo",
+          "url": "https://github.com/Giogia/Rag-Chatbot-Eloquent-AI",
+          "kind": "repo"
+        }
+      ]
+    },
+    {
+      "id": "video-manager",
+      "slug": "video-manager",
+      "title": "Video Manager (Synthesia)",
+      "subtitle": "TypeScript web app designed to stream and organize local video files into folders.",
+      "year": "2023",
+      "role": "Full-Stack Developer",
+      "visibility": "public",
+      "tier": "archive",
+      "cvPriority": 8,
+      "featured": false,
+      "triad": "aws-deployed",
+      "tags": ["Media App", "TypeScript", "Streaming UI"],
+      "brickIds": ["typescript", "react", "mui", "graphql", "relay", "mongodb", "docker"],
+      "summary": "Sample full-stack application (`video-manager-api` + `video-manager-ui` + Docker Compose) for organizing video libraries into folders and streaming playback in the browser.",
+      "highlights": [
+        "Structured clean separation between streaming API and TypeScript UI client.",
+        "Focused on straightforward folder browsing and responsive video playback."
+      ],
+      "media": [],
+      "engineering": [
+        {
+          "challenge": "Stream arbitrary local video libraries smoothly with simple folder organization.",
+          "approach": "Split containerized backend streaming service from a lightweight TypeScript frontend.",
+          "tradeoff": "Kept indexing minimal for easy local setup via Compose.",
+          "outcome": "Working reference architecture for media browsing and streaming."
+        }
+      ],
+      "links": [
+        {
+          "label": "GitHub Repo",
+          "url": "https://github.com/Giogia/video-manager",
+          "kind": "repo"
+        }
+      ]
+    },
+    {
+      "id": "3d-room",
+      "slug": "3d-room",
+      "title": "3D Room Reconstruction",
+      "subtitle": "Computer animation and depth-estimation visualization project in Python.",
+      "year": "2019",
+      "role": "Computer Vision & Graphics",
+      "visibility": "public",
+      "tier": "archive",
+      "cvPriority": 9,
+      "featured": false,
+      "triad": "earth-volt",
+      "posterUrl": "https://raw.githubusercontent.com/Giogia/3d_room/master/Poster.jpg",
+      "tags": ["Archive", "Python", "3D Visualization"],
+      "brickIds": ["python", "opencv", "blender", "webgl"],
+      "summary": "Depth-network extrusion and perspective reconstruction turning a single room photo into an interactive 3D model.",
+      "highlights": ["Depth estimation, perspective recovery, and 3D extrusion pipeline (2★ on GitHub)."],
+      "media": [],
+      "engineering": [
+        {
+          "challenge": "Extrude coherent room geometry from monocular image input.",
+          "approach": "Combined pretrained depth estimation with perspective warping and mesh extrusion scripts.",
+          "tradeoff": "Offline Python pipeline suited for visualization experiments rather than real-time web use.",
+          "outcome": "Working reconstruction poster and public codebase."
+        }
+      ],
+      "links": [
+        {
+          "label": "GitHub Repo",
+          "url": "https://github.com/Giogia/3d_room",
           "kind": "repo"
         }
       ]

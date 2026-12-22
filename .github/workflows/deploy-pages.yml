@@ -27,26 +27,33 @@ jobs:
 
       - run: npm ci
 
-      - name: Type-check and build Vite app
-        run: npx tsc --noEmit && npx vite build --outDir _vite_dist
-
       - name: Generate legacy portfolio artifacts
         run: node scripts/generate.mjs
 
-      - name: Assemble _site (legacy / + Vite /design-system)
-        run: |
-          mkdir -p _site/design-system _site/assets _site/data
-          cp index.legacy.html _site/index.html
-          cp styles.css favicon.svg llms.txt resume.md robots.txt _site/
-          cp -r assets/. _site/assets/
-          cp -r vendor _site/vendor
-          cp -r cv _site/cv
-          cp -r dist _site/dist
+      - name: Type-check and build Vite app
+        run: npx tsc --noEmit && npx vite build --outDir _vite_dist
 
+      - name: Assemble _site (Vite / + /design-system + /tiles + legacy /v1)
+        run: |
+          mkdir -p _site/design-system _site/tiles _site/assets _site/v1
+
+          # New Vite editorial portfolio at / (plus static SPA entry points)
+          cp -r _vite_dist/. _site/
           cp _vite_dist/index.html _site/design-system/index.html
-          cp _vite_dist/404.html _site/404.html
-          cp -r _vite_dist/assets/. _site/assets/
-          cp -r _vite_dist/data/. _site/data/
+          cp _vite_dist/index.html _site/tiles/index.html
+          cp favicon.svg llms.txt resume.md robots.txt _site/
+          cp -r assets/. _site/assets/
+          cp -r cv _site/cv
+          cp -r content _site/content
+
+          # Legacy v1 portfolio preserved at /v1/
+          cp index.legacy.html _site/v1/index.html
+          cp styles.css favicon.svg llms.txt resume.md smooth-scroll.js faulty-terminal.js hero-bg.js hero-bg-variants.js _site/v1/
+          cp -r vendor _site/v1/vendor
+          cp -r dist _site/v1/dist
+          cp -r assets _site/v1/assets
+          cp -r cv _site/v1/cv
+          cp -r content _site/v1/content
 
       - uses: actions/upload-pages-artifact@v3
         with:

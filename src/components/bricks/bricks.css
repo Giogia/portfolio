@@ -240,6 +240,10 @@
   background: var(--brick-obsidian-bg);
 }
 
+.tiled-media--transparent {
+  background: transparent;
+}
+
 .tiled-media__canvas {
   display: block;
   width: 100%;

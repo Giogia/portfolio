@@ -1,9 +1,15 @@
+import type { CSSProperties } from 'react';
 import { BrickWord, KineticBrickStage } from '../../components/bricks';
 
 export function DesignSystemHero() {
   return (
     <header className="ds-hero" aria-label="Design system hero">
-      <p className="mono soft">Portfolio · Working identity</p>
+      <p
+        className="mono soft ds-hero-in"
+        style={{ '--ds-in-delay': '0ms' } as CSSProperties}
+      >
+        Portfolio · Working identity
+      </p>
 
       <h1 className="ds-hero-title" data-cursor="difference">
         <BrickWord
@@ -24,13 +30,20 @@ export function DesignSystemHero() {
       </h1>
 
       <div className="ds-hero__split">
-        <p className="ds-lead" data-cursor="lens">
+        <p
+          className="ds-lead ds-hero-in"
+          style={{ '--ds-in-delay': '100ms' } as CSSProperties}
+          data-cursor="lens"
+        >
           Foundations for a designer / product / software engineer portfolio — warm paper,
           near-black ink, wide editorial breath, and deterministic Tech Brick waves that turn motion
           and media into modular tiles.
         </p>
 
-        <div className="ds-hero__stage-wrap">
+        <div
+          className="ds-hero__stage-wrap ds-hero-in"
+          style={{ '--ds-in-delay': '180ms' } as CSSProperties}
+        >
           <KineticBrickStage
             pattern="staircase"
             triad="aws-deployed"

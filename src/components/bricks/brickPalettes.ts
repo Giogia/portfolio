@@ -91,11 +91,11 @@ export const BRICK_TRIADS: Record<BrickTriadId, BrickTriadMeta> = {
     description: '6-color warm industrial palette — espresso, rust copper, burnt orange, moss, mustard & stone.',
     tones: [
       'deep-espresso',
-      'crimson-core',
-      'aws-tangerine',
       'forest-moss',
-      'sun-amber',
       'warm-tan',
+      'crimson-core',
+      'sun-amber',
+      'aws-tangerine',
     ],
   },
   'terminal-shader': {
@@ -117,8 +117,8 @@ export const BRICK_TRIADS: Record<BrickTriadId, BrickTriadMeta> = {
     description: '6-color alloy palette — midnight slate, petrol teal, rust copper, olive, meadow & ochre.',
     tones: [
       'obsidian',
-      'petrol-teal',
       'crimson-core',
+      'petrol-teal',
       'moss-olive',
       'volt-lime',
       'sun-amber',

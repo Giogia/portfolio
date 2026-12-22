@@ -1,9 +1,9 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ThemeProvider } from './context/ThemeContext';
-import { App } from './App';
 import './styles/tokens.css';
 import './styles/base.css';
+import { ThemeProvider } from './context/ThemeContext';
+import { App } from './App';
 
 const rootEl = document.getElementById('root');
 if (!rootEl) {

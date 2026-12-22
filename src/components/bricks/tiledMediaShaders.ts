@@ -1,7 +1,20 @@
 import { BRICK_ICONS, type BrickIconId } from './brickIcons';
 import { KOTO_PALETTE, type BrickTone } from './brickPalettes';
+import {
+  sampleHouse3D,
+  sampleNeuralRaytrace,
+  sampleRagChat,
+  sampleVideoTimeline,
+} from './tiledScenes3d';
 
-export type TiledProceduralScene = 'diagonal-wave' | 'torus-gear' | 'tower-scroll';
+export type TiledProceduralScene =
+  | 'diagonal-wave'
+  | 'torus-gear'
+  | 'tower-scroll'
+  | 'house-3d'
+  | 'neural-raytrace'
+  | 'rag-chat'
+  | 'video-timeline';
 
 export interface TiledBandPalette {
   id: string;
@@ -35,10 +48,10 @@ export const TILED_PALETTES: readonly TiledBandPalette[] = [
     label: 'Cascade (Video 3)',
     bands: [
       band('obsidian', 'node', '·'),
-      band('moss-olive', 'vite', '×'),
-      band('aws-tangerine', 'webgl', '❖'),
+      band('petrol-teal', 'vite', '×'),
       band('cyan-pulse', 'react', '✚'),
       band('electric-violet', 'ai', '✦'),
+      band('aws-tangerine', 'webgl', '❖'),
       band('warm-tan', 'figma', '▪'),
     ],
   },
@@ -64,6 +77,18 @@ export const TILED_PALETTES: readonly TiledBandPalette[] = [
       band('warm-tan', 'typescript', '▪'),
       band('volt-lime', 'vite', '✦'),
       band('sun-amber', 'swift', '●'),
+    ],
+  },
+  {
+    id: 'koto-indigo-amber',
+    label: 'Indigo & Amber',
+    bands: [
+      band('obsidian', 'node', '·'),
+      band('plum-maroon', 'ai', '✦'),
+      band('cobalt-ink', 'typescript', '×'),
+      band('petrol-teal', 'webgl', '❖'),
+      band('bubble-pink', 'figma', '▪'),
+      band('sun-amber', 'python', '●'),
     ],
   },
 ];
@@ -100,6 +125,22 @@ export function sampleProceduralField(
     return Math.min(0.84, Math.max(0.02, shade * 0.82));
   }
 
+  if (scene === 'house-3d') {
+    return sampleHouse3D(nx, ny, t, aspect);
+  }
+
+  if (scene === 'neural-raytrace') {
+    return sampleNeuralRaytrace(nx, ny, t, aspect);
+  }
+
+  if (scene === 'rag-chat') {
+    return sampleRagChat(nx, ny, t);
+  }
+
+  if (scene === 'video-timeline') {
+    return sampleVideoTimeline(nx, ny, t);
+  }
+
   // 'tower-scroll': Hyperboloid cooling-tower silhouette with upward scrolling color bands
   const dx = (nx - 0.5) * 2;
   const profile = 0.24 + 0.62 * Math.pow(ny, 1.45);
@@ -115,7 +156,7 @@ const STAMP_CACHE = new Map<string, HTMLImageElement>();
 /**
  * Rasterizes minimal SVG paths matching our BrickIconId registry into cacheable tintable Image stamps.
  */
-const ICON_SVG_PATHS: Record<BrickIconId, string> = {
+const ICON_SVG_PATHS: Partial<Record<BrickIconId, string>> = {
   react: '<circle cx="12" cy="12" r="2.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" fill="none" stroke="FG" stroke-width="2.2"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)" fill="none" stroke="FG" stroke-width="2.2"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)" fill="none" stroke="FG" stroke-width="2.2"/>',
   typescript: '<rect x="4" y="6" width="16" height="3.2"/><rect x="10.4" y="6" width="3.2" height="13"/>',
   javascript: '<circle cx="8" cy="12" r="3"/><circle cx="16" cy="12" r="3"/>',
@@ -132,13 +173,15 @@ const ICON_SVG_PATHS: Record<BrickIconId, string> = {
   node: '<circle cx="12" cy="7.5" r="2.8"/><circle cx="7.8" cy="15.5" r="2.8"/><circle cx="16.2" cy="15.5" r="2.8"/>',
 };
 
+const FALLBACK_ICON_PATH = '<polygon points="12,3 21,12 12,21 3,12"/>';
+
 export function getBrickStamp(icon: BrickIconId, fg: string): HTMLImageElement | null {
   if (typeof Image === 'undefined' || !BRICK_ICONS[icon]) return null;
   const key = `${icon}:${fg}`;
   const cached = STAMP_CACHE.get(key);
   if (cached) return cached.complete ? cached : null;
 
-  const body = ICON_SVG_PATHS[icon].replaceAll('FG', fg);
+  const body = (ICON_SVG_PATHS[icon] ?? FALLBACK_ICON_PATH).replaceAll('FG', fg);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="${fg}">${body}</svg>`;
   const img = new Image();
   img.src = `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
