@@ -5,7 +5,7 @@
 
 .ds-main.pf-main {
   padding-top: 96px;
-  padding-bottom: 24px;
+  padding-bottom: var(--gutter);
 }
 
 .pf-main .ds-footer {
@@ -312,7 +312,6 @@
 @media (max-width: 900px) {
   .ds-main.pf-main {
     padding-top: 76px;
-    padding-bottom: 8px;
   }
   .pf-hero {
     min-height: calc(100svh - 76px);
@@ -399,9 +398,6 @@
 }
 
 @media (max-width: 720px) {
-  .ds-main.pf-main {
-    padding-bottom: 8px;
-  }
   .pf-main .ds-footer {
     margin-top: 40px;
     padding: 24px 0 0;
@@ -659,5 +655,92 @@
   .pf-trio .pf-stage.pf-stage--open,
   .pf-trio .pf-stage iframe {
     height: var(--pf-stage-open-h);
+  }
+}
+
+.pf-thesis-split {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.pf-thesis-split .device {
+  height: 100%;
+}
+
+.pf-thesis-split .pf-stage,
+.pf-pdf-stage {
+  aspect-ratio: auto;
+  height: clamp(380px, 50vh, 520px);
+}
+
+.pf-pdf-stage {
+  position: relative;
+  width: 100%;
+  background: var(--paper-2);
+  overflow: hidden;
+}
+
+.pf-pdf-track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 12px 10%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.pf-pdf-track::-webkit-scrollbar {
+  display: none;
+}
+
+.pf-pdf-page {
+  flex: 0 0 auto;
+  height: 100%;
+  aspect-ratio: 595 / 842;
+  background: #fff;
+  scroll-snap-align: center;
+  overflow: hidden;
+}
+
+.pf-pdf-page img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.pf-pdf-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.pf-pdf-counter {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pf-pdf-link {
+  height: 32px;
+  padding: 0 10px;
+}
+
+@media (max-width: 900px) {
+  .pf-thesis-split {
+    grid-template-columns: 1fr;
+  }
+  .pf-thesis-split .pf-stage {
+    height: clamp(180px, 50vw, 260px);
+  }
+  .pf-pdf-stage {
+    height: clamp(360px, 60svh, 480px);
   }
 }

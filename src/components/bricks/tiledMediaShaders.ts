@@ -1,7 +1,13 @@
 import { BRICK_ICONS, type BrickIconId } from './brickIcons';
 import { KOTO_PALETTE, type BrickTone } from './brickPalettes';
+import { sampleHouse3D, sampleNeuralRaytrace } from './tiledScenes3d';
 
-export type TiledProceduralScene = 'diagonal-wave' | 'torus-gear' | 'tower-scroll';
+export type TiledProceduralScene =
+  | 'diagonal-wave'
+  | 'torus-gear'
+  | 'tower-scroll'
+  | 'house-3d'
+  | 'neural-raytrace';
 
 export interface TiledBandPalette {
   id: string;
@@ -70,12 +76,12 @@ export const TILED_PALETTES: readonly TiledBandPalette[] = [
     id: 'koto-indigo-amber',
     label: 'Indigo & Amber',
     bands: [
+      band('obsidian', 'node', '·'),
       band('plum-maroon', 'ai', '✦'),
       band('cobalt-ink', 'typescript', '×'),
       band('petrol-teal', 'webgl', '❖'),
-      band('sun-amber', 'python', '●'),
       band('bubble-pink', 'figma', '▪'),
-      band('obsidian', 'node', '·'),
+      band('sun-amber', 'python', '●'),
     ],
   },
 ];
@@ -110,6 +116,14 @@ export function sampleProceduralField(
     const rim = (r - inner) / (outer - inner);
     const shade = 0.5 + 0.5 * Math.cos(angle * 2 - t * 1.2 + rim * 2.4);
     return Math.min(0.84, Math.max(0.02, shade * 0.82));
+  }
+
+  if (scene === 'house-3d') {
+    return sampleHouse3D(nx, ny, t, aspect);
+  }
+
+  if (scene === 'neural-raytrace') {
+    return sampleNeuralRaytrace(nx, ny, t, aspect);
   }
 
   // 'tower-scroll': Hyperboloid cooling-tower silhouette with upward scrolling color bands

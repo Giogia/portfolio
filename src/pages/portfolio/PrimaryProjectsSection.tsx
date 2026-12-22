@@ -13,6 +13,7 @@ import { ProjectBreakdown } from './ProjectBreakdown';
 import { ProjectDemoStage } from './ProjectDemoStage';
 import { ProjectDemoTrio } from './ProjectDemoTrio';
 import { StackBrickCluster } from './StackBrickCluster';
+import { ThesisPdfCarousel } from './ThesisPdfCarousel';
 
 const FRAME_BRAND_LOGOS: Record<
   string,
@@ -45,8 +46,8 @@ const PROJECT_STACK_TONES: Record<string, readonly BrickTone[]> = {
 const VISUAL_PRESETS: Record<string, VisualPreset> = {
   'mia-design-system': { scene: 'diagonal-wave', paletteIndex: 2, tileSize: 22 },
   'fankee-fan-platform': { scene: 'diagonal-wave', paletteIndex: 1, tileSize: 18 },
-  'room-planner-webgl': { scene: 'torus-gear', paletteIndex: 0, tileSize: 14 },
-  'neural-scene-rendering': { scene: 'tower-scroll', paletteIndex: 3, tileSize: 14 },
+  'room-planner-webgl': { scene: 'house-3d', paletteIndex: 0, tileSize: 15 },
+  'neural-scene-rendering': { scene: 'neural-raytrace', paletteIndex: 3, tileSize: 15 },
 };
 
 interface PrimaryProjectsSectionProps {
@@ -111,6 +112,24 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
               </div>
 
               {(() => {
+                if (project.id === 'neural-scene-rendering') {
+                  return (
+                    <div className="pf-thesis-split">
+                      <ProjectDemoStage
+                        project={project}
+                        stackTones={stackTones}
+                        brandLogo={FRAME_BRAND_LOGOS[project.id]}
+                        preset={preset}
+                      />
+                      <ThesisPdfCarousel
+                        pageCount={87}
+                        pdfHref="assets/docs/Giovanni-Tommasi-Thesis.pdf"
+                        logoSrc={politecnicoLogo}
+                        logoAlt="Politecnico di Milano"
+                      />
+                    </div>
+                  );
+                }
                 const liveItems = project.media.filter((m) => Boolean(m.embedUrl));
                 if (liveItems.length > 1) {
                   return (
