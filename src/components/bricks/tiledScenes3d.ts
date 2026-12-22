@@ -187,3 +187,84 @@ export function sampleNeuralRaytrace(nx: number, ny: number, t: number, aspect: 
 
   return clamp01(0.02 + raw * 0.96);
 }
+
+/**
+ * Compact RAG chat animation: alternating user/AI message bubbles with
+ * live token-streaming cursor sweep and subtle retrieval vector pulses.
+ */
+export function sampleRagChat(nx: number, ny: number, t: number): number {
+  const scroll = (t * 0.16) % 1;
+  const rows = 4;
+  const sy = (ny + scroll) % 1;
+  const rowIdx = Math.floor(sy * rows);
+  const ry = (sy * rows) % 1;
+
+  if (ry < 0.2 || ry > 0.82) {
+    // Subtle horizontal retrieval pulse along top divider between bubbles
+    const pulseX = (t * 0.55 + rowIdx * 0.27) % 1;
+    if (Math.abs(ry - 0.1) < 0.05 && Math.abs(nx - pulseX) < 0.08) return 0.54;
+    return 0.04;
+  }
+
+  const isUser = rowIdx % 2 === 0;
+  const startX = isUser ? 0.34 : 0.06;
+  const endX = isUser ? 0.94 : 0.72;
+  if (nx < startX || nx > endX) return 0.04;
+
+  // Token-streaming sweep across the newest AI row
+  if (!isUser && rowIdx === 3) {
+    const stream = startX + ((t * 0.42) % (endX - startX + 0.12));
+    if (nx > stream) return 0.14;
+    if (Math.abs(nx - stream) < 0.065) return 0.96;
+    return 0.44 + Math.sin(nx * 24 - t * 4) * 0.08;
+  }
+
+  return isUser ? 0.74 : 0.38;
+}
+
+/**
+ * Compact video manager animation: folder/clip thumbnails above a 3-track
+ * timeline swept by a glowing vertical playhead.
+ */
+export function sampleVideoTimeline(nx: number, ny: number, t: number): number {
+  const playheadX = (t * 0.22) % 1;
+
+  // Playhead line spanning the timeline tracks
+  if (ny >= 0.42 && ny <= 0.92 && Math.abs(nx - playheadX) < 0.025) {
+    return 0.96;
+  }
+
+  // Top row: 3 miniature folder / video clip thumbnails
+  if (ny >= 0.1 && ny <= 0.34) {
+    for (let i = 0; i < 3; i += 1) {
+      const left = 0.06 + i * 0.31;
+      const right = left + 0.25;
+      if (nx >= left && nx <= right) {
+        const active = Math.floor(playheadX * 3) === i;
+        const tab = ny < 0.16 && nx < left + 0.1;
+        if (active) return tab ? 0.94 : 0.72;
+        return tab ? 0.48 : 0.28 + i * 0.06;
+      }
+    }
+    return 0.04;
+  }
+
+  // Bottom 3 staggered multi-track timeline clips
+  if (ny >= 0.44 && ny <= 0.88) {
+    const trackH = 0.44 / 3;
+    const tr = Math.floor((ny - 0.44) / trackH);
+    const localY = ((ny - 0.44) % trackH) / trackH;
+    if (localY < 0.16 || localY > 0.84) return 0.04;
+
+    const clipOffset = (tr * 0.23 + 0.04) % 0.4;
+    const inA = nx >= clipOffset && nx <= clipOffset + 0.36;
+    const inB = nx >= clipOffset + 0.42 && nx <= clipOffset + 0.74;
+    if (!inA && !inB) return 0.08;
+
+    const lit = Math.abs(nx - playheadX) < 0.12;
+    const base = tr === 0 ? 0.34 : tr === 1 ? 0.48 : 0.62;
+    return clamp01(lit ? base + 0.24 : base);
+  }
+
+  return 0.04;
+}

@@ -1,5 +1,8 @@
+import { useState } from 'react';
 import politecnicoLogo from '../../../assets/logos/Politecnico-2x.png';
 import jiaoTongLogo from '../../../assets/logos/JiaoTong-2x.png';
+import portraitUrl from '../../../assets/portrait.jpg';
+import { TiledMediaCanvas } from '../../components/bricks';
 import type { ProfileDataset } from '../../data/schema';
 
 const EDU_LOGOS: Record<string, { src: string; alt: string; tone: string }> = {
@@ -12,22 +15,53 @@ interface AboutSectionProps {
 }
 
 export function AboutSection({ profile }: AboutSectionProps) {
+  const [revealed, setRevealed] = useState(false);
+
   return (
     <section className="ds-band" id="about" aria-label="About, education, and contact">
       <div className="ds-band-label mono">
         <span>(03) — About &amp; Contact</span>
         <span>{profile?.location ?? 'Milan, IT'}</span>
       </div>
-      <h2 className="ds-display reveal" data-cursor="difference">
-        Built to ship.
-      </h2>
 
-      <div className="pf-about-body">
-        <p className="ds-lead" data-cursor="lens">
+      <div className="pf-about-head">
+        <h2 className="ds-display reveal pf-about-title" data-cursor="difference">
+          Built to ship.
+        </h2>
+        <p className="ds-lead pf-about-lead" data-cursor="lens">
           {profile?.seeking ??
             'Open to UX Engineer, Design Engineer, and Product SWE roles across Europe.'}
         </p>
 
+        <button
+          type="button"
+          className={`pf-about-photo${revealed ? ' is-revealed' : ''}`}
+          aria-pressed={revealed}
+          aria-label={revealed ? 'Show animated tiled portrait' : 'Reveal portrait photo'}
+          onClick={() => setRevealed((r) => !r)}
+          data-cursor="chip"
+        >
+          <img
+            src={portraitUrl}
+            alt="Portrait of Giovanni Tommasi"
+            className="koto-photo-slot"
+            style={{ objectPosition: 'center 20%' }}
+          />
+          <span className="pf-about-photo__tiles" aria-hidden="true">
+            <TiledMediaCanvas
+              imageSrc={portraitUrl}
+              playing={!revealed}
+              paletteIndex={0}
+              tileSize={4}
+              aspectRatio="1 / 1"
+              hoverReveal
+              alt=""
+            />
+          </span>
+        </button>
+      </div>
+
+      <div className="pf-edu-grid">
         {profile?.education.map((edu, idx) => {
           const logo = EDU_LOGOS[edu.school];
           return (

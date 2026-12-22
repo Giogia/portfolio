@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useTheme } from '../context/ThemeContext';
+import { TopNavBar } from '../components/TopNavBar';
 import { DesignSystemHero } from './design-system/DesignSystemHero';
 import { ReactiveCursor } from './design-system/ReactiveCursor';
 import { FoundationsSection } from './design-system/FoundationsSection';
@@ -22,7 +22,6 @@ function getInitialCursor(): boolean {
 }
 
 export function DesignSystemPage() {
-  const { theme, setTheme } = useTheme();
   const [cursorEnabled, setCursorEnabled] = useState<boolean>(getInitialCursor);
 
   useEffect(() => {
@@ -69,52 +68,22 @@ export function DesignSystemPage() {
     <>
       <ReactiveCursor enabled={cursorEnabled} />
 
-      <nav className="glass-bar" role="toolbar" aria-label="Design system controls">
-        <div className="seg" role="group" aria-label="Navigation">
-          <a href={import.meta.env.BASE_URL} data-cursor="chip">
-            Home
-          </a>
-          <Link to="/design-system" aria-current="page" data-cursor="chip">
-            System
-          </Link>
-        </div>
-        <div className="seg" role="group" aria-label="Color theme">
-          <button
-            type="button"
-            aria-pressed={theme === 'light'}
-            onClick={() => setTheme('light')}
-            data-cursor="chip"
-          >
-            Light
-          </button>
-          <button
-            type="button"
-            aria-pressed={theme === 'dark'}
-            onClick={() => setTheme('dark')}
-            data-cursor="chip"
-          >
-            Dark
-          </button>
-        </div>
-        <div className="seg cursor-seg" role="group" aria-label="Custom cursor">
-          <button
-            type="button"
-            aria-pressed={cursorEnabled}
-            onClick={() => setCursorEnabled(true)}
-            data-cursor="chip"
-          >
-            Cursor on
-          </button>
-          <button
-            type="button"
-            aria-pressed={!cursorEnabled}
-            onClick={() => setCursorEnabled(false)}
-            data-cursor="chip"
-          >
-            Cursor off
-          </button>
-        </div>
-      </nav>
+      <TopNavBar
+        ariaLabel="Design system controls"
+        navGroupLabel="Navigation"
+        cursorEnabled={cursorEnabled}
+        onToggleCursor={() => setCursorEnabled((c) => !c)}
+        navItems={
+          <>
+            <a href={import.meta.env.BASE_URL} data-cursor="chip">
+              Home
+            </a>
+            <Link to="/design-system" aria-current="page" data-cursor="chip">
+              System
+            </Link>
+          </>
+        }
+      />
 
       <main className="ds-main">
         <div className="ds-wrap">

@@ -360,7 +360,7 @@
     {
       "id": "video-manager",
       "slug": "video-manager",
-      "title": "Video Manager",
+      "title": "Video Manager (Synthesia)",
       "subtitle": "TypeScript web app designed to stream and organize local video files into folders.",
       "year": "2023",
       "role": "Full-Stack Developer",

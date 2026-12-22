@@ -20,6 +20,7 @@ export interface TiledMediaCanvasProps {
   dissolving?: boolean;
   dissolveDuration?: number;
   onDissolveComplete?: () => void;
+  hoverReveal?: boolean;
   alt: string;
   className?: string;
 }
@@ -47,6 +48,7 @@ export function TiledMediaCanvas({
   dissolving = false,
   dissolveDuration = 1.85,
   onDissolveComplete,
+  hoverReveal = false,
   alt,
   className = '',
 }: TiledMediaCanvasProps) {
@@ -122,7 +124,7 @@ export function TiledMediaCanvas({
     const renderFrame = (now: number) => {
       rafId = 0;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const cell = Math.max(7, tileSize);
+      const cell = Math.max(3, tileSize);
       const cols = Math.max(4, Math.ceil(cssW / cell));
       const rows = Math.max(2, Math.ceil(cssH / cell));
       const bufW = Math.round(cssW * dpr);
@@ -179,6 +181,8 @@ export function TiledMediaCanvas({
       } else if (isDissolving) {
         ctx.clearRect(0, 0, cssW, cssH);
         if (dissolveStartRef.current === null) dissolveStartRef.current = now;
+      } else if (hoverReveal) {
+        ctx.clearRect(0, 0, cssW, cssH);
       }
 
       const t = (now - start) / 1000;
@@ -236,6 +240,17 @@ export function TiledMediaCanvas({
             }
           }
 
+          if (hoverReveal && ptr.active) {
+            const dist = Math.hypot((nx - ptr.x) * aspect, ny - ptr.y);
+            if (dist < 0.22) continue;
+            if (dist < 0.38) {
+              const ring = (dist - 0.22) / 0.16;
+              tileScale = 0.28 + 0.72 * Math.pow(ring, 0.7);
+              ctx.globalAlpha = Math.min(1, ring * 1.25);
+              waveBoost += (1 - ring) * 0.22;
+            }
+          }
+
           let lum = 0;
           if (pixels) {
             const i = (r * cols + c) * 4;
@@ -247,7 +262,7 @@ export function TiledMediaCanvas({
 
           lum += waveBoost;
 
-          if (ptr.active) {
+          if (!hoverReveal && ptr.active) {
             const dist = Math.hypot((nx - ptr.x) * aspect, ny - ptr.y);
             if (dist < 0.28) lum += Math.cos((dist / 0.28) * Math.PI * 0.5) * 0.22;
           }
@@ -269,7 +284,7 @@ export function TiledMediaCanvas({
                 const s = sCell * 0.58;
                 ctx.drawImage(stamp, sx + (sCell - s) * 0.5, sy + (sCell - s) * 0.5, s, s);
               }
-            } else {
+            } else if (cell >= 7) {
               ctx.fillStyle = chosen.fg;
               ctx.fillText(chosen.glyph, x + cell * 0.5, y + cell * 0.53);
             }
@@ -368,11 +383,11 @@ export function TiledMediaCanvas({
         videoEl.src = '';
       }
     };
-  }, [imageSrc, videoSrc, procedural, paletteIndex, tileSize, playing, rowScan, onScanComplete]);
+  }, [imageSrc, videoSrc, procedural, paletteIndex, tileSize, playing, rowScan, onScanComplete, hoverReveal]);
 
   return (
     <div
-      className={`tiled-media ${rowScan || dissolving ? 'tiled-media--transparent' : ''} ${className}`.trim()}
+      className={`tiled-media ${rowScan || dissolving || hoverReveal ? 'tiled-media--transparent' : ''} ${className}`.trim()}
       style={aspectRatio ? { aspectRatio } : undefined}
       onMouseMove={(e) => {
         const rect = e.currentTarget.getBoundingClientRect();

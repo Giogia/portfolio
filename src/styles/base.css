@@ -195,6 +195,136 @@ svg {
   pointer-events: none;
 }
 
+/* Shared Top Navigation Bar (used by PortfolioPage & DesignSystemPage) */
+.pf-nav__left {
+  display: flex;
+  align-items: center;
+  max-width: 0;
+  margin-right: -8px;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition:
+    max-width 360ms var(--ease),
+    margin-right 360ms var(--ease),
+    opacity 240ms var(--ease);
+}
+
+.pf-nav__left.is-visible {
+  max-width: 56px;
+  margin-right: 0;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pf-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 11px;
+  border-radius: 999px;
+  background: var(--tonal-1);
+  color: var(--ink);
+  font-family: var(--f-display);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  transform: translateY(4px) scale(0.92);
+  transition:
+    background var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease),
+    transform 320ms var(--ease),
+    letter-spacing 360ms var(--ease),
+    opacity 240ms var(--ease);
+}
+
+.pf-nav__left.is-visible .pf-nav__brand {
+  transform: translateY(0) scale(1);
+}
+
+.pf-nav__brand:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.pf-nav__anchors a.is-active,
+.pf-nav__anchors a:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 720px) {
+  .glass-bar.pf-nav {
+    width: calc(100vw - 24px);
+    max-width: 460px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .glass-bar.pf-nav .pf-nav__left {
+    flex: 0 1 67px;
+    max-width: none;
+    margin-right: 0;
+    min-width: 0;
+    opacity: 1;
+    overflow: visible;
+    pointer-events: none;
+    justify-content: flex-start;
+  }
+  .glass-bar.pf-nav .pf-nav__left.is-visible {
+    pointer-events: auto;
+  }
+  .glass-bar.pf-nav .pf-nav__brand {
+    opacity: 0;
+    transform: translateY(6px) scale(0.88);
+    letter-spacing: 0.14em;
+    padding: 9.5px 9px;
+    font-size: 12px;
+  }
+  .glass-bar.pf-nav .pf-nav__left.is-visible .pf-nav__brand {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    letter-spacing: -0.04em;
+    pointer-events: auto;
+  }
+  .glass-bar.pf-nav .pf-nav__anchors {
+    flex-wrap: nowrap;
+    margin-inline: auto;
+  }
+  .glass-bar.pf-nav .pf-nav__theme {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+  .glass-bar.pf-nav .seg a,
+  .glass-bar.pf-nav .seg button.seg-icon {
+    padding: 6px 8px;
+  }
+}
+
+@media (max-width: 385px) {
+  .glass-bar.pf-nav .pf-nav__left {
+    display: none;
+  }
+}
+
+@media (max-width: 350px) {
+  .glass-bar.pf-nav .seg a {
+    padding: 6px 6px;
+    font-size: 10px;
+  }
+  .glass-bar.pf-nav .seg button.seg-icon {
+    padding: 6px 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-nav__left,
+  .pf-nav__brand {
+    transition: none !important;
+  }
+}
+
 /* Design System Page Layout */
 .ds-main {
   padding: 128px var(--gutter) 160px;

@@ -1,8 +1,22 @@
 import abbotLogo from '../../../assets/logos/Abbot.png';
-import { BRICK_TRIADS, type BrickTone } from '../../components/bricks';
+import {
+  BRICK_TRIADS,
+  KineticBrickStage,
+  TiledMediaCanvas,
+  type BrickTone,
+  type TiledProceduralScene,
+} from '../../components/bricks';
 import type { ProfileDataset, ProjectEntry } from '../../data/schema';
 import { AboutSection } from './AboutSection';
 import { StackBrickCluster } from './StackBrickCluster';
+
+const ARCHIVE_VISUALS: Record<
+  string,
+  { scene: TiledProceduralScene; paletteIndex: number; tileSize: number }
+> = {
+  'rag-chatbot-eloquent-ai': { scene: 'rag-chat', paletteIndex: 3, tileSize: 10 },
+  'video-manager': { scene: 'video-timeline', paletteIndex: 0, tileSize: 10 },
+};
 
 const PROOF_LOGO_TILES: Record<string, { src: string; alt: string; tone: string }> = {
   'abbot-avi-2018': { src: abbotLogo, alt: 'Abbot — AVI 2018', tone: 'petrol-teal' },
@@ -28,6 +42,14 @@ export function SupportingProofSection({
   return (
     <>
       <section className="ds-band" id="proof" aria-label="Supporting proof and archive">
+        <div className="pf-proof-wave">
+          <KineticBrickStage
+            pattern="harmonic-bar"
+            triad="aws-deployed"
+            unitPx={22}
+            intervalMs={1400}
+          />
+        </div>
         <div className="ds-band-label mono">
           <span>(02) — Supporting Proof</span>
           <span>Competitions · Publications · Open Source</span>
@@ -98,23 +120,35 @@ export function SupportingProofSection({
             </div>
             <div className="work-list">
               {archive.map((item) => (
-                <div key={item.id} className="work-row reveal" data-cursor="row">
-                  <span className="work-row__year mono soft">{item.year}</span>
-                  <div style={{ display: 'grid', gap: 10, minWidth: 0 }}>
+                <div key={item.id} className="work-row pf-archive-row reveal" data-cursor="row">
+                  <span className="work-row__year mono soft pf-archive-row__year">
+                    {item.year}
+                  </span>
+                  <div className="pf-archive-row__body">
                     <span className="title">{item.title}</span>
                     <span className="ds-prose">{item.subtitle}</span>
-                    {item.posterUrl && (
-                      <div className="pf-archive-thumb">
+                  </div>
+                  {(ARCHIVE_VISUALS[item.id] || item.posterUrl) && (
+                    <div className="pf-archive-thumb pf-archive-row__thumb">
+                      {ARCHIVE_VISUALS[item.id] ? (
+                        <TiledMediaCanvas
+                          procedural={ARCHIVE_VISUALS[item.id].scene}
+                          paletteIndex={ARCHIVE_VISUALS[item.id].paletteIndex}
+                          tileSize={ARCHIVE_VISUALS[item.id].tileSize}
+                          aspectRatio="16 / 10"
+                          alt={`${item.title} animated Tech Brick preview`}
+                        />
+                      ) : (
                         <img
                           src={item.posterUrl}
                           alt={`${item.title} reconstruction poster`}
                           className="koto-photo-slot"
                           loading="lazy"
                         />
-                      </div>
-                    )}
-                  </div>
-                  <div className="pf-row-actions">
+                      )}
+                    </div>
+                  )}
+                  <div className="pf-row-actions pf-archive-row__actions">
                     {item.links.map((link) => (
                       <a
                         key={link.url}
