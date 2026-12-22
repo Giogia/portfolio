@@ -17,6 +17,9 @@ export interface TiledMediaCanvasProps {
   aspectRatio?: string;
   rowScan?: boolean;
   onScanComplete?: () => void;
+  dissolving?: boolean;
+  dissolveDuration?: number;
+  onDissolveComplete?: () => void;
   alt: string;
   className?: string;
 }
@@ -41,11 +44,43 @@ export function TiledMediaCanvas({
   aspectRatio = '16 / 9',
   rowScan = false,
   onScanComplete,
+  dissolving = false,
+  dissolveDuration = 1.85,
+  onDissolveComplete,
   alt,
   className = '',
 }: TiledMediaCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const pointerRef = useRef({ x: 0.5, y: 0.5, active: false });
+  const dissolvingRef = useRef(dissolving);
+  const dissolveDurationRef = useRef(dissolveDuration);
+  const dissolveStartRef = useRef<number | null>(null);
+  const dissolveDoneRef = useRef(false);
+  const onDissolveCompleteRef = useRef(onDissolveComplete);
+
+  useEffect(() => {
+    dissolveDurationRef.current = dissolveDuration;
+  }, [dissolveDuration]);
+
+  useEffect(() => {
+    onDissolveCompleteRef.current = onDissolveComplete;
+  }, [onDissolveComplete]);
+
+  useEffect(() => {
+    dissolvingRef.current = dissolving;
+    if (dissolving) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        dissolveDoneRef.current = true;
+        onDissolveCompleteRef.current?.();
+        return;
+      }
+      dissolveStartRef.current = performance.now();
+      dissolveDoneRef.current = false;
+    } else {
+      dissolveStartRef.current = null;
+      dissolveDoneRef.current = false;
+    }
+  }, [dissolving]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -88,14 +123,16 @@ export function TiledMediaCanvas({
       rafId = 0;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const cell = Math.max(7, tileSize);
-      const cols = Math.max(4, Math.round(cssW / cell));
-      const rows = Math.max(2, Math.round(cssH / cell));
-      const drawW = cols * cell;
-      const drawH = rows * cell;
+      const cols = Math.max(4, Math.ceil(cssW / cell));
+      const rows = Math.max(2, Math.ceil(cssH / cell));
+      const bufW = Math.round(cssW * dpr);
+      const bufH = Math.round(cssH * dpr);
+      const offsetX = (cssW - cols * cell) * 0.5;
+      const offsetY = (cssH - rows * cell) * 0.5;
 
-      if (canvas.width !== drawW * dpr || canvas.height !== drawH * dpr) {
-        canvas.width = drawW * dpr;
-        canvas.height = drawH * dpr;
+      if (canvas.width !== bufW || canvas.height !== bufH) {
+        canvas.width = bufW;
+        canvas.height = bufH;
         cachedPixels = null;
       }
 
@@ -130,21 +167,32 @@ export function TiledMediaCanvas({
         pixels = cachedPixels;
       }
 
+      const isDissolving = dissolvingRef.current && !rowScan;
       if (rowScan) {
-        ctx.clearRect(0, 0, drawW, drawH);
+        ctx.clearRect(0, 0, cssW, cssH);
         if (imageSrc && !pixels) {
           ctx.restore();
           scheduleNext();
           return;
         }
         if (scanStart === null) scanStart = now;
+      } else if (isDissolving) {
+        ctx.clearRect(0, 0, cssW, cssH);
+        if (dissolveStartRef.current === null) dissolveStartRef.current = now;
       }
 
       const t = (now - start) / 1000;
       const scanT = scanStart !== null ? (now - scanStart) / 1000 : 0;
       const bandWidth = 0.36;
       const totalDur = 2.05;
-      const aspect = cols / rows;
+      const fadeDur = 0.34;
+      const dissolveDur = 1.85;
+      const dissolveT =
+        isDissolving && dissolveStartRef.current !== null
+          ? ((now - dissolveStartRef.current) / 1000) *
+            (dissolveDur / Math.max(0.25, dissolveDurationRef.current))
+          : 0;
+      const aspect = cssW / cssH;
       const bandCount = palette.bands.length;
       const ptr = pointerRef.current;
       const seed = paletteIndex * 11 + 3;
@@ -155,14 +203,15 @@ export function TiledMediaCanvas({
 
       for (let r = 0; r < rows; r += 1) {
         const ny = (r + 0.5) / rows;
-        const rowStart = rowScan ? hash2(r + seed, 1.3) * 0.68 : 0;
-        const rowDur = rowScan ? 0.44 + hash2(r + seed, 4.7) * 0.32 : 0;
-        const sweepDir = rowScan && hash2(r + seed, 2.9) <= 0.32 ? -1 : 1;
+        const rowStart = rowScan || isDissolving ? hash2(r + seed, 1.3) * 0.68 : 0;
+        const rowDur = rowScan || isDissolving ? 0.44 + hash2(r + seed, 4.7) * 0.32 : 0;
+        const sweepDir = (rowScan || isDissolving) && hash2(r + seed, 2.9) <= 0.32 ? -1 : 1;
 
         for (let c = 0; c < cols; c += 1) {
           const nx = (c + 0.5) / cols;
           let tileScale = 1;
           let waveBoost = 0;
+          ctx.globalAlpha = 1;
 
           if (rowScan) {
             const sweepPos = sweepDir === 1 ? nx : 1 - nx;
@@ -174,6 +223,17 @@ export function TiledMediaCanvas({
             tileScale = 0.32 + 0.68 * Math.pow(env, 0.65);
             waveBoost = env * 0.16;
             ctx.globalAlpha = Math.min(1, env * 1.45);
+          } else if (isDissolving) {
+            const sweepPos = sweepDir === 1 ? nx : 1 - nx;
+            const wobble =
+              Math.sin(nx * 6.2 + r * 2.15) * 0.08 + hash2(r + seed, c + 0.5) * 0.16;
+            const progress = (dissolveT - (rowStart + sweepPos * rowDur + wobble)) / fadeDur;
+            if (progress >= 1) continue;
+            if (progress > 0) {
+              const remain = 1 - progress;
+              tileScale = 0.25 + 0.75 * Math.pow(remain, 0.7);
+              ctx.globalAlpha = Math.min(1, remain * 1.25);
+            }
           }
 
           let lum = 0;
@@ -194,8 +254,8 @@ export function TiledMediaCanvas({
 
           const dithered = Math.min(0.999, Math.max(0, lum + BAYER_2X2[r % 2][c % 2]));
           const chosen = palette.bands[Math.min(bandCount - 1, Math.floor(dithered * bandCount))];
-          const x = c * cell;
-          const y = r * cell;
+          const x = offsetX + c * cell;
+          const y = offsetY + r * cell;
           const sCell = cell * tileScale;
           const sx = x + (cell - sCell) * 0.5;
           const sy = y + (cell - sCell) * 0.5;
@@ -218,6 +278,13 @@ export function TiledMediaCanvas({
       }
 
       ctx.globalAlpha = 1;
+      if (isDissolving && dissolveT > dissolveDur && !dissolveDoneRef.current) {
+        dissolveDoneRef.current = true;
+        ctx.clearRect(0, 0, cssW, cssH);
+        ctx.restore();
+        if (!cancelled) onDissolveCompleteRef.current?.();
+        return;
+      }
       ctx.restore();
       if (rowScan && scanT > totalDur) {
         if (!cancelled) onScanComplete?.();
@@ -231,6 +298,7 @@ export function TiledMediaCanvas({
     const ro =
       typeof ResizeObserver !== 'undefined'
         ? new ResizeObserver(() => {
+            if (dissolvingRef.current) return;
             measure();
             if (!rafId) renderFrame(performance.now());
           })
@@ -304,8 +372,8 @@ export function TiledMediaCanvas({
 
   return (
     <div
-      className={`tiled-media ${rowScan ? 'tiled-media--transparent' : ''} ${className}`.trim()}
-      style={{ aspectRatio }}
+      className={`tiled-media ${rowScan || dissolving ? 'tiled-media--transparent' : ''} ${className}`.trim()}
+      style={aspectRatio ? { aspectRatio } : undefined}
       onMouseMove={(e) => {
         const rect = e.currentTarget.getBoundingClientRect();
         pointerRef.current = {

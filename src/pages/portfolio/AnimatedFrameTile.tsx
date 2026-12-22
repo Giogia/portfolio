@@ -5,6 +5,7 @@ interface AnimatedFrameTileProps {
   logoSrc: string;
   logoAlt: string;
   logoTone: string;
+  darkLogo?: boolean;
   icons: readonly BrickIconId[];
   iconTones: readonly string[];
   intervalMs?: number;
@@ -21,6 +22,7 @@ export function AnimatedFrameTile({
   logoSrc,
   logoAlt,
   logoTone,
+  darkLogo = false,
   icons,
   iconTones,
   intervalMs = 2600,
@@ -59,7 +61,11 @@ export function AnimatedFrameTile({
       <span className="tech-brick__stage">
         <span key={step} className={`tech-brick__layer ${enterClass}`.trim()}>
           {isLogo ? (
-            <img src={logoSrc} alt={logoAlt} className="pf-frame-tile__logo" />
+            <img
+              src={logoSrc}
+              alt={logoAlt}
+              className={`pf-frame-tile__logo${darkLogo ? ' pf-frame-tile__logo--dark' : ''}`}
+            />
           ) : (
             BRICK_ICONS[iconId].render()
           )}

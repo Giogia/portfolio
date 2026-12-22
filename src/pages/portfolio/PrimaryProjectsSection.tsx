@@ -5,17 +5,20 @@ import politecnicoLogo from '../../../assets/logos/Politecnico-2x.png';
 import jiaoTongLogo from '../../../assets/logos/JiaoTong-2x.png';
 import {
   BRICK_TRIADS,
-  TechBrick,
-  TiledMediaCanvas,
   type BrickTone,
   type TiledProceduralScene,
 } from '../../components/bricks';
 import type { ProjectEntry } from '../../data/schema';
 import { ProjectBreakdown } from './ProjectBreakdown';
-import { AnimatedFrameTile } from './AnimatedFrameTile';
+import { ProjectDemoStage } from './ProjectDemoStage';
+import { ProjectDemoTrio } from './ProjectDemoTrio';
+import { StackBrickCluster } from './StackBrickCluster';
 
-const FRAME_BRAND_LOGOS: Record<string, { src: string; alt: string; tone: string }> = {
-  'mia-design-system': { src: miaLogo, alt: 'Mia-Platform', tone: 'cobalt-ink' },
+const FRAME_BRAND_LOGOS: Record<
+  string,
+  { src: string; alt: string; tone: string; darkLogo?: boolean }
+> = {
+  'mia-design-system': { src: miaLogo, alt: 'Mia-Platform', tone: 'aws-tangerine', darkLogo: true },
   'fankee-fan-platform': { src: fankeeLogo, alt: 'Fankee', tone: 'obsidian' },
 };
 
@@ -51,12 +54,7 @@ interface PrimaryProjectsSectionProps {
 }
 
 export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps) {
-  const [liveIds, setLiveIds] = useState<Record<string, boolean>>({});
-  const [errorIds, setErrorIds] = useState<Record<string, boolean>>({});
   const [openBreakdowns, setOpenBreakdowns] = useState<Record<string, boolean>>({});
-
-  const toggleLive = (id: string) =>
-    setLiveIds((prev) => ({ ...prev, [id]: !prev[id] }));
 
   const toggleBreakdown = (id: string) =>
     setOpenBreakdowns((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -66,10 +64,6 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
       <div className="pf-projects">
         {projects.map((project, idx) => {
           const stackTones = PROJECT_STACK_TONES[project.id] ?? BRICK_TRIADS[project.triad].tones;
-          const primaryMedia = project.media[0];
-          const embedUrl = primaryMedia?.embedUrl;
-          const isLive = Boolean(liveIds[project.id]);
-          const hasError = Boolean(errorIds[project.id]);
           const isOpen = Boolean(openBreakdowns[project.id]);
           const preset = VISUAL_PRESETS[project.id] ?? {
             scene: 'diagonal-wave' as const,
@@ -98,21 +92,12 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
                   </p>
                 </div>
 
-                <div className="tile-cluster" aria-label="Project stack">
-                  {project.brickIds.map((brickId, i) => (
-                    <TechBrick
-                      key={brickId}
-                      icon={brickId}
-                      tone={stackTones[i % stackTones.length]}
-                      size="sm"
-                      animateIcon
-                      cycleIcons={project.brickIds}
-                      cycleIndex={i}
-                      cycleIntervalMs={2400 + idx * 300 + i * 380}
-                      decorative
-                    />
-                  ))}
-                  {(PROJECT_LOGO_TILES[project.id] ?? []).map((logo) => (
+                <StackBrickCluster
+                  icons={project.brickIds}
+                  tones={stackTones}
+                  intervalMs={2700 + idx * 320}
+                  ariaLabel="Project stack"
+                  trailing={(PROJECT_LOGO_TILES[project.id] ?? []).map((logo) => (
                     <span
                       key={logo.alt}
                       className="tech-brick tech-brick--sm pf-brand-tile"
@@ -122,82 +107,30 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
                       <img src={logo.src} alt={logo.alt} className="pf-brand-tile__img" />
                     </span>
                   ))}
-                </div>
+                />
               </div>
 
-              <div className="device" data-cursor="surface">
-                <div className="device-chrome pf-device-chrome">
-                  <div className="pf-device-chrome__left">
-                    {FRAME_BRAND_LOGOS[project.id] ? (
-                      <AnimatedFrameTile
-                        logoSrc={FRAME_BRAND_LOGOS[project.id].src}
-                        logoAlt={FRAME_BRAND_LOGOS[project.id].alt}
-                        logoTone={FRAME_BRAND_LOGOS[project.id].tone}
-                        icons={project.brickIds}
-                        iconTones={stackTones}
-                        intervalMs={2600}
-                      />
-                    ) : (
-                      <TechBrick
-                        icon={project.brickIds[0]}
-                        tone={stackTones[0]}
-                        size="sm"
-                        animateIcon
-                        cycleIcons={project.brickIds}
-                        cycleIndex={0}
-                        cycleIntervalMs={2600}
-                        decorative
-                      />
-                    )}
-                    <span className="url">
-                      {primaryMedia?.url ?? project.links[0]?.url ?? project.slug}
-                    </span>
-                  </div>
-                  {embedUrl && (
-                    <button
-                      type="button"
-                      className={isLive ? 'btn btn--sm' : 'btn ghost btn--sm'}
-                      aria-pressed={isLive}
-                      onClick={() => toggleLive(project.id)}
-                      data-cursor="action"
-                      data-magnetic
-                    >
-                      {isLive ? 'Show visual' : 'Launch live demo'}
-                    </button>
-                  )}
-                </div>
-
-                <div className="pf-stage">
-                  {embedUrl && isLive ? (
-                    hasError ? (
-                      <div className="embed-fallback">
-                        <span className="mono">Embed blocked</span>
-                        <span>Open the live surface in a new tab if framing is restricted.</span>
-                        <a href={embedUrl} target="_blank" rel="noreferrer">
-                          Open {project.title} ↗
-                        </a>
-                      </div>
-                    ) : (
-                      <iframe
-                        title={primaryMedia?.title ?? project.title}
-                        src={embedUrl}
-                        loading="lazy"
-                        referrerPolicy="no-referrer-when-downgrade"
-                        onError={() => setErrorIds((prev) => ({ ...prev, [project.id]: true }))}
-                      />
-                    )
-                  ) : (
-                    <TiledMediaCanvas
-                      procedural={preset.scene}
-                      paletteIndex={preset.paletteIndex}
-                      tileSize={preset.tileSize}
-                      aspectRatio="16 / 9"
-                      className="pf-stage__canvas"
-                      alt={`${project.title} animated Tech Brick preview`}
+              {(() => {
+                const liveItems = project.media.filter((m) => Boolean(m.embedUrl));
+                if (liveItems.length > 1) {
+                  return (
+                    <ProjectDemoTrio
+                      project={project}
+                      items={liveItems}
+                      stackTones={stackTones}
+                      brandLogo={FRAME_BRAND_LOGOS[project.id]}
                     />
-                  )}
-                </div>
-              </div>
+                  );
+                }
+                return (
+                  <ProjectDemoStage
+                    project={project}
+                    stackTones={stackTones}
+                    brandLogo={FRAME_BRAND_LOGOS[project.id]}
+                    preset={preset}
+                  />
+                );
+              })()}
 
               <div className="pf-project__foot">
                 <div style={{ display: 'grid', gap: 20, minWidth: 0 }}>

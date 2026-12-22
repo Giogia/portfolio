@@ -7,7 +7,7 @@
       "title": "Fankee — Web & Mobile",
       "subtitle": "Unified public fan-engagement product spanning responsive web libraries, audio playback, and mobile surfaces.",
       "year": "2024 — Present",
-      "role": "Product & Frontend Engineer",
+      "role": "Product Engineer (Full Stack)",
       "visibility": "nda-safe-public",
       "tier": "primary",
       "ndaNote": "Publicly visible web & mobile functionality and generic engineering ownership only. No internal product decisions, private metrics, or proprietary infrastructure are disclosed.",
@@ -29,12 +29,30 @@
       "media": [
         {
           "type": "live-iframe",
-          "title": "Fankee public library preview",
-          "caption": "Click-to-activate viewport of the public Spaces track browsing surface.",
+          "title": "Fankee public library",
+          "caption": "Public Spaces track browsing surface.",
           "embedUrl": "https://fankee.com/library?trackId=0dbd1dd4-d08f-4b97-98b8-3dc0f2d03070&search=Spaces",
-          "url": "https://fankee.com/library",
+          "url": "fankee.com/library",
           "clickToActivate": true,
-          "aspectRatio": "16 / 10"
+          "aspectRatio": "9 / 15"
+        },
+        {
+          "type": "live-iframe",
+          "title": "Hugel on Fankee",
+          "caption": "Public artist experience on Fankee.",
+          "embedUrl": "https://hugel.fankee.com",
+          "url": "hugel.fankee.com",
+          "clickToActivate": true,
+          "aspectRatio": "9 / 15"
+        },
+        {
+          "type": "live-iframe",
+          "title": "David Guetta on Fankee",
+          "caption": "Public artist experience on Fankee.",
+          "embedUrl": "https://davidguetta.fankee.com",
+          "url": "davidguetta.fankee.com",
+          "clickToActivate": true,
+          "aspectRatio": "9 / 15"
         }
       ],
       "engineering": [
@@ -52,9 +70,14 @@
           "kind": "live"
         },
         {
-          "label": "Public Library",
-          "url": "https://fankee.com/library",
-          "kind": "live"
+          "label": "App Store",
+          "url": "https://apps.apple.com/app/fankee/id6814910294",
+          "kind": "app-store"
+        },
+        {
+          "label": "Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.fankee.app",
+          "kind": "app-store"
         }
       ]
     },
@@ -110,15 +133,69 @@
       ]
     },
     {
+      "id": "neural-scene-rendering",
+      "slug": "neural-scene-rendering",
+      "title": "Neural Scene Rendering (MSc Thesis)",
+      "subtitle": "Multi-camera 3D scene reconstruction and novel-view synthesis completed between Politecnico di Milano and SJTU.",
+      "year": "2020",
+      "role": "MSc Researcher · Politecnico × SJTU",
+      "visibility": "public",
+      "tier": "primary",
+      "cvPriority": 3,
+      "featured": true,
+      "triad": "terminal-shader",
+      "tags": ["MSc Thesis", "AI / ML", "Computer Vision", "Raytracing"],
+      "brickIds": ["python", "pytorch", "webgl", "ai"],
+      "summary": "Master's thesis exploring novel-view synthesis from synchronized multi-depth-camera captures. Combines variational autoencoders with volumetric raytracing to reconstruct unseen 3D viewpoints.",
+      "highlights": [
+        "Built end-to-end synthetic dataset and camera calibration pipeline using Python and Blender.",
+        "Trained latent-space view-synthesis models in PyTorch evaluated across multi-angle sequences.",
+        "Published full thesis PDF and open-source training/rendering pipeline."
+      ],
+      "stat": {
+        "value": "109/110",
+        "label": "MSc thesis final grade"
+      },
+      "media": [
+        {
+          "type": "pixel-art",
+          "title": "Volumetric view-synthesis study",
+          "caption": "Procedural tiled visual placeholder — thesis reel/figures ready for Phase 2 hydration.",
+          "motif": "spectrum",
+          "aspectRatio": "16 / 10"
+        }
+      ],
+      "engineering": [
+        {
+          "challenge": "Synthesize geometrically consistent views from sparse depth-camera positions under single-GPU memory limits.",
+          "approach": "Paired a compact latent encoder with differentiable volumetric ray marching and scheduled learning-rate experiments.",
+          "tradeoff": "Lower training resolution enabled rapid iteration and ablation testing at the cost of fine surface sharpness.",
+          "outcome": "Documented failure modes, evaluation setup, open-source code, and full thesis PDF."
+        }
+      ],
+      "links": [
+        {
+          "label": "GitHub Repo",
+          "url": "https://github.com/Giogia/Neural-Scene-Rendering",
+          "kind": "repo"
+        },
+        {
+          "label": "Thesis PDF",
+          "url": "assets/docs/Giovanni-Tommasi-Thesis.pdf",
+          "kind": "paper"
+        }
+      ]
+    },
+    {
       "id": "room-planner-webgl",
       "slug": "room-planner-webgl",
       "title": "Room Planner (WebGL 2.0)",
       "subtitle": "Interactive 3D spatial editor built on a custom browser graphics engine with object picking and camera controls.",
       "year": "2019",
-      "role": "Graphics & Frontend Engineer",
+      "role": "Computer Graphics Project · Politecnico di Milano",
       "visibility": "public",
       "tier": "primary",
-      "cvPriority": 3,
+      "cvPriority": 4,
       "featured": true,
       "triad": "signal-systems",
       "tags": ["WebGL 2.0", "Live Demo", "Interactive 3D", "Graphics Engine"],
@@ -166,91 +243,37 @@
       ]
     },
     {
-      "id": "neural-scene-rendering",
-      "slug": "neural-scene-rendering",
-      "title": "Neural Scene Rendering (MSc Thesis)",
-      "subtitle": "Multi-camera 3D scene reconstruction and novel-view synthesis completed between Politecnico di Milano and SJTU.",
-      "year": "2020",
-      "role": "MSc Researcher · Politecnico × SJTU",
-      "visibility": "public",
-      "tier": "primary",
-      "cvPriority": 4,
-      "featured": true,
-      "triad": "terminal-shader",
-      "tags": ["MSc Thesis", "AI / ML", "Computer Vision", "Raytracing"],
-      "brickIds": ["python", "pytorch", "webgl", "ai"],
-      "summary": "Master's thesis exploring novel-view synthesis from synchronized multi-depth-camera captures. Combines variational autoencoders with volumetric raytracing to reconstruct unseen 3D viewpoints.",
-      "highlights": [
-        "Built end-to-end synthetic dataset and camera calibration pipeline using Python and Blender.",
-        "Trained latent-space view-synthesis models in PyTorch evaluated across multi-angle sequences.",
-        "Published full thesis PDF and open-source training/rendering pipeline."
-      ],
-      "stat": {
-        "value": "109/110",
-        "label": "MSc thesis final grade"
-      },
-      "media": [
-        {
-          "type": "pixel-art",
-          "title": "Volumetric view-synthesis study",
-          "caption": "Procedural tiled visual placeholder — thesis reel/figures ready for Phase 2 hydration.",
-          "motif": "spectrum",
-          "aspectRatio": "16 / 10"
-        }
-      ],
-      "engineering": [
-        {
-          "challenge": "Synthesize geometrically consistent views from sparse depth-camera positions under single-GPU memory limits.",
-          "approach": "Paired a compact latent encoder with differentiable volumetric ray marching and scheduled learning-rate experiments.",
-          "tradeoff": "Lower training resolution enabled rapid iteration and ablation testing at the cost of fine surface sharpness.",
-          "outcome": "Documented failure modes, evaluation setup, open-source code, and full thesis PDF."
-        }
-      ],
-      "links": [
-        {
-          "label": "GitHub Repo",
-          "url": "https://github.com/Giogia/Neural-Scene-Rendering",
-          "kind": "repo"
-        },
-        {
-          "label": "Thesis PDF",
-          "url": "assets/docs/Giovanni-Tommasi-Thesis.pdf",
-          "kind": "paper"
-        }
-      ]
-    },
-    {
-      "id": "video-manager",
-      "slug": "video-manager",
-      "title": "Video Manager",
-      "subtitle": "TypeScript web app designed to stream and organize local video files into folders.",
-      "year": "2023",
-      "role": "Full-Stack Developer",
+      "id": "hash-code-2022",
+      "slug": "hash-code-2022",
+      "title": "Google Hash Code 2022",
+      "subtitle": "Ranked 99th worldwide (peak 26th during the live qualification round) with team Gophing Around.",
+      "year": "2022",
+      "role": "Algorithm Engineer · Team Gophing Around",
       "visibility": "public",
       "tier": "secondary",
       "cvPriority": 5,
       "featured": false,
-      "triad": "aws-deployed",
-      "tags": ["Media App", "TypeScript", "Streaming UI"],
-      "brickIds": ["typescript", "react", "node", "css"],
-      "summary": "Sample full-stack application (`video-manager-api` + `video-manager-ui` + Docker Compose) for organizing video libraries into folders and streaming playback in the browser.",
+      "triad": "signal-systems",
+      "tags": ["Competition", "Algorithms"],
+      "brickIds": ["python", "node"],
+      "summary": "Global team programming competition solution scoring 3,360,259 points under strict time constraints.",
       "highlights": [
-        "Structured clean separation between streaming API and TypeScript UI client.",
-        "Focused on straightforward folder browsing and responsive video playback."
+        "99th worldwide final ranking (peak 26th live).",
+        "Score: 3,360,259 points."
       ],
       "media": [],
       "engineering": [
         {
-          "challenge": "Stream arbitrary local video libraries smoothly with simple folder organization.",
-          "approach": "Split containerized backend streaming service from a lightweight TypeScript frontend.",
-          "tradeoff": "Kept indexing minimal for easy local setup via Compose.",
-          "outcome": "Working reference architecture for media browsing and streaming."
+          "challenge": "Optimize NP-hard scheduling heuristics across large test inputs within a 4-hour live round.",
+          "approach": "Iterated fast greedy baselines and local search scoring tuned per input distribution.",
+          "tradeoff": "Traded theoretical optimality for predictable runtime and rapid experimentation.",
+          "outcome": "Top-100 global finish."
         }
       ],
       "links": [
         {
           "label": "GitHub Repo",
-          "url": "https://github.com/Giogia/video-manager",
+          "url": "https://github.com/Gophing-Around/qualification-round-2022",
           "kind": "repo"
         }
       ]
@@ -297,42 +320,6 @@
       ]
     },
     {
-      "id": "hash-code-2022",
-      "slug": "hash-code-2022",
-      "title": "Google Hash Code 2022",
-      "subtitle": "Ranked 99th worldwide (peak 26th during the live qualification round) with team Gophing Around.",
-      "year": "2022",
-      "role": "Algorithm Engineer · Team Gophing Around",
-      "visibility": "public",
-      "tier": "secondary",
-      "cvPriority": 7,
-      "featured": false,
-      "triad": "signal-systems",
-      "tags": ["Competition", "Algorithms"],
-      "brickIds": ["python", "node"],
-      "summary": "Global team programming competition solution scoring 3,360,259 points under strict time constraints.",
-      "highlights": [
-        "99th worldwide final ranking (peak 26th live).",
-        "Score: 3,360,259 points."
-      ],
-      "media": [],
-      "engineering": [
-        {
-          "challenge": "Optimize NP-hard scheduling heuristics across large test inputs within a 4-hour live round.",
-          "approach": "Iterated fast greedy baselines and local search scoring tuned per input distribution.",
-          "tradeoff": "Traded theoretical optimality for predictable runtime and rapid experimentation.",
-          "outcome": "Top-100 global finish."
-        }
-      ],
-      "links": [
-        {
-          "label": "GitHub Repo",
-          "url": "https://github.com/Gophing-Around/qualification-round-2022",
-          "kind": "repo"
-        }
-      ]
-    },
-    {
       "id": "rag-chatbot-eloquent-ai",
       "slug": "rag-chatbot-eloquent-ai",
       "title": "RAG Chatbot (Eloquent AI)",
@@ -341,7 +328,7 @@
       "role": "Full-Stack Developer",
       "visibility": "public",
       "tier": "archive",
-      "cvPriority": 8,
+      "cvPriority": 7,
       "featured": false,
       "triad": "terminal-shader",
       "tags": ["Archive", "TypeScript", "Applied AI"],
@@ -366,6 +353,42 @@
         {
           "label": "GitHub Repo",
           "url": "https://github.com/Giogia/Rag-Chatbot-Eloquent-AI",
+          "kind": "repo"
+        }
+      ]
+    },
+    {
+      "id": "video-manager",
+      "slug": "video-manager",
+      "title": "Video Manager",
+      "subtitle": "TypeScript web app designed to stream and organize local video files into folders.",
+      "year": "2023",
+      "role": "Full-Stack Developer",
+      "visibility": "public",
+      "tier": "archive",
+      "cvPriority": 8,
+      "featured": false,
+      "triad": "aws-deployed",
+      "tags": ["Media App", "TypeScript", "Streaming UI"],
+      "brickIds": ["typescript", "react", "node", "css"],
+      "summary": "Sample full-stack application (`video-manager-api` + `video-manager-ui` + Docker Compose) for organizing video libraries into folders and streaming playback in the browser.",
+      "highlights": [
+        "Structured clean separation between streaming API and TypeScript UI client.",
+        "Focused on straightforward folder browsing and responsive video playback."
+      ],
+      "media": [],
+      "engineering": [
+        {
+          "challenge": "Stream arbitrary local video libraries smoothly with simple folder organization.",
+          "approach": "Split containerized backend streaming service from a lightweight TypeScript frontend.",
+          "tradeoff": "Kept indexing minimal for easy local setup via Compose.",
+          "outcome": "Working reference architecture for media browsing and streaming."
+        }
+      ],
+      "links": [
+        {
+          "label": "GitHub Repo",
+          "url": "https://github.com/Giogia/video-manager",
           "kind": "repo"
         }
       ]

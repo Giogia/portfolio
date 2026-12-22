@@ -60,57 +60,6 @@ export function AboutSection({ profile }: AboutSectionProps) {
             </div>
           );
         })}
-
-        <div className="cta-row">
-          <a
-            className="btn interactive-pulse"
-            href={`mailto:${profile?.contact.email ?? 'giovannitommasi95@gmail.com'}`}
-            data-cursor="action"
-            data-magnetic
-          >
-            Get in touch
-          </a>
-          <a
-            className="btn ghost interactive-pulse"
-            href="cv/Giovanni-Tommasi-CV.pdf"
-            target="_blank"
-            rel="noreferrer"
-            data-cursor="action"
-            data-magnetic
-          >
-            CV PDF ↗
-          </a>
-          <a
-            className="btn ghost interactive-pulse"
-            href="cv/Giovanni-Tommasi-CV.html"
-            target="_blank"
-            rel="noreferrer"
-            data-cursor="action"
-            data-magnetic
-          >
-            CV HTML ↗
-          </a>
-          <a
-            className="btn ghost interactive-pulse"
-            href={profile?.contact.github ?? 'https://github.com/Giogia'}
-            target="_blank"
-            rel="noreferrer"
-            data-cursor="action"
-            data-magnetic
-          >
-            GitHub ↗
-          </a>
-          <a
-            className="btn ghost interactive-pulse"
-            href={profile?.contact.linkedin ?? 'https://www.linkedin.com/in/giovanni-tommasi/'}
-            target="_blank"
-            rel="noreferrer"
-            data-cursor="action"
-            data-magnetic
-          >
-            LinkedIn ↗
-          </a>
-        </div>
       </div>
     </section>
   );

@@ -1,7 +1,8 @@
 import abbotLogo from '../../../assets/logos/Abbot.png';
-import { BRICK_TRIADS, TechBrick, type BrickTone } from '../../components/bricks';
+import { BRICK_TRIADS, type BrickTone } from '../../components/bricks';
 import type { ProfileDataset, ProjectEntry } from '../../data/schema';
 import { AboutSection } from './AboutSection';
+import { StackBrickCluster } from './StackBrickCluster';
 
 const PROOF_LOGO_TILES: Record<string, { src: string; alt: string; tone: string }> = {
   'abbot-avi-2018': { src: abbotLogo, alt: 'Abbot — AVI 2018', tone: 'petrol-teal' },
@@ -29,14 +30,14 @@ export function SupportingProofSection({
       <section className="ds-band" id="proof" aria-label="Supporting proof and archive">
         <div className="ds-band-label mono">
           <span>(02) — Supporting Proof</span>
-          <span>Media · Publications · Competitions</span>
+          <span>Competitions · Publications · Open Source</span>
         </div>
         <h2 className="ds-display reveal" data-cursor="difference">
           Research &amp; shipped proof.
         </h2>
 
         <div className="work-list" style={{ marginTop: 32 }}>
-          {secondary.map((item) => {
+          {secondary.map((item, idx) => {
             const stackTones = PROOF_STACK_TONES[item.id] ?? BRICK_TRIADS[item.triad].tones;
             return (
               <div key={item.id} className="work-row reveal" data-cursor="row">
@@ -62,34 +63,27 @@ export function SupportingProofSection({
                 </div>
                 <div className="work-row__meta">
                   <span className="mono soft">{item.tags[0] ?? item.role}</span>
-                  <span className="tile-cluster" aria-hidden="true">
-                    {PROOF_LOGO_TILES[item.id] && (
-                      <span
-                        className="tech-brick tech-brick--sm pf-brand-tile"
-                        style={{ background: `var(--brick-${PROOF_LOGO_TILES[item.id].tone}-bg)` }}
-                        title={PROOF_LOGO_TILES[item.id].alt}
-                      >
-                        <img
-                          src={PROOF_LOGO_TILES[item.id].src}
-                          alt={PROOF_LOGO_TILES[item.id].alt}
-                          className="pf-brand-tile__img pf-brand-tile__img--opaque"
-                        />
-                      </span>
-                    )}
-                    {item.brickIds.slice(0, 3).map((id, i) => (
-                      <TechBrick
-                        key={id}
-                        icon={id}
-                        tone={stackTones[i % stackTones.length]}
-                        size="sm"
-                        animateIcon
-                        cycleIcons={item.brickIds}
-                        cycleIndex={i}
-                        cycleIntervalMs={2600 + i * 420}
-                        decorative
-                      />
-                    ))}
-                  </span>
+                  <StackBrickCluster
+                    icons={item.brickIds}
+                    tones={stackTones}
+                    maxCount={3}
+                    intervalMs={2900 + idx * 340}
+                    leading={
+                      PROOF_LOGO_TILES[item.id] && (
+                        <span
+                          className="tech-brick tech-brick--sm pf-brand-tile"
+                          style={{ background: `var(--brick-${PROOF_LOGO_TILES[item.id].tone}-bg)` }}
+                          title={PROOF_LOGO_TILES[item.id].alt}
+                        >
+                          <img
+                            src={PROOF_LOGO_TILES[item.id].src}
+                            alt={PROOF_LOGO_TILES[item.id].alt}
+                            className="pf-brand-tile__img pf-brand-tile__img--opaque"
+                          />
+                        </span>
+                      )
+                    }
+                  />
                 </div>
               </div>
             );

@@ -17,8 +17,7 @@ const HERO_PALETTES: readonly (readonly BrickTone[])[] = [
 ];
 
 const STAIRCASE_ICONS: readonly BrickIconId[] = [
-  'react', 'figma', 'webgl', 'typescript', 'python', 'swift',
-  'vite', 'threejs', 'node', 'ai', 'css', 'javascript',
+  'react', 'python', 'swift', 'threejs', 'node', 'ai', 'css', 'javascript',
 ];
 
 const MICRO_ICONS: readonly BrickIconId[] = ['typescript', 'webgl', 'figma', 'vite'];
@@ -38,6 +37,8 @@ export function HeroPortraitStage() {
   const [waveTick, setWaveTick] = useState(3);
   const [scanKey, setScanKey] = useState(0);
   const [scanning, setScanning] = useState(false);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const inViewRef = useRef(true);
   const scanTimerRef = useRef<number | null>(null);
   const scanningRef = useRef(false);
 
@@ -55,7 +56,7 @@ export function HeroPortraitStage() {
   }, []);
 
   const triggerScan = useCallback(() => {
-    if (reducedMotion || scanningRef.current) return;
+    if (reducedMotion || scanningRef.current || !inViewRef.current) return;
     scanningRef.current = true;
     setScanKey((k) => k + 1);
     setScanning(true);
@@ -64,10 +65,27 @@ export function HeroPortraitStage() {
 
   useEffect(() => {
     if (reducedMotion) return;
-    const waveId = window.setInterval(() => setWaveTick((t) => t + 1), 780);
+    const node = stageRef.current;
+    const io =
+      node && typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            (entries) => {
+              const visible = entries.some((e) => e.isIntersecting);
+              inViewRef.current = visible;
+              if (!visible && scanningRef.current) stopScan();
+            },
+            { rootMargin: '80px' }
+          )
+        : null;
+    if (node && io) io.observe(node);
+
+    const waveId = window.setInterval(() => {
+      if (inViewRef.current) setWaveTick((t) => t + 1);
+    }, 780);
     const firstScanId = window.setTimeout(triggerScan, 1400);
     const scanLoopId = window.setInterval(triggerScan, 6200);
     return () => {
+      io?.disconnect();
       window.clearInterval(waveId);
       window.clearTimeout(firstScanId);
       window.clearInterval(scanLoopId);
@@ -90,6 +108,7 @@ export function HeroPortraitStage() {
 
   return (
     <div
+      ref={stageRef}
       className="pf-portrait-stage"
       onMouseEnter={triggerScan}
       onClick={triggerScan}
@@ -107,8 +126,8 @@ export function HeroPortraitStage() {
           : idx === anchorIdx || (phase >= slot.revealAt && phase < 7);
         const tone = tones[(idx + cycleNum) % tones.length];
         const iconId = isMicro
-          ? MICRO_ICONS[(cycleNum + idx) % MICRO_ICONS.length]
-          : STAIRCASE_ICONS[(cycleNum * 3 + idx) % STAIRCASE_ICONS.length];
+          ? MICRO_ICONS[(cycleNum + (idx - 4)) % MICRO_ICONS.length]
+          : STAIRCASE_ICONS[(cycleNum * 2 + idx) % STAIRCASE_ICONS.length];
 
         const style: CSSProperties = {
           width: `calc(var(--hero-unit) * ${slot.span})`,
