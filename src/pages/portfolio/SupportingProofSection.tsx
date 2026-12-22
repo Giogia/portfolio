@@ -14,8 +14,8 @@ const ARCHIVE_VISUALS: Record<
   string,
   { scene: TiledProceduralScene; paletteIndex: number; tileSize: number }
 > = {
-  'rag-chatbot-eloquent-ai': { scene: 'rag-chat', paletteIndex: 3, tileSize: 10 },
-  'video-manager': { scene: 'video-timeline', paletteIndex: 0, tileSize: 10 },
+  'rag-chatbot-eloquent-ai': { scene: 'rag-chat', paletteIndex: 0, tileSize: 12 },
+  'video-manager': { scene: 'video-timeline', paletteIndex: 3, tileSize: 12 },
 };
 
 const PROOF_LOGO_TILES: Record<string, { src: string; alt: string; tone: string }> = {

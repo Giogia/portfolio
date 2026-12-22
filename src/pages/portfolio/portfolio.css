@@ -428,7 +428,33 @@
   background: var(--paper-2);
   padding: clamp(24px, 3.5vw, 36px);
   display: grid;
+  gap: 32px;
+}
+
+.pf-breakdown__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.pf-breakdown__tile {
+  display: flex;
+  align-items: center;
   gap: 20px;
+  min-width: 0;
+}
+
+.pf-breakdown__tile-name {
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.pf-breakdown__label {
+  color: var(--ink);
 }
 
 .pf-breakdown__list {
@@ -443,7 +469,7 @@
 .pf-breakdown__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-  gap: 16px 28px;
+  gap: 24px 32px;
 }
 
 .pf-proof-links {

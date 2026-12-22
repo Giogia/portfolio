@@ -193,7 +193,13 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
                 )}
               </div>
 
-              {isOpen && <ProjectBreakdown project={project} />}
+              {isOpen && (
+                <ProjectBreakdown
+                  project={project}
+                  tones={stackTones}
+                  onClose={() => toggleBreakdown(project.id)}
+                />
+              )}
             </article>
           );
         })}
