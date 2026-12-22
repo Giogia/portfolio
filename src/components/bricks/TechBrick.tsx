@@ -1,7 +1,8 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { BRICK_ICONS, type BrickCategory, type BrickIconId } from './brickIcons';
 import type { BrickTone } from './brickPalettes';
 import { BrickIconStage } from './BrickIconStage';
+import { useIsActiveInView } from '../../hooks/useIsActiveInView';
 import './bricks.css';
 
 export type TechBrickSize = 'sm' | 'md' | 'lg' | 'xl' | 'inline';
@@ -49,6 +50,13 @@ export function TechBrick({
 }: TechBrickProps) {
   const [internalIndex, setInternalIndex] = useState(0);
   const [hovered, setHovered] = useState(false);
+  const brickRef = useRef<HTMLElement | null>(null);
+  const onCycleChangeRef = useRef(onCycleChange);
+  const isActive = useIsActiveInView(brickRef);
+
+  useEffect(() => {
+    onCycleChangeRef.current = onCycleChange;
+  }, [onCycleChange]);
 
   const hasCycle = Boolean(cycleIcons && cycleIcons.length > 0);
   const count = cycleIcons?.length ?? 1;
@@ -63,16 +71,16 @@ export function TechBrick({
 
   const advanceCycle = () => {
     if (!hasCycle) return;
-    setInternalIndex((prev) => {
-      const next = prev + 1;
-      const nextIdx = ((cycleIndex ?? 0) + next) % count;
-      onCycleChange?.(cycleIcons![nextIdx], nextIdx);
-      return next;
-    });
+    setInternalIndex((prev) => prev + 1);
   };
 
   useEffect(() => {
-    if (!hasCycle || !cycleIntervalMs || cycleIntervalMs <= 0 || hovered) return;
+    if (!hasCycle || internalIndex === 0) return;
+    onCycleChangeRef.current?.(activeIcon, effectiveIndex);
+  }, [hasCycle, internalIndex, activeIcon, effectiveIndex]);
+
+  useEffect(() => {
+    if (!isActive || !hasCycle || !cycleIntervalMs || cycleIntervalMs <= 0 || hovered) return;
     if (
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -82,7 +90,7 @@ export function TechBrick({
     const id = window.setInterval(advanceCycle, cycleIntervalMs);
     return () => window.clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hasCycle, cycleIntervalMs, hovered, cycleIndex]);
+  }, [isActive, hasCycle, cycleIntervalMs, hovered, cycleIndex]);
 
   const brickStyle: CSSProperties = {
     background: `var(--brick-${colorSlot}-bg)`,
@@ -122,6 +130,9 @@ export function TechBrick({
   if (isButton) {
     return (
       <button
+        ref={(el) => {
+          brickRef.current = el;
+        }}
         type="button"
         className={classes}
         style={brickStyle}
@@ -146,6 +157,9 @@ export function TechBrick({
 
   return (
     <span
+      ref={(el) => {
+        brickRef.current = el;
+      }}
       className={classes}
       style={brickStyle}
       role={decorative ? undefined : 'img'}

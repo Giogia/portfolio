@@ -123,10 +123,9 @@ export function BrickWord({
       triggered = true;
       startId = window.setTimeout(() => startPass(mode), startDelayMs);
       if (repeatMs > 0) {
-        loopId = window.setInterval(
-          () => startPass(mode === 'typewriter' ? 'wave' : mode),
-          repeatMs
-        );
+        loopId = window.setInterval(() => {
+          if (!document.hidden) startPass(mode === 'typewriter' ? 'wave' : mode);
+        }, repeatMs);
       }
     };
 

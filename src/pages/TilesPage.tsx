@@ -92,11 +92,6 @@ export function TilesPage() {
   const activeGroupLabel =
     BRICK_GROUPS.find((g) => g.id === activeItem.group)?.label ?? activeItem.group;
 
-  const stepBy = (delta: number) => {
-    const nextIdx = (activeIdx + delta + activeList.length) % activeList.length;
-    setSelectedId(activeList[nextIdx].id);
-  };
-
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
@@ -105,15 +100,17 @@ export function TilesPage() {
         setSelectedId(null);
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        stepBy(1);
+        const nextIdx = (activeIdx + 1) % activeList.length;
+        setSelectedId(activeList[nextIdx].id);
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        stepBy(-1);
+        const nextIdx = (activeIdx - 1 + activeList.length) % activeList.length;
+        setSelectedId(activeList[nextIdx].id);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  });
+  }, [activeIdx, activeList]);
 
   useEffect(() => {
     if (selectedId === null) return;
@@ -219,7 +216,10 @@ export function TilesPage() {
                 size="xl"
                 label={`${activeItem.label} (${activeItem.category})`}
                 animateIcon
-                onClick={() => stepBy(1)}
+                onClick={() => {
+                  const nextIdx = (activeIdx + 1) % activeList.length;
+                  setSelectedId(activeList[nextIdx].id);
+                }}
               />
 
               <div key={activeItem.id} className="tiles-spotlight__body tiles-spotlight__body--enter">

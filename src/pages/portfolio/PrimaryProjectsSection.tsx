@@ -113,7 +113,7 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
                         style={{ background: `var(--brick-${logo.tone}-bg)` }}
                         aria-hidden="true"
                       >
-                        <img src={logo.src} alt="" className="pf-brand-tile__img" />
+                        <img src={logo.src} alt="" className="pf-brand-tile__img" loading="lazy" decoding="async" />
                       </span>
                     </a>
                   ))}
@@ -134,7 +134,7 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
                       <ThesisPdfCarousel
                         className="reveal reveal-d1"
                         pageCount={87}
-                        pdfHref="assets/docs/Giovanni-Tommasi-Thesis.pdf"
+                        pdfHref={`${import.meta.env.BASE_URL}assets/docs/Giovanni-Tommasi-Thesis.pdf`}
                         logoSrc={politecnicoLogo}
                         logoAlt="Politecnico di Milano"
                         logoHref="#about"

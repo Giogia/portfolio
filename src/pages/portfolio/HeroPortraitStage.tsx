@@ -164,6 +164,8 @@ export function HeroPortraitStage() {
                   alt="Portrait of Giovanni Tommasi"
                   className="koto-photo-slot"
                   style={{ objectPosition: 'center 20%' }}
+                  fetchPriority="high"
+                  decoding="async"
                 />
                 {scanning && !reducedMotion && visible && (
                   <div key={scanKey} className="pf-portrait-scan" aria-hidden="true">

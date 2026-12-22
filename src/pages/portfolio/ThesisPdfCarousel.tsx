@@ -89,7 +89,7 @@ export function ThesisPdfCarousel({
                   style={{ background: 'var(--brick-cobalt-ink-bg)' }}
                   aria-hidden="true"
                 >
-                  <img src={logoSrc} alt="" className="pf-brand-tile__img" />
+                  <img src={logoSrc} alt="" className="pf-brand-tile__img" loading="lazy" decoding="async" />
                 </span>
               </a>
             ) : (
@@ -98,7 +98,7 @@ export function ThesisPdfCarousel({
                 style={{ background: 'var(--brick-cobalt-ink-bg)' }}
                 title={logoAlt}
               >
-                <img src={logoSrc} alt={logoAlt} className="pf-brand-tile__img" />
+                <img src={logoSrc} alt={logoAlt} className="pf-brand-tile__img" loading="lazy" decoding="async" />
               </span>
             ))}
           <span className="url">Giovanni-Tommasi-Thesis.pdf</span>

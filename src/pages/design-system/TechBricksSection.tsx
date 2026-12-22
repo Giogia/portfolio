@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   BRICK_ANIMATIONS,
   BRICK_ICON_LIST,
@@ -10,6 +10,7 @@ import {
   type BrickTriadId,
   type KineticWavePattern,
 } from '../../components/bricks';
+import { useIsActiveInView } from '../../hooks/useIsActiveInView';
 import { MorphAndMediaDemo } from './MorphAndMediaDemo';
 
 const WAVE_PATTERNS: { id: KineticWavePattern; label: string }[] = [
@@ -23,6 +24,8 @@ export function TechBricksSection() {
   const [pattern, setPattern] = useState<KineticWavePattern>('conveyor-4x3');
   const [playing, setPlaying] = useState(true);
   const [step, setStep] = useState(0);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const isActive = useIsActiveInView(sectionRef);
 
   const activeTones = BRICK_TRIADS[triad].tones;
   const colorList = (
@@ -35,14 +38,14 @@ export function TechBricksSection() {
   const next = () => setStep((s) => (s + 1) % count);
 
   useEffect(() => {
-    if (!playing || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!isActive || !playing || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const id = window.setInterval(next, 1750);
     return () => window.clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [playing]);
+  }, [isActive, playing]);
 
   return (
-    <section className="ds-band" id="tech-bricks">
+    <section ref={sectionRef} className="ds-band" id="tech-bricks">
       <div className="ds-band-label mono">
         <span>(09) — Tech Bricks</span>
         <span>Waves · Type · Media</span>

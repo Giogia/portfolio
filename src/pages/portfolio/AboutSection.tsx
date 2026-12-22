@@ -47,6 +47,8 @@ export function AboutSection({ profile }: AboutSectionProps) {
             alt="Portrait of Giovanni Tommasi"
             className="koto-photo-slot"
             style={{ objectPosition: 'center 20%' }}
+            loading="lazy"
+            decoding="async"
           />
           <span className="pf-about-photo__tiles" aria-hidden="true">
             <TiledMediaCanvas
@@ -85,7 +87,7 @@ export function AboutSection({ profile }: AboutSectionProps) {
                       style={{ background: `var(--brick-${logo.tone}-bg)` }}
                       title={logo.alt}
                     >
-                      <img src={logo.src} alt={logo.alt} className="pf-brand-tile__img" />
+                      <img src={logo.src} alt={logo.alt} className="pf-brand-tile__img" loading="lazy" decoding="async" />
                     </span>
                   )}
                   {edu.school}

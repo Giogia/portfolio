@@ -81,7 +81,7 @@ export function PortfolioHero({ profile, titleRef }: PortfolioHeroProps) {
             </a>
             <a
               className="btn ghost interactive-pulse"
-              href="cv/Giovanni-Tommasi-CV.pdf"
+              href={`${import.meta.env.BASE_URL}cv/Giovanni-Tommasi-CV.pdf`}
               target="_blank"
               rel="noreferrer"
               data-cursor="action"

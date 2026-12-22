@@ -116,7 +116,7 @@ export function ProjectDemoStage({
             {primaryMedia?.url ?? project.links[0]?.url ?? project.slug}
           </span>
         </div>
-        {embedUrl && stage === 'live' && (
+        {embedUrl && stage !== 'idle' && (
           <button
             type="button"
             className="btn ghost btn--sm pf-chrome-reset"

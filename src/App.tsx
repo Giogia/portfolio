@@ -2,8 +2,8 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { TopNavBar } from './components/TopNavBar';
 import { ReactiveCursor } from './pages/design-system/ReactiveCursor';
-import { PortfolioPage, type PortfolioSectionId } from './pages/PortfolioPage';
 import './pages/design-system/design-system.css';
+import { PortfolioPage, type PortfolioSectionId } from './pages/PortfolioPage';
 
 const DesignSystemPage = lazy(() =>
   import('./pages/DesignSystemPage').then((m) => ({ default: m.DesignSystemPage }))
