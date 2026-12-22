@@ -118,6 +118,38 @@
       ]
     },
     {
+      "id": "reactnative",
+      "label": "React Native",
+      "category": "mobile",
+      "defaultTone": "petrol-teal",
+      "group": "frontend",
+      "url": "https://reactnative.dev",
+      "featured": true,
+      "description": "Built cross-platform native iOS and Android UI flows, responsive media playback ergonomics, and mobile prototypes.",
+      "usedIn": [
+        {
+          "label": "All GitHub Repos",
+          "url": "https://github.com/Giogia?tab=repositories&q=&type=&language=&sort=stargazers"
+        }
+      ]
+    },
+    {
+      "id": "expo",
+      "label": "Expo",
+      "category": "mobile",
+      "defaultTone": "obsidian",
+      "group": "frontend",
+      "url": "https://expo.dev",
+      "featured": true,
+      "description": "Used for managed React Native builds, native device APIs, and rapid iOS and Android iteration workflows.",
+      "usedIn": [
+        {
+          "label": "All GitHub Repos",
+          "url": "https://github.com/Giogia?tab=repositories&q=&type=&language=&sort=stargazers"
+        }
+      ]
+    },
+    {
       "id": "nextjs",
       "label": "Next.js",
       "category": "frontend",
@@ -476,6 +508,26 @@
       ]
     },
     {
+      "id": "github",
+      "label": "GitHub",
+      "category": "systems",
+      "defaultTone": "obsidian",
+      "group": "cloud",
+      "url": "https://github.com",
+      "featured": true,
+      "description": "Managed open-source repositories, CI/CD workflows with GitHub Actions, sprint tracking in GitHub Projects, and GitHub Pages deploys.",
+      "usedIn": [
+        {
+          "label": "All GitHub Repos",
+          "url": "https://github.com/Giogia?tab=repositories&q=&type=&language=&sort=stargazers"
+        },
+        {
+          "label": "Mia DS Repo",
+          "url": "https://github.com/mia-platform/design-system"
+        }
+      ]
+    },
+    {
       "id": "gitlab",
       "label": "GitLab",
       "category": "systems",
@@ -556,6 +608,26 @@
         {
           "label": "Portfolio Repo",
           "url": "https://github.com/Giogia/portfolio"
+        }
+      ]
+    },
+    {
+      "id": "antigravity",
+      "label": "Antigravity",
+      "category": "ai",
+      "defaultTone": "cobalt-ink",
+      "group": "ai",
+      "url": "https://antigravity.google",
+      "featured": true,
+      "description": "AI-first agentic development platform used across personal projects, rapid prototyping, and building this portfolio.",
+      "usedIn": [
+        {
+          "label": "Portfolio Repo",
+          "url": "https://github.com/Giogia/portfolio"
+        },
+        {
+          "label": "All GitHub Repos",
+          "url": "https://github.com/Giogia?tab=repositories&q=&type=&language=&sort=stargazers"
         }
       ]
     },
@@ -649,13 +721,13 @@
     },
     {
       "id": "ai",
-      "label": "MCP / AI",
+      "label": "MCP",
       "category": "ai",
       "defaultTone": "deep-espresso",
       "group": "ai",
       "url": "https://modelcontextprotocol.io",
       "featured": true,
-      "description": "Structured MCP tool design and retrieval-augmented workflows powering modern AI-ready portfolio and app features.",
+      "description": "Structured Model Context Protocol (MCP) tool design and agent-ready workflows powering modern AI apps and this portfolio.",
       "usedIn": [
         {
           "label": "RAG Chatbot Repo",

@@ -62,6 +62,8 @@ export function AboutSection({ profile }: AboutSectionProps) {
         </button>
       </div>
 
+      <ToolsSection />
+
       <div className="pf-edu-grid">
         {profile?.education.map((edu, idx) => {
           const logo = EDU_LOGOS[edu.school];
@@ -96,8 +98,6 @@ export function AboutSection({ profile }: AboutSectionProps) {
           );
         })}
       </div>
-
-      <ToolsSection />
     </section>
   );
 }

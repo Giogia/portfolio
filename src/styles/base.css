@@ -181,6 +181,7 @@ svg {
   width: 13px;
   height: 13px;
   display: block;
+  flex-shrink: 0;
 }
 
 .seg button[aria-pressed='true'],
@@ -250,8 +251,14 @@ svg {
 }
 
 .pf-nav__anchors a.is-active,
-.pf-nav__anchors a:hover {
+.pf-nav__anchors a:not([aria-current='page']):hover {
   color: var(--ink);
+}
+
+.pf-nav__anchors a[aria-current='page'],
+.pf-nav__anchors a[aria-current='page']:hover {
+  background: var(--ink);
+  color: var(--paper);
 }
 
 @media (max-width: 720px) {
@@ -260,27 +267,31 @@ svg {
     max-width: 460px;
     flex-wrap: nowrap;
     justify-content: space-between;
-    gap: 6px;
+    gap: 5px;
+    padding: 5px;
   }
   .glass-bar.pf-nav .pf-nav__left {
-    flex: 0 1 67px;
-    max-width: none;
-    margin-right: 0;
+    flex: 0 0 auto;
+    max-width: 0;
+    margin-right: -5px;
     min-width: 0;
-    opacity: 1;
-    overflow: visible;
+    opacity: 0;
+    overflow: hidden;
     pointer-events: none;
     justify-content: flex-start;
   }
   .glass-bar.pf-nav .pf-nav__left.is-visible {
+    max-width: 42px;
+    margin-right: 0;
+    opacity: 1;
     pointer-events: auto;
   }
   .glass-bar.pf-nav .pf-nav__brand {
     opacity: 0;
     transform: translateY(6px) scale(0.88);
     letter-spacing: 0.14em;
-    padding: 9.5px 9px;
-    font-size: 12px;
+    padding: 8px 8px;
+    font-size: 11px;
   }
   .glass-bar.pf-nav .pf-nav__left.is-visible .pf-nav__brand {
     opacity: 1;
@@ -302,15 +313,42 @@ svg {
   }
 }
 
-@media (max-width: 430px) {
-  .glass-bar.pf-nav .pf-nav__left {
-    display: none;
+@media (max-width: 520px) {
+  .glass-bar.pf-nav .pf-nav__theme {
+    transition: gap 320ms var(--ease);
+  }
+  .glass-bar.pf-nav .pf-nav__theme button.seg-icon {
+    max-width: 36px;
+    overflow: hidden;
+    padding: 6px 7px;
+    transition:
+      max-width 320ms var(--ease),
+      padding 320ms var(--ease),
+      opacity 200ms var(--ease),
+      background var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease);
+  }
+  .glass-bar.pf-nav.pf-nav--brand-compact .pf-nav__theme {
+    gap: 0;
+  }
+  .glass-bar.pf-nav.pf-nav--brand-compact .pf-nav__theme button[aria-pressed='true'] {
+    max-width: 0;
+    padding-inline: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .glass-bar.pf-nav.pf-nav--brand-compact .pf-nav__theme button[aria-pressed='false'] {
+    color: var(--ink);
+  }
+  .glass-bar.pf-nav .seg a {
+    padding: 6px 6.5px;
+    font-size: 10.5px;
   }
 }
 
 @media (max-width: 350px) {
   .glass-bar.pf-nav .seg a {
-    padding: 6px 6px;
+    padding: 6px 5px;
     font-size: 10px;
   }
   .glass-bar.pf-nav .seg button.seg-icon {
@@ -320,7 +358,9 @@ svg {
 
 @media (prefers-reduced-motion: reduce) {
   .pf-nav__left,
-  .pf-nav__brand {
+  .pf-nav__brand,
+  .glass-bar.pf-nav .pf-nav__theme,
+  .glass-bar.pf-nav .pf-nav__theme button.seg-icon {
     transition: none !important;
   }
 }

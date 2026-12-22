@@ -81,9 +81,6 @@ function AppShell() {
     </>
   ) : (
     <>
-      <Link to="/" data-cursor="chip">
-        Home
-      </Link>
       <Link
         to="/design-system"
         aria-current={pathname === '/design-system' ? 'page' : undefined}
@@ -107,7 +104,9 @@ function AppShell() {
       <TopNavBar
         ariaLabel={isHome ? 'Portfolio navigation' : 'Site navigation'}
         navGroupLabel={isHome ? 'Sections' : 'Navigation'}
-        showBrand={isHome && showBrand}
+        showBrand={isHome ? showBrand : true}
+        brandTo={isHome ? undefined : '/'}
+        compactThemeOnBrand={isHome}
         cursorEnabled={cursorEnabled}
         onToggleCursor={() => setCursorEnabled((c) => !c)}
         navItems={navItems}

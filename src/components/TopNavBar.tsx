@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 
 interface TopNavBarProps {
@@ -8,6 +9,8 @@ interface TopNavBarProps {
   cursorEnabled: boolean;
   onToggleCursor: () => void;
   showBrand?: boolean;
+  brandTo?: string;
+  compactThemeOnBrand?: boolean;
 }
 
 export function TopNavBar({
@@ -17,27 +20,46 @@ export function TopNavBar({
   cursorEnabled,
   onToggleCursor,
   showBrand = false,
+  brandTo,
+  compactThemeOnBrand = false,
 }: TopNavBarProps) {
   const { theme, setTheme } = useTheme();
 
   return (
-    <nav className="glass-bar pf-nav" role="toolbar" aria-label={ariaLabel}>
+    <nav
+      className={`glass-bar pf-nav${compactThemeOnBrand && showBrand ? ' pf-nav--brand-compact' : ''}`}
+      role="toolbar"
+      aria-label={ariaLabel}
+    >
       <div className={`pf-nav__left${showBrand ? ' is-visible' : ''}`}>
-        <a
-          href="#top"
-          className="pf-nav__brand"
-          aria-label="Giovanni Tommasi — back to top"
-          tabIndex={showBrand ? 0 : -1}
-          aria-hidden={!showBrand}
-          onClick={(e) => {
-            e.preventDefault();
-            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
-          }}
-          data-cursor="chip"
-        >
-          GT
-        </a>
+        {brandTo ? (
+          <Link
+            to={brandTo}
+            className="pf-nav__brand"
+            aria-label="Giovanni Tommasi — Home"
+            tabIndex={showBrand ? 0 : -1}
+            aria-hidden={!showBrand}
+            data-cursor="chip"
+          >
+            GT
+          </Link>
+        ) : (
+          <a
+            href="#top"
+            className="pf-nav__brand"
+            aria-label="Giovanni Tommasi — back to top"
+            tabIndex={showBrand ? 0 : -1}
+            aria-hidden={!showBrand}
+            onClick={(e) => {
+              e.preventDefault();
+              const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+            }}
+            data-cursor="chip"
+          >
+            GT
+          </a>
+        )}
       </div>
 
       <div className="seg pf-nav__anchors" role="group" aria-label={navGroupLabel}>

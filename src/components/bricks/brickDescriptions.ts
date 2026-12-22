@@ -16,6 +16,10 @@ export const BRICK_DESCRIPTIONS: Record<BrickIconId, string> = {
   // Front-end
   react:
     'Core UI library for the Mia-Platform open-source design system, RAG Chatbot, Video Manager, and this portfolio.',
+  reactnative:
+    'Built cross-platform native iOS and Android UI flows, responsive media playback ergonomics, and mobile prototypes.',
+  expo:
+    'Used for managed React Native builds, native device APIs, and rapid iOS and Android iteration workflows.',
   nextjs:
     'Used for full-stack TypeScript web apps and prototypes including the RAG Chatbot challenge.',
   redux:
@@ -60,6 +64,8 @@ export const BRICK_DESCRIPTIONS: Record<BrickIconId, string> = {
     'Deployed and operated composable microservice architectures on the Mia-Platform digital integration hub.',
   vercel:
     'Live deployment host for the RAG Chatbot (Eloquent AI) prototype and preview environments.',
+  github:
+    'Managed open-source repositories, CI/CD workflows with GitHub Actions, sprint tracking in GitHub Projects, and GitHub Pages deploys.',
   gitlab:
     'CI/CD pipelines, code reviews, and release automation across Mia-Platform product repositories.',
   playwright:
@@ -72,6 +78,8 @@ export const BRICK_DESCRIPTIONS: Record<BrickIconId, string> = {
     'AI workflow and coding assistant used across rapid prototyping and applied AI projects like RAG Chatbot.',
   codex:
     'AI coding agent integrated into iterative engineering workflows, refactoring, and prototype exploration.',
+  antigravity:
+    'AI-first agentic development platform used across personal projects, rapid prototyping, and building this portfolio.',
   pytorch:
     'Trained variational autoencoders and volumetric raytracing models for the Neural Scene Rendering MSc thesis.',
   tensorflow:
@@ -83,7 +91,7 @@ export const BRICK_DESCRIPTIONS: Record<BrickIconId, string> = {
   pandas:
     'Dataset preprocessing, experiment tracking, and analysis notebooks across academic ML projects.',
   ai:
-    'Structured MCP tool design and retrieval-augmented workflows powering modern AI-ready portfolio and app features.',
+    'Structured Model Context Protocol (MCP) tool design and agent-ready workflows powering modern AI apps and this portfolio.',
 
   // Graphics
   opencv:
@@ -159,6 +167,8 @@ export const BRICK_USAGE_LINKS: Record<BrickIconId, readonly BrickUsageLink[]> =
 
   // Front-end
   react: [REFS.fankee, REFS.miaRepo],
+  reactnative: [REFS.githubRepos],
+  expo: [REFS.githubRepos],
   nextjs: [REFS.ragLive, REFS.ragRepo],
   redux: [REFS.githubRepos],
   tailwind: [REFS.ragLive, REFS.ragRepo],
@@ -183,6 +193,7 @@ export const BRICK_USAGE_LINKS: Record<BrickIconId, readonly BrickUsageLink[]> =
   docker: [REFS.videoRepo],
   kubernetes: [REFS.miaRepo],
   vercel: [REFS.ragLive],
+  github: [REFS.githubRepos, REFS.miaRepo],
   gitlab: [REFS.miaRepo],
   playwright: [REFS.portfolioRepo],
   jest: [REFS.miaRepo],
@@ -190,6 +201,7 @@ export const BRICK_USAGE_LINKS: Record<BrickIconId, readonly BrickUsageLink[]> =
   // AI & ML
   claude: [REFS.ragRepo, REFS.portfolioRepo],
   codex: [REFS.portfolioRepo],
+  antigravity: [REFS.portfolioRepo, REFS.githubRepos],
   pytorch: [REFS.neuralRepo, REFS.thesisPdf],
   tensorflow: [REFS.styleTransfer, REFS.siamfc],
   keras: [REFS.mlProj],
