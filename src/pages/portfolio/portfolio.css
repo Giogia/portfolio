@@ -378,7 +378,7 @@
 }
 
 .pf-stage__launch.is-charging .pf-stage__charge {
-  animation: pf-stage-charge 1s linear forwards;
+  animation: pf-stage-charge 1.8s linear forwards;
 }
 
 @keyframes pf-stage-charge {

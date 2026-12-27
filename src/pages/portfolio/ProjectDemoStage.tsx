@@ -20,7 +20,7 @@ interface ProjectDemoStageProps {
 
 type StageState = 'idle' | 'dissolving' | 'live';
 
-const HOVER_REVEAL_MS = 1000;
+const HOVER_REVEAL_MS = 1800;
 
 export function ProjectDemoStage({
   project,
