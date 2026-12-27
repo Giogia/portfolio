@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import type { BrickIconId } from './brickIcons';
 import {
   TILED_PALETTES,
   getBrickStamp,
@@ -10,6 +11,7 @@ import './bricks.css';
 export interface TiledMediaCanvasProps {
   imageSrc?: string;
   videoSrc?: string;
+  icons?: readonly BrickIconId[];
   procedural?: TiledProceduralScene;
   paletteIndex?: number;
   tileSize?: number;
@@ -38,6 +40,7 @@ function hash2(a: number, b: number): number {
 export function TiledMediaCanvas({
   imageSrc,
   videoSrc,
+  icons,
   procedural = 'diagonal-wave',
   paletteIndex = 0,
   tileSize = 22,
@@ -53,6 +56,9 @@ export function TiledMediaCanvas({
   className = '',
 }: TiledMediaCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const iconsKey = icons?.join(',') ?? '';
+  const iconsRef = useRef(icons);
+  iconsRef.current = icons;
   const pointerRef = useRef({ x: 0.5, y: 0.5, active: false });
   const dissolvingRef = useRef(dissolving);
   const dissolveDurationRef = useRef(dissolveDuration);
@@ -90,6 +96,11 @@ export function TiledMediaCanvas({
     if (!canvas || !ctx) return;
 
     const palette = TILED_PALETTES[paletteIndex % TILED_PALETTES.length];
+    const activeIcons = iconsRef.current;
+    const bandIcons =
+      activeIcons && activeIcons.length > 0
+        ? palette.bands.map((_, i) => activeIcons[i % activeIcons.length])
+        : palette.bands.map((b) => b.icon);
     const sampleCanvas = document.createElement('canvas');
     const sampleCtx = sampleCanvas.getContext('2d', { willReadFrequently: true });
 
@@ -98,8 +109,8 @@ export function TiledMediaCanvas({
     let cachedCols = 0;
     let cachedRows = 0;
     let videoEl: HTMLVideoElement | null = null;
-    let resolvedStamps: (HTMLImageElement | null)[] = palette.bands.map((b) =>
-      getBrickStamp(b.icon, b.fg)
+    let resolvedStamps: (HTMLImageElement | null)[] = palette.bands.map((b, i) =>
+      getBrickStamp(bandIcons[i], b.fg)
     );
     let stampsReady = resolvedStamps.every(Boolean);
 
@@ -111,16 +122,19 @@ export function TiledMediaCanvas({
     let docHidden = document.hidden;
     let rafId = 0;
     let lastFrameNow = 0;
+    let hoverStrength = 0;
     let cancelled = false;
     let scanStart: number | null = null;
     let cssW = 560;
     let cssH = 315;
+    let isMobile = window.innerWidth <= 720;
     const start = performance.now();
 
     const measure = () => {
       const rect = canvas.getBoundingClientRect();
       cssW = Math.max(40, Math.round(rect.width || 560));
       cssH = Math.max(40, Math.round(rect.height || 315));
+      isMobile = window.innerWidth <= 720;
     };
     measure();
 
@@ -133,7 +147,13 @@ export function TiledMediaCanvas({
       rafId = 0;
       const isDissolving = dissolvingRef.current && !rowScan;
       const ptr = pointerRef.current;
-      const highRate = rowScan || isDissolving || (hoverReveal && ptr.active);
+      if (hoverReveal) {
+        hoverStrength = ptr.active
+          ? hoverStrength + (1 - hoverStrength) * 0.24
+          : hoverStrength * 0.86;
+        if (hoverStrength < 0.008) hoverStrength = 0;
+      }
+      const highRate = rowScan || isDissolving || (hoverReveal && (ptr.active || hoverStrength > 0));
       const minInterval = highRate ? 0 : imageSrc && tileSize <= 8 ? 1000 / 24 : 1000 / 28;
       if (canAnimate && minInterval > 0 && lastFrameNow > 0 && now - lastFrameNow < minInterval) {
         scheduleNext();
@@ -141,8 +161,14 @@ export function TiledMediaCanvas({
       }
       lastFrameNow = now;
 
-      const dpr = Math.min(window.devicePixelRatio || 1, imageSrc ? 2 : 1.5);
-      const cell = Math.max(3, tileSize);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cell = imageSrc
+        ? tileSize >= 10
+          ? Math.max(5, Math.round(tileSize * 0.55))
+          : Math.max(2, Math.round(tileSize * 0.6 * 2) / 2)
+        : tileSize >= 10
+          ? Math.max(isMobile ? 8 : 9, Math.round(tileSize * (isMobile ? 0.6 : 0.82)))
+          : Math.max(3, tileSize);
       const cols = Math.max(4, Math.ceil(cssW / cell));
       const rows = Math.max(2, Math.ceil(cssH / cell));
       const bufW = Math.round(cssW * dpr);
@@ -221,10 +247,10 @@ export function TiledMediaCanvas({
       const aspect = cssW / cssH;
       const bandCount = palette.bands.length;
       const seed = paletteIndex * 11 + 3;
-      const useStamps = cell >= 15;
-      const useGlyphs = cell >= 7 && cell < 15;
+      const useStamps = cell >= (dpr >= 1.5 ? 10 : 12);
+      const useGlyphs = !useStamps && cell >= 6;
       if (useStamps && !stampsReady) {
-        resolvedStamps = palette.bands.map((b) => getBrickStamp(b.icon, b.fg));
+        resolvedStamps = palette.bands.map((b, i) => getBrickStamp(bandIcons[i], b.fg));
         stampsReady = resolvedStamps.every(Boolean);
       }
       const bandStamps = useStamps ? resolvedStamps : null;
@@ -243,6 +269,11 @@ export function TiledMediaCanvas({
         const rowStart = rowScan || isDissolving ? hash2(r + seed, 1.3) * 0.68 : 0;
         const rowDur = rowScan || isDissolving ? 0.44 + hash2(r + seed, 4.7) * 0.32 : 0;
         const sweepDir = (rowScan || isDissolving) && hash2(r + seed, 2.9) <= 0.32 ? -1 : 1;
+        const rowJitter =
+          hoverReveal && hoverStrength > 0
+            ? (Math.sin(r * 1.9 + t * 3.4) * 0.055 + (hash2(r + seed, 7.1) - 0.5) * 0.085) *
+              hoverStrength
+            : 0;
 
         for (let c = 0; c < cols; c += 1) {
           const nx = (c + 0.5) / cols;
@@ -273,14 +304,38 @@ export function TiledMediaCanvas({
             }
           }
 
-          if (hoverReveal && ptr.active) {
-            const dist = Math.hypot((nx - ptr.x) * aspect, ny - ptr.y);
-            if (dist < 0.22) continue;
-            if (dist < 0.38) {
-              const ring = (dist - 0.22) / 0.16;
-              tileScale = 0.28 + 0.72 * Math.pow(ring, 0.7);
-              nextAlpha = Math.min(1, ring * 1.25);
-              waveBoost += (1 - ring) * 0.22;
+          if (hoverReveal && hoverStrength > 0) {
+            const dx = (nx - ptr.x) * aspect;
+            const dy = ny - ptr.y;
+            const dist = Math.hypot(dx, dy);
+            const coreR = 0.19 * hoverStrength;
+            const outerR = coreR + 0.24 * hoverStrength;
+            if (dist < outerR + 0.22) {
+              const angle = Math.atan2(dy, dx);
+              const cellNoise = hash2(r + seed * 1.3, c + 0.7);
+              const lobeWarp =
+                (Math.sin(angle * 3 + t * 2.4 + ny * 5) * 0.065 +
+                  Math.cos(angle * 5 - t * 3.1 + nx * 7) * 0.045) *
+                hoverStrength;
+              const scatter =
+                ((cellNoise - 0.5) * 0.16 + Math.sin(cellNoise * 25.13 + t * 5.2) * 0.045) *
+                hoverStrength;
+              const warped = dist + lobeWarp + rowJitter + scatter;
+              if (warped < coreR) continue;
+              if (warped < outerR) {
+                const ring = (warped - coreR) / Math.max(0.01, outerR - coreR);
+                tileScale = 0.22 + 0.78 * Math.pow(ring, 0.75);
+                nextAlpha = Math.min(1, ring * 1.15);
+                waveBoost +=
+                  (1 - ring) * (0.28 + Math.sin(dist * 28 - t * 8 + cellNoise * 6) * 0.18);
+              } else {
+                const halo = 1 - (dist - outerR) / 0.22;
+                waveBoost +=
+                  Math.max(0, halo) *
+                  Math.sin(dist * 24 - t * 6.5 + cellNoise * 5) *
+                  0.14 *
+                  hoverStrength;
+              }
             }
           }
 
@@ -373,7 +428,13 @@ export function TiledMediaCanvas({
 
     const syncPlayback = () => {
       if (inView && !docHidden) {
-        if (videoEl && canAnimate) void videoEl.play().catch(() => {});
+        if (videoEl) {
+          if (videoEl.preload === 'none') {
+            videoEl.preload = canAnimate ? 'auto' : 'metadata';
+            if (!canAnimate) videoEl.load();
+          }
+          if (canAnimate) void videoEl.play().catch(() => {});
+        }
         if (!rafId && (canAnimate || !hasDrawnStatic)) {
           if (!canAnimate) {
             hasDrawnStatic = true;
@@ -424,6 +485,7 @@ export function TiledMediaCanvas({
     if (videoSrc) {
       const vid = document.createElement('video');
       vid.crossOrigin = 'anonymous';
+      vid.preload = inView ? 'auto' : 'none';
       vid.src = videoSrc;
       vid.muted = true;
       vid.loop = true;
@@ -451,7 +513,7 @@ export function TiledMediaCanvas({
         videoEl.src = '';
       }
     };
-  }, [imageSrc, videoSrc, procedural, paletteIndex, tileSize, playing, rowScan, onScanComplete, hoverReveal]);
+  }, [imageSrc, videoSrc, iconsKey, procedural, paletteIndex, tileSize, playing, rowScan, onScanComplete, hoverReveal]);
 
   return (
     <div

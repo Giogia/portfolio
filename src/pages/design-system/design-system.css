@@ -587,8 +587,23 @@ body.has-cursor.cursor-chip .cursor-ring {
 }
 .device-chrome .url:hover { opacity: 1; }
 .device iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--paper); }
-.device.desktop .device-stage { position: relative; width: 100%; aspect-ratio: 16 / 10; background: var(--paper); }
-.device.desktop .device-stage iframe { position: absolute; inset: 0; }
+.device.desktop .device-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--paper);
+  overflow: hidden;
+}
+.device.desktop .device-stage iframe,
+.device.phone .phone-screen iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 161.3%;
+  height: 161.3%;
+  transform: scale(0.62);
+  transform-origin: 0 0;
+}
 .device.phone {
   max-width: 360px;
   margin-inline: auto;
@@ -598,7 +613,13 @@ body.has-cursor.cursor-chip .cursor-ring {
 }
 .device.phone .device-chrome { background: transparent; justify-content: flex-start; }
 .device.phone .device-chrome .url { text-align: left; color: var(--ink); opacity: 0.78; }
-.device.phone .phone-screen { border-radius: 0; overflow: hidden; background: var(--paper); position: relative; height: 640px; }
+.device.phone .phone-screen {
+  border-radius: 0;
+  overflow: hidden;
+  background: var(--paper);
+  position: relative;
+  height: 640px;
+}
 
 .embed-fallback {
   position: absolute;

@@ -169,6 +169,7 @@ export function SupportingProofSection({
                     >
                       {ARCHIVE_VISUALS[item.id] ? (
                         <TiledMediaCanvas
+                          icons={item.brickIds}
                           procedural={ARCHIVE_VISUALS[item.id].scene}
                           paletteIndex={ARCHIVE_VISUALS[item.id].paletteIndex}
                           tileSize={ARCHIVE_VISUALS[item.id].tileSize}
@@ -213,7 +214,7 @@ export function SupportingProofSection({
                 data-cursor="action"
                 data-magnetic
               >
-                View more on GitHub ↗
+                View more on GitHub
               </a>
             </div>
           </div>

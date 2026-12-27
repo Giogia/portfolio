@@ -20,12 +20,11 @@ export function AboutSection({ profile }: AboutSectionProps) {
 
   return (
     <section className="ds-band" id="about" aria-label="About, education, and contact">
-      <div className="ds-band-label mono reveal">
-        <span>(03) — About &amp; Contact</span>
-        <span>{profile?.location ?? 'Milan, IT'}</span>
-      </div>
-
       <div className="pf-about-head">
+        <div className="ds-band-label mono reveal pf-about-eyebrow">
+          <span>(03) — About &amp; Contact</span>
+          <span>{profile?.location ?? 'Milan, IT'}</span>
+        </div>
         <h2 className="ds-display reveal pf-about-title" data-cursor="difference">
           Built to ship.
         </h2>

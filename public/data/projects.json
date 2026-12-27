@@ -158,10 +158,10 @@
       },
       "media": [
         {
-          "type": "pixel-art",
-          "title": "Volumetric view-synthesis study",
-          "caption": "Procedural tiled visual placeholder — thesis reel/figures ready for Phase 2 hydration.",
-          "motif": "spectrum",
+          "type": "video",
+          "title": "Neural Scene Rendering — thesis demo",
+          "caption": "Novel-view synthesis and volumetric raytracing demo reel.",
+          "url": "assets/videos/neural-scene-rendering.mp4",
           "aspectRatio": "16 / 10"
         }
       ],

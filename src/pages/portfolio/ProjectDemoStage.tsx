@@ -42,7 +42,12 @@ export function ProjectDemoStage({
 
   const primaryMedia = media ?? project.media[0];
   const embedUrl = primaryMedia?.embedUrl;
-  const videoUrl = primaryMedia?.type === 'video' ? primaryMedia.url : undefined;
+  const rawVideoUrl = primaryMedia?.type === 'video' ? primaryMedia.url : undefined;
+  const videoUrl = rawVideoUrl
+    ? /^https?:\/\//i.test(rawVideoUrl)
+      ? rawVideoUrl
+      : `${import.meta.env.BASE_URL}${rawVideoUrl.replace(/^\/+/, '')}`
+    : undefined;
   const hasDemo = Boolean(embedUrl || videoUrl);
 
   const clearHoverTimer = useCallback(() => {
@@ -75,8 +80,8 @@ export function ProjectDemoStage({
       const rect = deviceEl.getBoundingClientRect();
       const mediaEl = stageEl.querySelector('iframe, video') as HTMLElement | null;
       const chromeH = deviceEl.offsetHeight - stageEl.offsetHeight;
-      const targetStageH =
-        mediaEl && mediaEl.offsetHeight > 0 ? mediaEl.offsetHeight : stageEl.offsetHeight;
+      const mediaH = mediaEl ? mediaEl.getBoundingClientRect().height : 0;
+      const targetStageH = mediaH > 0 ? mediaH : stageEl.offsetHeight;
       const totalH = chromeH + targetStageH;
       const topOffset = 76;
       const bottomPad = 16;
@@ -159,7 +164,7 @@ export function ProjectDemoStage({
     <div
       ref={deviceRef}
       className={`device ${className}`.trim()}
-      data-cursor={embedUrl && stage !== 'idle' ? undefined : 'surface'}
+      data-cursor={hasDemo && stage !== 'idle' ? undefined : 'surface'}
     >
       <div
         className="device-chrome pf-device-chrome"
@@ -201,7 +206,9 @@ export function ProjectDemoStage({
             />
           )}
           <span className="url">
-            {primaryMedia?.url ?? project.links[0]?.url ?? project.slug}
+            {videoUrl
+              ? (primaryMedia?.title ?? project.slug)
+              : (primaryMedia?.url ?? project.links[0]?.url ?? project.slug)}
           </span>
         </div>
         {hasDemo && stage !== 'idle' && (
@@ -230,7 +237,7 @@ export function ProjectDemoStage({
 
       <div
         ref={stageRef}
-        className={`pf-stage${stage !== 'idle' ? ' pf-stage--open' : ''}`}
+        className={`pf-stage${stage !== 'idle' ? ' pf-stage--open' : ''}${videoUrl ? ' pf-stage--video' : ''}`}
         onMouseEnter={handleStageEnter}
         onMouseLeave={handleStageLeave}
       >
@@ -240,6 +247,7 @@ export function ProjectDemoStage({
               src={videoUrl}
               controls
               autoPlay
+              muted
               playsInline
               loop
               className="pf-stage__video"
@@ -267,6 +275,7 @@ export function ProjectDemoStage({
             className={`pf-stage__overlay${stage === 'dissolving' ? ' pf-stage__overlay--dissolving' : ''}`}
           >
             <TiledMediaCanvas
+              icons={project.brickIds}
               procedural={preset.scene}
               paletteIndex={preset.paletteIndex}
               tileSize={preset.tileSize}
