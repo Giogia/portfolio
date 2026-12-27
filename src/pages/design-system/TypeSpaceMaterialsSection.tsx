@@ -31,7 +31,7 @@ const TYPE_LEVELS = [
   },
   {
     tier: 'Level 02 · Body',
-    meta: 'Space Grotesk 400 · 17px · 62ch measure · 1.58 leading',
+    meta: 'Space Grotesk 400 · 16–18px · 62ch measure · 1.58 leading',
     surface: 'var(--tonal-1)',
     sample: (
       <p className="ds-prose" data-cursor="lens">

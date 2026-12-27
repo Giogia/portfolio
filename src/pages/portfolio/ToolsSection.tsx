@@ -5,7 +5,9 @@ import {
   BRICK_ICONS,
   BRICK_ICON_LIST,
   TechBrick,
+  type BrickGroup,
   type BrickIconId,
+  type BrickIconMeta,
 } from '../../components/bricks';
 import { useIsActiveInView } from '../../hooks/useIsActiveInView';
 
@@ -21,6 +23,18 @@ const DEFAULT_SLOTS: readonly BrickIconId[] = [
 ];
 
 const SLOT_COUNT = DEFAULT_SLOTS.length;
+
+const GROUP_LABELS = Object.fromEntries(
+  BRICK_GROUPS.map((g) => [g.id, g.label])
+) as Record<BrickGroup, string>;
+
+const BRICKS_BY_GROUP = BRICK_ICON_LIST.reduce(
+  (acc, item) => {
+    (acc[item.group] ??= []).push(item);
+    return acc;
+  },
+  {} as Record<BrickGroup, BrickIconMeta[]>
+);
 
 function pickRandom<T>(items: readonly T[]): T {
   return items[Math.floor(Math.random() * items.length)];
@@ -38,10 +52,8 @@ function shuffleGroups() {
 function pickGroupSlots(current?: readonly BrickIconId[]): BrickIconId[] {
   return shuffleGroups().map((group, idx) => {
     const curr = current?.[idx];
-    const pool = BRICK_ICON_LIST.filter(
-      (item) => item.group === group.id && item.id !== curr
-    );
-    const fallback = BRICK_ICON_LIST.filter((item) => item.group === group.id);
+    const fallback = BRICKS_BY_GROUP[group.id] ?? [];
+    const pool = fallback.filter((item) => item.id !== curr);
     const choices = pool.length > 0 ? pool : fallback;
     return choices.length > 0 ? pickRandom(choices).id : DEFAULT_SLOTS[idx];
   });
@@ -112,8 +124,7 @@ export function ToolsSection() {
       >
         {slots.map((iconId, slotIdx) => {
           const tool = BRICK_ICONS[iconId];
-          const groupLabel =
-            BRICK_GROUPS.find((g) => g.id === tool.group)?.label ?? tool.group;
+          const groupLabel = GROUP_LABELS[tool.group] ?? tool.group;
           return (
             <Link
               key={slotIdx}

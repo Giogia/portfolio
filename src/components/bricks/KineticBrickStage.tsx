@@ -42,7 +42,7 @@ export function KineticBrickStage({
 }: KineticBrickStageProps) {
   const [waveTick, setWaveTick] = useState(3);
   const stageRef = useRef<HTMLDivElement | null>(null);
-  const isActive = useIsActiveInView(stageRef);
+  const isActive = useIsActiveInView(stageRef, autoPlay && intervalMs > 0);
 
   useEffect(() => {
     if (!isActive || !autoPlay || intervalMs <= 0) return;

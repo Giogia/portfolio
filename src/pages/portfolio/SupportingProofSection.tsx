@@ -107,6 +107,8 @@ export function SupportingProofSection({
                             src={PROOF_LOGO_TILES[item.id].src}
                             alt={PROOF_LOGO_TILES[item.id].alt}
                             className="pf-brand-tile__img pf-brand-tile__img--opaque"
+                            loading="lazy"
+                            decoding="async"
                           />
                         </span>
                       )
@@ -155,7 +157,16 @@ export function SupportingProofSection({
                     )}
                   </div>
                   {(ARCHIVE_VISUALS[item.id] || item.posterUrl) && (
-                    <div className="pf-archive-thumb pf-archive-row__thumb">
+                    <div
+                      className={`pf-archive-thumb pf-archive-row__thumb${ARCHIVE_VISUALS[item.id] ? '' : ' pf-archive-thumb--scroll'}`}
+                      {...(ARCHIVE_VISUALS[item.id]
+                        ? {}
+                        : {
+                            tabIndex: 0,
+                            role: 'region',
+                            'aria-label': `${item.title} poster — scroll to view`,
+                          })}
+                    >
                       {ARCHIVE_VISUALS[item.id] ? (
                         <TiledMediaCanvas
                           procedural={ARCHIVE_VISUALS[item.id].scene}
@@ -168,8 +179,9 @@ export function SupportingProofSection({
                         <img
                           src={item.posterUrl}
                           alt={`${item.title} reconstruction poster`}
-                          className="koto-photo-slot"
+                          className="pf-archive-poster"
                           loading="lazy"
+                          decoding="async"
                         />
                       )}
                     </div>
@@ -201,7 +213,7 @@ export function SupportingProofSection({
                 data-cursor="action"
                 data-magnetic
               >
-                View more
+                View more on GitHub ↗
               </a>
             </div>
           </div>

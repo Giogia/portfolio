@@ -33,7 +33,7 @@ export function StackBrickCluster({
   const rootRef = useRef<HTMLDivElement | null>(null);
   const hoveredRef = useRef(false);
   const waveTimersRef = useRef<number[]>([]);
-  const isActive = useIsActiveInView(rootRef);
+  const isActive = useIsActiveInView(rootRef, count > 0 && icons.length > 1);
 
   useEffect(() => {
     setOffsets(Array.from({ length: count }, (_, i) => i));

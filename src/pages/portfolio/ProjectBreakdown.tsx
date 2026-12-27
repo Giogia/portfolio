@@ -1,22 +1,33 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { BRICK_ICONS, TechBrick, type BrickTone } from '../../components/bricks';
 import type { ProjectEntry } from '../../data/schema';
 import { useIsActiveInView } from '../../hooks/useIsActiveInView';
+import { useBreakdownMorph } from './useBreakdownMorph';
 
 interface ProjectBreakdownProps {
   project: ProjectEntry;
   tones: readonly BrickTone[];
-  onClose: () => void;
+  isOpen: boolean;
+  onToggle: () => void;
 }
 
-export function ProjectBreakdown({ project, tones, onClose }: ProjectBreakdownProps) {
+export function ProjectBreakdown({ project, tones, isOpen, onToggle }: ProjectBreakdownProps) {
   const [step, setStep] = useState(0);
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const isActive = useIsActiveInView(rootRef);
+  const contentRef = useRef<HTMLDivElement | null>(null);
+  const toggleIconRef = useRef<HTMLSpanElement | null>(null);
   const count = project.brickIds.length;
+  const isActive = useIsActiveInView(rootRef, isOpen && count > 1);
+  const { isRenderedOpen, isClosing, handleToggle } = useBreakdownMorph({
+    isOpen,
+    onToggle,
+    rootRef,
+    contentRef,
+    iconRef: toggleIconRef,
+  });
 
   useEffect(() => {
-    if (!isActive || count <= 1) return;
+    if (!isOpen || !isActive || count <= 1) return;
     if (
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -25,7 +36,7 @@ export function ProjectBreakdown({ project, tones, onClose }: ProjectBreakdownPr
     }
     const id = window.setInterval(() => setStep((s) => s + 1), 2200);
     return () => window.clearInterval(id);
-  }, [isActive, count]);
+  }, [isOpen, isActive, count]);
 
   const activeIdx = count > 0 ? step % count : 0;
   const activeIconId = project.brickIds[activeIdx];
@@ -34,49 +45,26 @@ export function ProjectBreakdown({ project, tones, onClose }: ProjectBreakdownPr
   const next = () => setStep((s) => s + 1);
 
   return (
-    <div ref={rootRef} className="pf-breakdown">
-      <div className="pf-breakdown__header">
-        {activeIconId && activeMeta ? (
-          <div className="pf-breakdown__tile">
-            <span onMouseEnter={next}>
-              <TechBrick
-                icon={activeIconId}
-                tone={activeTone}
-                size="xl"
-                label={`${activeMeta.label} (${activeMeta.category})`}
-                animateIcon
-                onClick={next}
-              />
-            </span>
-            <div>
-              <p className="pf-breakdown__tile-name">
-                <a
-                  href={activeMeta.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="pf-breakdown__tile-link"
-                  data-cursor="link"
-                >
-                  {activeMeta.label} ↗
-                </a>
-              </p>
-              <p className="mono soft">Category · {activeMeta.category}</p>
-              <p className="mono soft">
-                {activeIdx + 1}/{count}
-              </p>
-            </div>
-          </div>
-        ) : (
-          <span />
-        )}
-        <button
-          type="button"
-          className="btn ghost btn--sm pf-chrome-reset"
-          aria-label="Close engineering breakdown"
-          title="Close engineering breakdown"
-          onClick={onClose}
-          data-cursor="action"
-          data-magnetic
+    <div
+      ref={rootRef}
+      className={`pf-breakdown${isRenderedOpen ? ' is-open' : ''}${isClosing ? ' is-closing' : ''}`}
+      data-cursor={isRenderedOpen ? 'surface' : 'action'}
+      data-magnetic={isRenderedOpen ? undefined : ''}
+    >
+      <button
+        type="button"
+        className="pf-breakdown__toggle"
+        aria-expanded={isOpen}
+        onClick={handleToggle}
+        data-cursor={isRenderedOpen ? 'chip' : 'action'}
+      >
+        <span className="mono pf-breakdown__toggle-label">Engineering breakdown</span>
+        <span
+          ref={toggleIconRef}
+          className="pf-breakdown__toggle-icon"
+          aria-hidden="true"
+          data-cursor={isOpen && !isClosing ? 'action' : undefined}
+          data-magnetic={isOpen && !isClosing ? '' : undefined}
         >
           <svg
             viewBox="0 0 24 24"
@@ -84,47 +72,105 @@ export function ProjectBreakdown({ project, tones, onClose }: ProjectBreakdownPr
             stroke="currentColor"
             strokeWidth="2.2"
             strokeLinecap="square"
-            aria-hidden="true"
           >
-            <path d="M18 6 6 18M6 6l12 12" />
+            <path d="M12 5v14M5 12h14" />
           </svg>
-        </button>
-      </div>
+        </span>
+      </button>
 
-      {project.ndaNote && <p className="mono soft">{project.ndaNote}</p>}
+      {isRenderedOpen && (
+        <div ref={contentRef} className="pf-breakdown__content">
+          {activeIconId && activeMeta && (
+            <div
+              className="pf-breakdown__tile pf-bd-in"
+              style={{ '--bd-delay': '40ms' } as CSSProperties}
+            >
+              <span onMouseEnter={next}>
+                <TechBrick
+                  icon={activeIconId}
+                  tone={activeTone}
+                  size="xl"
+                  label={`${activeMeta.label} (${activeMeta.category})`}
+                  animateIcon
+                  onClick={next}
+                />
+              </span>
+              <div>
+                <p className="pf-breakdown__tile-name">
+                  <a
+                    href={activeMeta.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="pf-breakdown__tile-link"
+                    data-cursor="link"
+                  >
+                    {activeMeta.label} ↗
+                  </a>
+                </p>
+                <p className="mono soft">Category · {activeMeta.category}</p>
+                <p className="mono soft">
+                  {activeIdx + 1}/{count}
+                </p>
+              </div>
+            </div>
+          )}
 
-      <div>
-        <p className="mono pf-breakdown__label" style={{ marginBottom: 10 }}>
-          Key Highlights
-        </p>
-        <ul className="pf-breakdown__list">
-          {project.highlights.map((item) => (
-            <li key={item}>{item}</li>
+          {project.ndaNote && (
+            <p
+              className="mono soft pf-bd-in"
+              style={{ '--bd-delay': '80ms' } as CSSProperties}
+            >
+              {project.ndaNote}
+            </p>
+          )}
+
+          <div
+            className="pf-bd-in"
+            style={{ '--bd-delay': '110ms' } as CSSProperties}
+          >
+            <p className="mono pf-breakdown__label" style={{ marginBottom: 10 }}>
+              Key Highlights
+            </p>
+            <ul className="pf-breakdown__list">
+              {project.highlights.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+
+          {project.engineering.map((eng, i) => (
+            <div key={i} className="pf-breakdown__grid">
+              <div
+                className="pf-bd-in"
+                style={{ '--bd-delay': `${170 + i * 60}ms` } as CSSProperties}
+              >
+                <p className="mono pf-breakdown__label" style={{ marginBottom: 6 }}>
+                  Challenge
+                </p>
+                <p className="ds-prose">{eng.challenge}</p>
+              </div>
+              <div
+                className="pf-bd-in"
+                style={{ '--bd-delay': `${230 + i * 60}ms` } as CSSProperties}
+              >
+                <p className="mono pf-breakdown__label" style={{ marginBottom: 6 }}>
+                  Approach
+                </p>
+                <p className="ds-prose">{eng.approach}</p>
+              </div>
+              <div
+                className="pf-bd-in"
+                style={{ '--bd-delay': `${290 + i * 60}ms` } as CSSProperties}
+              >
+                <p className="mono pf-breakdown__label" style={{ marginBottom: 6 }}>
+                  Trade-off
+                </p>
+                <p className="ds-prose">{eng.tradeoff}</p>
+              </div>
+            </div>
           ))}
-        </ul>
-      </div>
-      {project.engineering.map((eng, i) => (
-        <div key={i} className="pf-breakdown__grid">
-          <div>
-            <p className="mono pf-breakdown__label" style={{ marginBottom: 6 }}>
-              Challenge
-            </p>
-            <p className="ds-prose">{eng.challenge}</p>
-          </div>
-          <div>
-            <p className="mono pf-breakdown__label" style={{ marginBottom: 6 }}>
-              Approach
-            </p>
-            <p className="ds-prose">{eng.approach}</p>
-          </div>
-          <div>
-            <p className="mono pf-breakdown__label" style={{ marginBottom: 6 }}>
-              Trade-off
-            </p>
-            <p className="ds-prose">{eng.tradeoff}</p>
-          </div>
         </div>
-      ))}
+      )}
     </div>
   );
 }

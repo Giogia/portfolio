@@ -52,13 +52,16 @@ export function TechBrick({
   const [hovered, setHovered] = useState(false);
   const brickRef = useRef<HTMLElement | null>(null);
   const onCycleChangeRef = useRef(onCycleChange);
-  const isActive = useIsActiveInView(brickRef);
+  const hasCycle = Boolean(cycleIcons && cycleIcons.length > 0);
+  const isActive = useIsActiveInView(
+    brickRef,
+    Boolean(hasCycle && cycleIntervalMs && cycleIntervalMs > 0)
+  );
 
   useEffect(() => {
     onCycleChangeRef.current = onCycleChange;
   }, [onCycleChange]);
 
-  const hasCycle = Boolean(cycleIcons && cycleIcons.length > 0);
   const count = cycleIcons?.length ?? 1;
   const effectiveIndex = ((cycleIndex ?? 0) + internalIndex) % count;
   const activeIcon = hasCycle ? cycleIcons![effectiveIndex] : icon;

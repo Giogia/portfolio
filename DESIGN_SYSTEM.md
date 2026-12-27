@@ -78,7 +78,7 @@ Two intentional faces — **no Inter**:
 | Level | Spec | Tokens / Class |
 | :--- | :--- | :--- |
 | **Level 01 · Display** | `Space Grotesk 700` · `-0.035em` · `0.96–0.98` leading | `--text-hero` (`clamp(3.25rem, 11vw, 7.5rem)`), `--text-display` (`clamp(2.25rem, 5.8vw, 4rem)`), `.koto-stat` (`clamp(2.75rem, 6.5vw, 5.25rem)`, `tabular-nums`) |
-| **Level 02 · Body** | `Space Grotesk 400` · `17px` · `62ch` measure · `1.58` leading | `.ds-prose`, `.ds-lead` (`--text-xl`) |
+| **Level 02 · Body** | `Space Grotesk 400` · `16–18px` (`--text-base`) · `62ch` measure · `1.58` leading | `.ds-prose`, `.ds-lead` (`--text-xl`) |
 | **Level 03 · Mono / Meta** | `JetBrains Mono 500` · `12px` (`0.75rem`) · uppercase · `+0.06em` | `.mono`, `.koto-stat-caption`, `.koto-tag` |
 
 ---

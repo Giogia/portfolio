@@ -14,12 +14,13 @@ interface ProjectDemoStageProps {
   stackTones: readonly BrickTone[];
   brandLogo?: { src: string; alt: string; tone: string; darkLogo?: boolean };
   preset: { scene: TiledProceduralScene; paletteIndex: number; tileSize: number };
+  carouselSwipeEdges?: boolean;
   className?: string;
 }
 
 type StageState = 'idle' | 'dissolving' | 'live';
 
-const HOVER_REVEAL_MS = 3000;
+const HOVER_REVEAL_MS = 1000;
 
 export function ProjectDemoStage({
   project,
@@ -27,6 +28,7 @@ export function ProjectDemoStage({
   stackTones,
   brandLogo,
   preset,
+  carouselSwipeEdges = false,
   className = '',
 }: ProjectDemoStageProps) {
   const [stage, setStage] = useState<StageState>('idle');
@@ -34,31 +36,90 @@ export function ProjectDemoStage({
   const [hovering, setHovering] = useState(false);
   const [hasError, setHasError] = useState(false);
   const hoverTimerRef = useRef<number | null>(null);
+  const scrollTimerRef = useRef<number | null>(null);
+  const deviceRef = useRef<HTMLDivElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
 
   const primaryMedia = media ?? project.media[0];
   const embedUrl = primaryMedia?.embedUrl;
+  const videoUrl = primaryMedia?.type === 'video' ? primaryMedia.url : undefined;
+  const hasDemo = Boolean(embedUrl || videoUrl);
 
   const clearHoverTimer = useCallback(() => {
     if (hoverTimerRef.current !== null) {
       window.clearTimeout(hoverTimerRef.current);
       hoverTimerRef.current = null;
     }
+    if (scrollTimerRef.current !== null) {
+      window.clearTimeout(scrollTimerRef.current);
+      scrollTimerRef.current = null;
+    }
+  }, []);
+
+  const scrollExpandedIntoView = useCallback((reduced: boolean) => {
+    const behavior: ScrollBehavior = reduced ? 'auto' : 'smooth';
+    const performScroll = () => {
+      const deviceEl = deviceRef.current;
+      const stageEl = stageRef.current;
+      if (!deviceEl || !stageEl) return;
+
+      const track = deviceEl.closest('.pf-trio') as HTMLElement | null;
+      const item = deviceEl.closest('.pf-trio__item') as HTMLElement | null;
+      if (track && item) {
+        track.scrollTo({
+          left: item.offsetLeft - (track.clientWidth - item.clientWidth) / 2,
+          behavior,
+        });
+      }
+
+      const rect = deviceEl.getBoundingClientRect();
+      const mediaEl = stageEl.querySelector('iframe, video') as HTMLElement | null;
+      const chromeH = deviceEl.offsetHeight - stageEl.offsetHeight;
+      const targetStageH =
+        mediaEl && mediaEl.offsetHeight > 0 ? mediaEl.offsetHeight : stageEl.offsetHeight;
+      const totalH = chromeH + targetStageH;
+      const topOffset = 76;
+      const bottomPad = 16;
+      const availH = window.innerHeight - topOffset - bottomPad;
+      const docTop = window.scrollY + rect.top;
+      const targetY =
+        totalH <= availH
+          ? docTop - topOffset - (availH - totalH) * 0.5
+          : docTop - topOffset;
+      window.scrollTo({ top: Math.max(0, Math.round(targetY)), behavior });
+    };
+
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(performScroll);
+    });
+    if (scrollTimerRef.current !== null) {
+      window.clearTimeout(scrollTimerRef.current);
+    }
+    scrollTimerRef.current = window.setTimeout(() => {
+      scrollTimerRef.current = null;
+      performScroll();
+    }, 450);
   }, []);
 
   const startReveal = useCallback(() => {
-    if (!embedUrl) return;
+    if (!hasDemo) return;
     clearHoverTimer();
     setHovering(false);
     const reduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isMobile =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(max-width: 720px)').matches;
     if (reduced) {
       setStage('live');
+      if (isMobile) scrollExpandedIntoView(true);
       return;
     }
-    setDissolveDuration(window.matchMedia('(max-width: 720px)').matches ? 0.68 : 1.85);
+    setDissolveDuration(isMobile ? 0.68 : 1.85);
     setStage('dissolving');
-  }, [clearHoverTimer, embedUrl]);
+    if (isMobile) scrollExpandedIntoView(false);
+  }, [clearHoverTimer, hasDemo, scrollExpandedIntoView]);
 
   const handleDissolveComplete = useCallback(() => {
     setStage('live');
@@ -72,12 +133,12 @@ export function ProjectDemoStage({
   }, [clearHoverTimer]);
 
   const handleStageEnter = useCallback(() => {
-    if (!embedUrl || stage !== 'idle') return;
+    if (!hasDemo || stage !== 'idle') return;
     if (typeof window === 'undefined' || !window.matchMedia('(hover: hover)').matches) return;
     clearHoverTimer();
     setHovering(true);
     hoverTimerRef.current = window.setTimeout(startReveal, HOVER_REVEAL_MS);
-  }, [clearHoverTimer, embedUrl, stage, startReveal]);
+  }, [clearHoverTimer, hasDemo, stage, startReveal]);
 
   const handleStageLeave = useCallback(() => {
     clearHoverTimer();
@@ -86,9 +147,36 @@ export function ProjectDemoStage({
 
   useEffect(() => clearHoverTimer, [clearHoverTimer]);
 
+  useEffect(() => {
+    if (!embedUrl || stage === 'idle') return;
+    const raf = window.requestAnimationFrame(() => {
+      window.dispatchEvent(new Event('portfolio:cursor-recheck'));
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [stage, embedUrl]);
+
   return (
-    <div className={`device ${className}`.trim()} data-cursor="surface">
-      <div className="device-chrome pf-device-chrome">
+    <div
+      ref={deviceRef}
+      className={`device ${className}`.trim()}
+      data-cursor={embedUrl && stage !== 'idle' ? undefined : 'surface'}
+    >
+      <div
+        className="device-chrome pf-device-chrome"
+        onClick={(e) => {
+          if (!carouselSwipeEdges) return;
+          if ((e.target as HTMLElement | null)?.closest('button')) return;
+          const deviceEl = deviceRef.current;
+          const track = deviceEl?.closest('.pf-trio') as HTMLElement | null;
+          const item = deviceEl?.closest('.pf-trio__item') as HTMLElement | null;
+          if (!track || !item) return;
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          track.scrollTo({
+            left: item.offsetLeft - (track.clientWidth - item.clientWidth) / 2,
+            behavior: reduced ? 'auto' : 'smooth',
+          });
+        }}
+      >
         <div className="pf-device-chrome__left">
           {brandLogo ? (
             <AnimatedFrameTile
@@ -116,7 +204,7 @@ export function ProjectDemoStage({
             {primaryMedia?.url ?? project.links[0]?.url ?? project.slug}
           </span>
         </div>
-        {embedUrl && stage !== 'idle' && (
+        {hasDemo && stage !== 'idle' && (
           <button
             type="button"
             className="btn ghost btn--sm pf-chrome-reset"
@@ -141,12 +229,22 @@ export function ProjectDemoStage({
       </div>
 
       <div
+        ref={stageRef}
         className={`pf-stage${stage !== 'idle' ? ' pf-stage--open' : ''}`}
         onMouseEnter={handleStageEnter}
         onMouseLeave={handleStageLeave}
       >
-        {embedUrl && (stage === 'dissolving' || stage === 'live') &&
-          (hasError ? (
+        {hasDemo && (stage === 'dissolving' || stage === 'live') &&
+          (videoUrl ? (
+            <video
+              src={videoUrl}
+              controls
+              autoPlay
+              playsInline
+              loop
+              className="pf-stage__video"
+            />
+          ) : hasError ? (
             <div className="embed-fallback">
               <span className="mono">Embed blocked</span>
               <span>Open the live surface in a new tab if framing is restricted.</span>
@@ -182,7 +280,7 @@ export function ProjectDemoStage({
           </div>
         )}
 
-        {embedUrl && stage === 'idle' && (
+        {hasDemo && stage === 'idle' && (
           <div className="pf-stage__cta-wrap">
             <button
               type="button"
@@ -195,6 +293,13 @@ export function ProjectDemoStage({
               <span className="pf-stage__charge" aria-hidden="true" />
             </button>
           </div>
+        )}
+
+        {carouselSwipeEdges && hasDemo && stage === 'live' && (
+          <>
+            <span className="pf-stage__edge pf-stage__edge--left" aria-hidden="true" />
+            <span className="pf-stage__edge pf-stage__edge--right" aria-hidden="true" />
+          </>
         )}
       </div>
     </div>

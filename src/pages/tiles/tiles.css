@@ -143,13 +143,13 @@
 }
 
 .tiles-spotlight__desc {
-  font-size: 15px;
+  font-size: var(--text-base);
   line-height: 1.55;
 }
 
 .tiles-ref-btn {
   padding: 8px 12px;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .tiles-list-col {
@@ -252,7 +252,7 @@
 }
 
 .tiles-card__meta {
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .tiles-card__chevron,

@@ -70,6 +70,8 @@ export function AnimatedFrameTile({
               src={logoSrc}
               alt={logoAlt}
               className={`pf-frame-tile__logo${darkLogo ? ' pf-frame-tile__logo--dark' : ''}`}
+              loading="lazy"
+              decoding="async"
             />
           ) : (
             BRICK_ICONS[iconId].render()

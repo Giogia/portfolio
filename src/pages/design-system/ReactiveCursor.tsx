@@ -82,6 +82,7 @@ export function ReactiveCursor({ enabled }: ReactiveCursorProps) {
     let rx = 0;
     let ry = 0;
     let activeMag: HTMLElement | null = null;
+    let activeMagRect: DOMRect | null = null;
     let rafId = 0;
     let running = false;
 
@@ -90,6 +91,7 @@ export function ReactiveCursor({ enabled }: ReactiveCursorProps) {
         activeMag.style.transform = '';
         activeMag = null;
       }
+      activeMagRect = null;
       if (ringRef.current) {
         ringRef.current.style.width = '';
         ringRef.current.style.height = '';
@@ -123,8 +125,15 @@ export function ReactiveCursor({ enabled }: ReactiveCursorProps) {
       rafId = window.requestAnimationFrame(tick);
     };
 
-    const onMove = (e: MouseEvent) => {
-      const el = document.elementFromPoint(e.clientX, e.clientY);
+    let hidden = false;
+    let lastClientX = 0;
+    let lastClientY = 0;
+    let hasPointer = false;
+
+    const isIframeElement = (el: Element | null) =>
+      Boolean(el && (el.tagName === 'IFRAME' || el.closest('iframe')));
+
+    const syncCursorMode = (el: Element | null) => {
       const host = el?.closest('[data-cursor]');
       const nextMode = host?.getAttribute('data-cursor') ?? '';
       if (nextMode !== currentMode) {
@@ -132,13 +141,45 @@ export function ReactiveCursor({ enabled }: ReactiveCursorProps) {
         if (nextMode) body.classList.add(`cursor-${nextMode}`);
         currentMode = nextMode;
       }
+    };
+
+    const setHidden = (next: boolean) => {
+      if (next === hidden) return;
+      hidden = next;
+      body.classList.toggle('cursor-hidden', next);
+      if (next) {
+        releaseMag();
+        clearModes();
+      }
+    };
+
+    const onMove = (e: MouseEvent) => {
+      lastClientX = e.clientX;
+      lastClientY = e.clientY;
+      hasPointer = true;
+
+      const el =
+        e.target instanceof Element
+          ? e.target
+          : e.target instanceof Node
+            ? e.target.parentElement
+            : null;
+      if (isIframeElement(el)) {
+        setHidden(true);
+        return;
+      }
+      setHidden(false);
+      syncCursorMode(el);
 
       const mag = el?.closest<HTMLElement>('[data-magnetic]') ?? null;
       if (mag !== activeMag) releaseMag();
 
       if (mag) {
-        activeMag = mag;
-        const rect = mag.getBoundingClientRect();
+        if (!activeMagRect) {
+          activeMag = mag;
+          activeMagRect = mag.getBoundingClientRect();
+        }
+        const rect = activeMagRect;
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
         const pullX = (e.clientX - cx) * 0.14;
@@ -161,13 +202,75 @@ export function ReactiveCursor({ enabled }: ReactiveCursorProps) {
       startTick();
     };
 
+    const recheck = () => {
+      activeMagRect = null;
+      if (!hasPointer) return;
+      const el = document.elementFromPoint(lastClientX, lastClientY);
+      if (!el || isIframeElement(el)) {
+        setHidden(true);
+        return;
+      }
+      if (!hidden) {
+        syncCursorMode(el);
+        const mag = el.closest<HTMLElement>('[data-magnetic]') ?? null;
+        if (mag !== activeMag) releaseMag();
+      }
+    };
+
+    const onResize = () => {
+      activeMagRect = null;
+    };
+
+    const onOver = (e: Event) => {
+      if (isIframeElement(e.target as Element | null)) setHidden(true);
+    };
+    const onOut = (e: MouseEvent | PointerEvent) => {
+      if (isIframeElement(e.relatedTarget as Element | null)) {
+        setHidden(true);
+        return;
+      }
+      if (
+        e.relatedTarget === null &&
+        (isIframeElement(e.target as Element | null) ||
+          isIframeElement(document.elementFromPoint(e.clientX, e.clientY)) ||
+          e.clientX <= 0 ||
+          e.clientY <= 0 ||
+          e.clientX >= window.innerWidth ||
+          e.clientY >= window.innerHeight)
+      ) {
+        setHidden(true);
+      }
+    };
+    const onWindowBlur = () => {
+      if (document.activeElement?.tagName === 'IFRAME') setHidden(true);
+    };
+    const onDocLeave = () => setHidden(true);
+
     window.addEventListener('mousemove', onMove, { passive: true });
+    document.addEventListener('mouseover', onOver, { capture: true, passive: true });
+    document.addEventListener('pointerover', onOver, { capture: true, passive: true });
+    document.addEventListener('mouseout', onOut, { capture: true, passive: true });
+    document.addEventListener('pointerout', onOut, { capture: true, passive: true });
+    window.addEventListener('blur', onWindowBlur);
+    document.addEventListener('mouseleave', onDocLeave);
+    window.addEventListener('scroll', recheck, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+    window.addEventListener('portfolio:cursor-recheck', recheck);
 
     return () => {
       window.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseover', onOver, { capture: true });
+      document.removeEventListener('pointerover', onOver, { capture: true });
+      document.removeEventListener('mouseout', onOut, { capture: true });
+      document.removeEventListener('pointerout', onOut, { capture: true });
+      window.removeEventListener('blur', onWindowBlur);
+      document.removeEventListener('mouseleave', onDocLeave);
+      window.removeEventListener('scroll', recheck);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('portfolio:cursor-recheck', recheck);
       if (rafId) window.cancelAnimationFrame(rafId);
       releaseMag();
-      body.classList.remove('has-cursor');
+      body.classList.remove('has-cursor', 'cursor-hidden');
       clearModes();
     };
   }, [enabled]);

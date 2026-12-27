@@ -31,7 +31,7 @@ export function DesignSystemHero() {
 
       <div className="ds-hero__split">
         <p
-          className="ds-lead ds-hero-in"
+          className="ds-prose ds-hero-in"
           style={{ '--ds-in-delay': '100ms' } as CSSProperties}
           data-cursor="lens"
         >

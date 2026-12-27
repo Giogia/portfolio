@@ -13,7 +13,8 @@ import { ProjectBreakdown } from './ProjectBreakdown';
 import { ProjectDemoStage } from './ProjectDemoStage';
 import { ProjectDemoTrio } from './ProjectDemoTrio';
 import { StackBrickCluster } from './StackBrickCluster';
-import { ThesisPdfCarousel } from './ThesisPdfCarousel';
+// Thesis PDF visualization temporarily disabled in favor of a video live demo.
+// import { ThesisPdfCarousel } from './ThesisPdfCarousel';
 
 const FRAME_BRAND_LOGOS: Record<
   string,
@@ -121,6 +122,7 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
               </div>
 
               {(() => {
+                /* Thesis PDF split view temporarily commented out in favor of a video live demo.
                 if (project.id === 'neural-scene-rendering') {
                   return (
                     <div className="pf-thesis-split">
@@ -142,6 +144,7 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
                     </div>
                   );
                 }
+                */
                 const liveItems = project.media.filter((m) => Boolean(m.embedUrl));
                 if (liveItems.length > 1) {
                   return (
@@ -165,36 +168,9 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
               })()}
 
               <div className="pf-project__foot">
-                <div style={{ display: 'grid', gap: 20, minWidth: 0 }}>
-                  <p className="ds-prose reveal" data-cursor="lens">
-                    {project.summary}
-                  </p>
-                  <div className="cta-row reveal reveal-d1">
-                    <button
-                      type="button"
-                      className="btn ghost btn--sm"
-                      aria-expanded={isOpen}
-                      onClick={() => toggleBreakdown(project.id)}
-                      data-cursor="action"
-                      data-magnetic
-                    >
-                      {isOpen ? 'Hide breakdown −' : 'Engineering breakdown +'}
-                    </button>
-                    {project.links.map((link) => (
-                      <a
-                        key={link.url}
-                        href={link.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="btn btn--sm"
-                        data-cursor="action"
-                        data-magnetic
-                      >
-                        {link.label} ↗
-                      </a>
-                    ))}
-                  </div>
-                </div>
+                <p className="ds-prose pf-project__summary reveal" data-cursor="lens">
+                  {project.summary}
+                </p>
 
                 {project.stat && (
                   <div className="pf-project__stat reveal reveal-d2">
@@ -204,15 +180,33 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
                     </p>
                   </div>
                 )}
-              </div>
 
-              {isOpen && (
-                <ProjectBreakdown
-                  project={project}
-                  tones={stackTones}
-                  onClose={() => toggleBreakdown(project.id)}
-                />
-              )}
+                <div className="pf-project__actions reveal reveal-d1">
+                  <ProjectBreakdown
+                    project={project}
+                    tones={stackTones}
+                    isOpen={isOpen}
+                    onToggle={() => toggleBreakdown(project.id)}
+                  />
+                  {project.links.length > 0 && (
+                    <div className="pf-project__links">
+                      {project.links.map((link) => (
+                        <a
+                          key={link.url}
+                          href={link.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="btn btn--sm"
+                          data-cursor="action"
+                          data-magnetic
+                        >
+                          {link.label} ↗
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
             </article>
           );
         })}

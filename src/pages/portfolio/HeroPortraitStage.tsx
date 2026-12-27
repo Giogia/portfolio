@@ -42,9 +42,11 @@ export function HeroPortraitStage() {
   const scanTimerRef = useRef<number | null>(null);
   const scanningRef = useRef(false);
 
-  const reducedMotion =
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [reducedMotion] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
 
   const stopScan = useCallback(() => {
     if (scanTimerRef.current !== null) {
@@ -164,6 +166,8 @@ export function HeroPortraitStage() {
                   alt="Portrait of Giovanni Tommasi"
                   className="koto-photo-slot"
                   style={{ objectPosition: 'center 20%' }}
+                  width={683}
+                  height={683}
                   fetchPriority="high"
                   decoding="async"
                 />

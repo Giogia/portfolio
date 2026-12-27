@@ -44,6 +44,27 @@ function AppShell() {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [pathname]);
 
+  useEffect(() => {
+    let timer: number | null = null;
+    const onScrollActivity = () => {
+      document.body.classList.add('is-page-scrolling');
+      if (timer !== null) window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        timer = null;
+        document.body.classList.remove('is-page-scrolling');
+        window.dispatchEvent(new Event('portfolio:cursor-recheck'));
+      }, 400);
+    };
+    window.addEventListener('scroll', onScrollActivity, { passive: true });
+    window.addEventListener('wheel', onScrollActivity, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScrollActivity);
+      window.removeEventListener('wheel', onScrollActivity);
+      if (timer !== null) window.clearTimeout(timer);
+      document.body.classList.remove('is-page-scrolling');
+    };
+  }, []);
+
   const isHome = pathname === '/';
 
   const navItems = isHome ? (

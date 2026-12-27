@@ -29,7 +29,7 @@ export function AboutSection({ profile }: AboutSectionProps) {
         <h2 className="ds-display reveal pf-about-title" data-cursor="difference">
           Built to ship.
         </h2>
-        <p className="ds-lead pf-about-lead reveal reveal-d1" data-cursor="lens">
+        <p className="ds-prose pf-about-lead reveal reveal-d1" data-cursor="lens">
           {profile?.seeking ??
             'Open to UX Engineer, Design Engineer, and Product SWE roles across Europe.'}
         </p>
@@ -94,7 +94,7 @@ export function AboutSection({ profile }: AboutSectionProps) {
                 </span>
                 <span className="soft">{edu.period}</span>
               </div>
-              <p style={{ fontWeight: 600, fontSize: 18 }}>{edu.degree}</p>
+              <p className="pf-edu-degree">{edu.degree}</p>
               <p className="ds-prose">{edu.details}</p>
             </div>
           );

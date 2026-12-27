@@ -47,4 +47,26 @@ export default defineConfig({
     port: 8080,
     strictPort: true,
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (
+            id.includes('node_modules/react/') ||
+            id.includes('node_modules/react-dom/') ||
+            id.includes('node_modules/react-router') ||
+            id.includes('node_modules/scheduler/')
+          ) {
+            return 'react-vendor';
+          }
+          if (
+            id.includes('/src/components/bricks/icons/') ||
+            id.includes('/src/components/bricks/brickDescriptions.ts')
+          ) {
+            return 'brick-icons';
+          }
+        },
+      },
+    },
+  },
 });

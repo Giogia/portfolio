@@ -10,6 +10,26 @@ body.has-cursor a,
 body.has-cursor button {
   cursor: none;
 }
+body.has-cursor iframe {
+  cursor: auto;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.is-page-scrolling .device iframe {
+    pointer-events: none;
+  }
+}
+body.has-cursor.cursor-hidden .cursor-dot {
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+body.has-cursor.cursor-hidden .cursor-ring {
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  border-width: 0 !important;
+  background: transparent !important;
+}
 
 @media (max-width: 720px), (hover: none) and (pointer: coarse) {
   body.has-cursor,
@@ -274,7 +294,7 @@ body.has-cursor.cursor-chip .cursor-ring {
 .ds-prose {
   max-width: var(--measure-prose);
   color: var(--muted);
-  font-size: 17px;
+  font-size: var(--text-base);
   font-weight: 400;
   line-height: var(--leading-body);
 }

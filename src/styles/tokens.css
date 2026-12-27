@@ -32,7 +32,7 @@
   /* Type Scale & Rhythm */
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
-  --text-base: 1rem;
+  --text-base: clamp(1rem, 0.94rem + 0.3vw, 1.125rem);
   --text-lg: 1.125rem;
   --text-xl: clamp(1.25rem, 2.2vw, 1.5rem);
   --text-display: clamp(2.25rem, 5.8vw, 4rem);
