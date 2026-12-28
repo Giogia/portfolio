@@ -1,9 +1,7 @@
 import abbotLogo from '../../../assets/logos/Abbot.png';
 import {
-  BRICK_TRIADS,
   KineticBrickStage,
   TiledMediaCanvas,
-  type BrickTone,
   type TiledProceduralScene,
 } from '../../components/bricks';
 import type { ProfileDataset, ProjectEntry } from '../../data/schema';
@@ -20,12 +18,6 @@ const ARCHIVE_VISUALS: Record<
 
 const PROOF_LOGO_TILES: Record<string, { src: string; alt: string; tone: string }> = {
   'abbot-avi-2018': { src: abbotLogo, alt: 'Abbot — AVI 2018', tone: 'petrol-teal' },
-};
-
-const PROOF_STACK_TONES: Record<string, readonly BrickTone[]> = {
-  'video-manager': ['cobalt-ink', 'petrol-teal', 'cyan-pulse'],
-  'abbot-avi-2018': ['obsidian', 'sun-amber', 'warm-tan'],
-  'hash-code-2022': ['cobalt-ink', 'volt-lime'],
 };
 
 interface SupportingProofSectionProps {
@@ -61,9 +53,7 @@ export function SupportingProofSection({
         </h2>
 
         <div className="work-list" style={{ marginTop: 32 }}>
-          {secondary.map((item, idx) => {
-            const stackTones = PROOF_STACK_TONES[item.id] ?? BRICK_TRIADS[item.triad].tones;
-            return (
+          {secondary.map((item, idx) => (
               <div
                 key={item.id}
                 className={`work-row reveal${idx % 2 === 1 ? ' reveal-d1' : ''}`}
@@ -93,7 +83,6 @@ export function SupportingProofSection({
                   <span className="mono soft">{item.tags[0] ?? item.role}</span>
                   <StackBrickCluster
                     icons={item.brickIds}
-                    tones={stackTones}
                     maxCount={3}
                     intervalMs={2900 + idx * 340}
                     leading={
@@ -116,8 +105,7 @@ export function SupportingProofSection({
                   />
                 </div>
               </div>
-            );
-          })}
+          ))}
         </div>
 
         {archive.length > 0 && (
@@ -150,7 +138,6 @@ export function SupportingProofSection({
                     {item.brickIds.length > 0 && (
                       <StackBrickCluster
                         icons={item.brickIds}
-                        maxCount={4}
                         intervalMs={3000 + idx * 340}
                         className="pf-archive-row__tiles"
                       />

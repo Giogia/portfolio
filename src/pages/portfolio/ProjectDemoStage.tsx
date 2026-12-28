@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   TechBrick,
   TiledMediaCanvas,
-  type BrickTone,
   type TiledProceduralScene,
 } from '../../components/bricks';
 import type { ProjectEntry, ProjectMedia } from '../../data/schema';
@@ -11,10 +10,12 @@ import { AnimatedFrameTile } from './AnimatedFrameTile';
 interface ProjectDemoStageProps {
   project: ProjectEntry;
   media?: ProjectMedia;
-  stackTones: readonly BrickTone[];
   brandLogo?: { src: string; alt: string; tone: string; darkLogo?: boolean };
   preset: { scene: TiledProceduralScene; paletteIndex: number; tileSize: number };
   carouselSwipeEdges?: boolean;
+  revealTrigger?: number;
+  closeTrigger?: number;
+  onClose?: () => void;
   className?: string;
 }
 
@@ -25,13 +26,19 @@ const HOVER_REVEAL_MS = 1800;
 export function ProjectDemoStage({
   project,
   media,
-  stackTones,
   brandLogo,
   preset,
   carouselSwipeEdges = false,
+  revealTrigger = 0,
+  closeTrigger = 0,
+  onClose,
   className = '',
 }: ProjectDemoStageProps) {
   const [stage, setStage] = useState<StageState>('idle');
+  const stageStateRef = useRef<StageState>('idle');
+  stageStateRef.current = stage;
+  const prevRevealTriggerRef = useRef(revealTrigger);
+  const prevCloseTriggerRef = useRef(closeTrigger);
   const [dissolveDuration, setDissolveDuration] = useState(1.85);
   const [hovering, setHovering] = useState(false);
   const [hasError, setHasError] = useState(false);
@@ -130,12 +137,17 @@ export function ProjectDemoStage({
     setStage('live');
   }, []);
 
-  const resetToVisual = useCallback(() => {
+  const resetStageLocal = useCallback(() => {
     clearHoverTimer();
     setHovering(false);
     setHasError(false);
     setStage('idle');
   }, [clearHoverTimer]);
+
+  const resetToVisual = useCallback(() => {
+    resetStageLocal();
+    onClose?.();
+  }, [onClose, resetStageLocal]);
 
   const handleStageEnter = useCallback(() => {
     if (!hasDemo || stage !== 'idle') return;
@@ -151,6 +163,22 @@ export function ProjectDemoStage({
   }, [clearHoverTimer]);
 
   useEffect(() => clearHoverTimer, [clearHoverTimer]);
+
+  useEffect(() => {
+    if (revealTrigger === prevRevealTriggerRef.current) return;
+    prevRevealTriggerRef.current = revealTrigger;
+    if (stageStateRef.current === 'idle') {
+      startReveal();
+    }
+  }, [revealTrigger, startReveal]);
+
+  useEffect(() => {
+    if (closeTrigger === prevCloseTriggerRef.current) return;
+    prevCloseTriggerRef.current = closeTrigger;
+    if (stageStateRef.current !== 'idle') {
+      resetStageLocal();
+    }
+  }, [closeTrigger, resetStageLocal]);
 
   useEffect(() => {
     if (!embedUrl || stage === 'idle') return;
@@ -190,13 +218,11 @@ export function ProjectDemoStage({
               logoTone={brandLogo.tone}
               darkLogo={brandLogo.darkLogo}
               icons={project.brickIds}
-              iconTones={stackTones}
               intervalMs={2600}
             />
           ) : (
             <TechBrick
               icon={project.brickIds[0]}
-              tone={stackTones[0]}
               size="sm"
               animateIcon
               cycleIcons={project.brickIds}

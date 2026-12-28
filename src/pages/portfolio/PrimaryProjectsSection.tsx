@@ -3,11 +3,7 @@ import miaLogo from '../../../assets/logos/Mia-Platform-2x.png';
 import fankeeLogo from '../../../assets/logos/Fankee-2x.png';
 import politecnicoLogo from '../../../assets/logos/Politecnico-2x.png';
 import jiaoTongLogo from '../../../assets/logos/JiaoTong-2x.png';
-import {
-  BRICK_TRIADS,
-  type BrickTone,
-  type TiledProceduralScene,
-} from '../../components/bricks';
+import type { TiledProceduralScene } from '../../components/bricks';
 import type { ProjectEntry } from '../../data/schema';
 import { ProjectBreakdown } from './ProjectBreakdown';
 import { ProjectDemoStage } from './ProjectDemoStage';
@@ -37,15 +33,8 @@ interface VisualPreset {
   tileSize: number;
 }
 
-const PROJECT_STACK_TONES: Record<string, readonly BrickTone[]> = {
-  'mia-design-system': ['cobalt-ink', 'cyan-pulse', 'warm-tan', 'obsidian'],
-  'fankee-fan-platform': ['electric-violet', 'bubble-pink', 'plum-maroon', 'sun-amber'],
-  'room-planner-webgl': ['petrol-teal', 'sun-amber', 'obsidian', 'cyan-pulse'],
-  'neural-scene-rendering': ['deep-espresso', 'aws-tangerine', 'sun-amber', 'warm-tan'],
-};
-
 const VISUAL_PRESETS: Record<string, VisualPreset> = {
-  'mia-design-system': { scene: 'diagonal-wave', paletteIndex: 2, tileSize: 22 },
+  'mia-design-system': { scene: 'component-blocks', paletteIndex: 2, tileSize: 15 },
   'fankee-fan-platform': { scene: 'diagonal-wave', paletteIndex: 1, tileSize: 18 },
   'room-planner-webgl': { scene: 'house-3d', paletteIndex: 0, tileSize: 15 },
   'neural-scene-rendering': { scene: 'neural-raytrace', paletteIndex: 3, tileSize: 15 },
@@ -65,7 +54,6 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
     <section className="ds-band" id="work" aria-label="Primary case studies">
       <div className="pf-projects">
         {projects.map((project, idx) => {
-          const stackTones = PROJECT_STACK_TONES[project.id] ?? BRICK_TRIADS[project.triad].tones;
           const isOpen = Boolean(openBreakdowns[project.id]);
           const preset = VISUAL_PRESETS[project.id] ?? {
             scene: 'diagonal-wave' as const,
@@ -97,7 +85,7 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
                 <StackBrickCluster
                   className="reveal reveal-d2"
                   icons={project.brickIds}
-                  tones={stackTones}
+                  maxCount={8}
                   intervalMs={2700 + idx * 320}
                   ariaLabel="Project stack"
                   trailing={(PROJECT_LOGO_TILES[project.id] ?? []).map((logo) => (
@@ -128,7 +116,6 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
                     <div className="pf-thesis-split">
                       <ProjectDemoStage
                         project={project}
-                        stackTones={stackTones}
                         brandLogo={FRAME_BRAND_LOGOS[project.id]}
                         preset={preset}
                         className="reveal"
@@ -151,7 +138,6 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
                     <ProjectDemoTrio
                       project={project}
                       items={liveItems}
-                      stackTones={stackTones}
                       brandLogo={FRAME_BRAND_LOGOS[project.id]}
                     />
                   );
@@ -159,7 +145,6 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
                 return (
                   <ProjectDemoStage
                     project={project}
-                    stackTones={stackTones}
                     brandLogo={FRAME_BRAND_LOGOS[project.id]}
                     preset={preset}
                     className="reveal"
@@ -184,7 +169,6 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
                 <div className="pf-project__actions reveal reveal-d1">
                   <ProjectBreakdown
                     project={project}
-                    tones={stackTones}
                     isOpen={isOpen}
                     onToggle={() => toggleBreakdown(project.id)}
                   />

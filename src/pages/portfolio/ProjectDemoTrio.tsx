@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { BrickTone, TiledProceduralScene } from '../../components/bricks';
+import type { TiledProceduralScene } from '../../components/bricks';
 import type { ProjectEntry, ProjectMedia } from '../../data/schema';
 import { ProjectDemoStage } from './ProjectDemoStage';
 
 interface ProjectDemoTrioProps {
   project: ProjectEntry;
   items: ProjectMedia[];
-  stackTones: readonly BrickTone[];
   brandLogo?: { src: string; alt: string; tone: string; darkLogo?: boolean };
 }
 
@@ -31,13 +30,20 @@ function shortLabel(item: ProjectMedia): string {
 export function ProjectDemoTrio({
   project,
   items,
-  stackTones,
   brandLogo,
 }: ProjectDemoTrioProps) {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const rafRef = useRef(0);
   const initialIdx = Math.min(1, Math.max(0, items.length - 1));
   const [activeIdx, setActiveIdx] = useState(initialIdx);
+  const [revealTriggers, setRevealTriggers] = useState<Record<number, number>>({});
+  const [closeAllCount, setCloseAllCount] = useState(0);
+
+  const handleStageClose = useCallback(() => {
+    if (typeof window !== 'undefined' && window.matchMedia('(max-width: 720px)').matches) {
+      setCloseAllCount((n) => n + 1);
+    }
+  }, []);
 
   const syncActive = useCallback(() => {
     rafRef.current = 0;
@@ -75,6 +81,10 @@ export function ProjectDemoTrio({
         behavior: reduced ? 'auto' : 'smooth',
       });
       setActiveIdx(clamped);
+      setRevealTriggers((prev) => ({
+        ...prev,
+        [clamped]: (prev[clamped] ?? 0) + 1,
+      }));
     },
     [items.length]
   );
@@ -112,10 +122,12 @@ export function ProjectDemoTrio({
             <ProjectDemoStage
               project={project}
               media={item}
-              stackTones={stackTones}
               brandLogo={brandLogo}
               preset={TRIO_PRESETS[i % TRIO_PRESETS.length]}
               carouselSwipeEdges
+              revealTrigger={revealTriggers[i] ?? 0}
+              closeTrigger={closeAllCount}
+              onClose={handleStageClose}
             />
           </div>
         ))}

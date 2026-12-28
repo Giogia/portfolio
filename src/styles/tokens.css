@@ -7,8 +7,8 @@
 :root,
 [data-theme='light'] {
   /* Editorial Surfaces & Ink */
-  --paper: #f7f5f0;
-  --paper-2: #efece5;
+  --paper: #faf9f6;
+  --paper-2: #f3f1eb;
   --ink: #141414;
   --ink-deep: #0a0a0a;
   --ink-soft: rgba(20, 20, 20, 0.58);
@@ -17,7 +17,7 @@
   --line-strong: rgba(20, 20, 20, 0.28);
 
   /* Tonal Steps & Glass Chrome */
-  --tonal-1: #f0ede6;
+  --tonal-1: #f4f2ec;
   --tonal-2: #e5e1d6;
   --tonal-3: #d8d3c7;
   --glass: rgba(228, 224, 214, 0.55);

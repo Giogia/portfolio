@@ -2,6 +2,7 @@ import { isValidElement } from 'react';
 import { BRICK_ICONS, type BrickIconId } from './brickIcons';
 import { KOTO_PALETTE, type BrickTone } from './brickPalettes';
 import {
+  sampleComponentBlocks,
   sampleHouse3D,
   sampleNeuralRaytrace,
   sampleRagChat,
@@ -15,7 +16,8 @@ export type TiledProceduralScene =
   | 'house-3d'
   | 'neural-raytrace'
   | 'rag-chat'
-  | 'video-timeline';
+  | 'video-timeline'
+  | 'component-blocks';
 
 export interface TiledBandPalette {
   id: string;
@@ -69,15 +71,17 @@ export const TILED_PALETTES: readonly TiledBandPalette[] = [
     ],
   },
   {
-    id: 'koto-volt-earth',
-    label: 'Olive & Volt',
+    id: 'mia-spectrum',
+    label: 'Mia Spectrum',
     bands: [
-      band('obsidian', 'node', '·'),
-      band('moss-olive', 'python', '×'),
-      band('cobalt-ink', 'react', '✚'),
-      band('warm-tan', 'typescript', '▪'),
-      band('volt-lime', 'vite', '✦'),
-      band('sun-amber', 'swift', '●'),
+      { tone: 'electric-violet', bg: '#5F36DC', fg: '#F7F5FF', icon: 'typescript', glyph: '×' },
+      { tone: 'crimson-core', bg: '#EF4042', fg: '#0D1117', icon: 'react', glyph: '✚' },
+      { tone: 'cobalt-ink', bg: '#178FFF', fg: '#0A121C', icon: 'node', glyph: '·' },
+      { tone: 'moss-olive', bg: '#2DB57E', fg: '#0B1712', icon: 'css', glyph: '❖' },
+      { tone: 'aws-tangerine', bg: '#FF9A33', fg: '#140D05', icon: 'vite', glyph: '✦' },
+      { tone: 'electric-violet', bg: '#EFEBFB', fg: '#24194A', icon: 'figma', glyph: '·' },
+      { tone: 'cyan-pulse', bg: '#E7F3FE', fg: '#102A43', icon: 'css', glyph: '·' },
+      { tone: 'warm-tan', bg: '#F8F9FB', fg: '#2A3036', icon: 'javascript', glyph: '·' },
     ],
   },
   {
@@ -140,6 +144,10 @@ export function sampleProceduralField(
 
   if (scene === 'video-timeline') {
     return sampleVideoTimeline(nx, ny, t);
+  }
+
+  if (scene === 'component-blocks') {
+    return sampleComponentBlocks(nx, ny, t, aspect);
   }
 
   // 'tower-scroll': Hyperboloid cooling-tower silhouette with upward scrolling color bands

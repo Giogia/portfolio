@@ -67,7 +67,7 @@ export function TechBrick({
   const activeIcon = hasCycle ? cycleIcons![effectiveIndex] : icon;
 
   const meta = BRICK_ICONS[activeIcon];
-  const colorSlot = tone ?? category ?? meta.category;
+  const colorSlot = tone ?? category ?? meta.tone;
   const resolvedLabel = label ?? meta.label;
   const needsEdge = colorSlot === 'chalk' || colorSlot === 'obsidian';
   const useStage = animateIcon || hasCycle;

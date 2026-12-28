@@ -15,7 +15,7 @@
       "featured": true,
       "triad": "aws-deployed",
       "tags": ["Web + Mobile", "NDA-Safe Public", "Media UI", "Responsive"],
-      "brickIds": ["react", "typescript", "css", "figma"],
+      "brickIds": ["react", "reactnative", "expo", "typescript", "nextjs", "tailwind", "css", "figma", "supabase", "vercel", "jest", "maestro", "posthog", "sentry", "amplitude", "firebase", "gsap", "radix", "zustand", "aws"],
       "summary": "Public-facing fan-engagement platform spanning web and mobile experiences. Focuses on browsing artist releases, responsive media-library navigation, and accessible audio playback ergonomics across screen sizes.",
       "highlights": [
         "Built responsive browsing and track-playback interfaces across mobile and desktop viewports.",
@@ -332,7 +332,7 @@
       "featured": false,
       "triad": "terminal-shader",
       "tags": ["Archive", "TypeScript", "Applied AI"],
-      "brickIds": ["typescript", "react", "nextjs", "claude", "vercel"],
+      "brickIds": ["typescript", "react", "nextjs", "tailwind", "radix", "zustand", "python", "claude", "vercel"],
       "summary": "End-to-end RAG chatbot challenge pairing a TypeScript frontend and backend service.",
       "highlights": ["Full-stack TypeScript monorepo (`frontend` + `backend` + `docs`)."],
       "media": [],

@@ -1,17 +1,16 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { BRICK_ICONS, TechBrick, type BrickTone } from '../../components/bricks';
+import { BRICK_ICONS, TechBrick } from '../../components/bricks';
 import type { ProjectEntry } from '../../data/schema';
 import { useIsActiveInView } from '../../hooks/useIsActiveInView';
 import { useBreakdownMorph } from './useBreakdownMorph';
 
 interface ProjectBreakdownProps {
   project: ProjectEntry;
-  tones: readonly BrickTone[];
   isOpen: boolean;
   onToggle: () => void;
 }
 
-export function ProjectBreakdown({ project, tones, isOpen, onToggle }: ProjectBreakdownProps) {
+export function ProjectBreakdown({ project, isOpen, onToggle }: ProjectBreakdownProps) {
   const [step, setStep] = useState(0);
   const rootRef = useRef<HTMLDivElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
@@ -41,7 +40,7 @@ export function ProjectBreakdown({ project, tones, isOpen, onToggle }: ProjectBr
   const activeIdx = count > 0 ? step % count : 0;
   const activeIconId = project.brickIds[activeIdx];
   const activeMeta = activeIconId ? BRICK_ICONS[activeIconId] : null;
-  const activeTone = tones[activeIdx % Math.max(tones.length, 1)];
+  const activeTone = activeMeta?.tone;
   const next = () => setStep((s) => s + 1);
 
   return (

@@ -939,6 +939,158 @@
           "url": "https://www.instagram.com/giogia.s/"
         }
       ]
+    },
+    {
+      "id": "gsap",
+      "label": "GSAP",
+      "category": "frontend",
+      "defaultTone": "volt-lime",
+      "group": "frontend",
+      "url": "https://gsap.com",
+      "featured": false,
+      "description": "High-frame-rate timeline choreography and scroll-linked motion for responsive, media-rich web interfaces.",
+      "usedIn": [
+        {
+          "label": "All GitHub Repos",
+          "url": "https://github.com/Giogia?tab=repositories&q=&type=&language=&sort=stargazers"
+        }
+      ]
+    },
+    {
+      "id": "radix",
+      "label": "Radix UI",
+      "category": "frontend",
+      "defaultTone": "obsidian",
+      "group": "frontend",
+      "url": "https://www.radix-ui.com",
+      "featured": true,
+      "description": "Accessible, unstyled UI primitives (tabs, dialogs, scroll areas, avatars) powering keyboard-friendly React and Next.js interfaces including RAG Chatbot.",
+      "usedIn": [
+        {
+          "label": "RAG Chatbot Live",
+          "url": "https://eloquent-ai-challenge.vercel.app"
+        },
+        {
+          "label": "RAG Chatbot Repo",
+          "url": "https://github.com/Giogia/Rag-Chatbot-Eloquent-AI"
+        }
+      ]
+    },
+    {
+      "id": "zustand",
+      "label": "Zustand",
+      "category": "frontend",
+      "defaultTone": "deep-espresso",
+      "group": "frontend",
+      "url": "https://zustand-demo.pmnd.rs",
+      "featured": true,
+      "description": "Minimal, hook-first React state management powering conversational UI state in RAG Chatbot and production web applications.",
+      "usedIn": [
+        {
+          "label": "RAG Chatbot Live",
+          "url": "https://eloquent-ai-challenge.vercel.app"
+        },
+        {
+          "label": "RAG Chatbot Repo",
+          "url": "https://github.com/Giogia/Rag-Chatbot-Eloquent-AI"
+        }
+      ]
+    },
+    {
+      "id": "posthog",
+      "label": "PostHog",
+      "category": "systems",
+      "defaultTone": "aws-tangerine",
+      "group": "cloud",
+      "url": "https://posthog.com",
+      "featured": true,
+      "description": "Product analytics, session insights, and feature-flag experimentation across production web and mobile apps.",
+      "usedIn": [
+        {
+          "label": "All GitHub Repos",
+          "url": "https://github.com/Giogia?tab=repositories&q=&type=&language=&sort=stargazers"
+        }
+      ]
+    },
+    {
+      "id": "sentry",
+      "label": "Sentry",
+      "category": "systems",
+      "defaultTone": "plum-maroon",
+      "group": "cloud",
+      "url": "https://sentry.io",
+      "featured": true,
+      "description": "Real-time crash reporting, stack-trace diagnostics, and release health monitoring across iOS, Android, and Next.js surfaces.",
+      "usedIn": [
+        {
+          "label": "All GitHub Repos",
+          "url": "https://github.com/Giogia?tab=repositories&q=&type=&language=&sort=stargazers"
+        }
+      ]
+    },
+    {
+      "id": "amplitude",
+      "label": "Amplitude",
+      "category": "systems",
+      "defaultTone": "cobalt-ink",
+      "group": "cloud",
+      "url": "https://amplitude.com",
+      "featured": false,
+      "description": "Event taxonomy, funnel telemetry, and retention analytics across browser and server-side web flows.",
+      "usedIn": [
+        {
+          "label": "All GitHub Repos",
+          "url": "https://github.com/Giogia?tab=repositories&q=&type=&language=&sort=stargazers"
+        }
+      ]
+    },
+    {
+      "id": "firebase",
+      "label": "Firebase",
+      "category": "mobile",
+      "defaultTone": "sun-amber",
+      "group": "cloud",
+      "url": "https://firebase.google.com",
+      "featured": false,
+      "description": "Native push-notification delivery and cross-platform cloud messaging across iOS and Android mobile apps.",
+      "usedIn": [
+        {
+          "label": "All GitHub Repos",
+          "url": "https://github.com/Giogia?tab=repositories&q=&type=&language=&sort=stargazers"
+        }
+      ]
+    },
+    {
+      "id": "aws",
+      "label": "AWS",
+      "category": "systems",
+      "defaultTone": "aws-tangerine",
+      "group": "cloud",
+      "url": "https://aws.amazon.com",
+      "featured": false,
+      "description": "Cloud object storage (S3 presigned media delivery) and serverless Lambda workflows powering media-rich web applications.",
+      "usedIn": [
+        {
+          "label": "All GitHub Repos",
+          "url": "https://github.com/Giogia?tab=repositories&q=&type=&language=&sort=stargazers"
+        }
+      ]
+    },
+    {
+      "id": "maestro",
+      "label": "Maestro",
+      "category": "mobile",
+      "defaultTone": "electric-violet",
+      "group": "cloud",
+      "url": "https://maestro.mobile.dev",
+      "featured": true,
+      "description": "Automated end-to-end UI testing flows for native iOS and Android apps across real user journeys.",
+      "usedIn": [
+        {
+          "label": "All GitHub Repos",
+          "url": "https://github.com/Giogia?tab=repositories&q=&type=&language=&sort=stargazers"
+        }
+      ]
     }
   ],
   "triads": [

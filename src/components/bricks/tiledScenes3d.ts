@@ -262,3 +262,146 @@ export function sampleVideoTimeline(nx: number, ny: number, t: number): number {
   const block = Math.sin((bx * 1.7 + by * 2.3) - t * 1.6) * 0.22;
   return clamp01(0.5 + step + block);
 }
+
+function hash2D(a: number, b: number): number {
+  const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453123;
+  return s - Math.floor(s);
+}
+
+function smoothstep(edge0: number, edge1: number, x: number): number {
+  const u = clamp01((x - edge0) / (edge1 - edge0));
+  return u * u * (3 - 2 * u);
+}
+
+function sdHexPointy(x: number, y: number, r: number): number {
+  const ax = Math.abs(x);
+  const ay = Math.abs(y);
+  return Math.max(ax, ax * 0.5 + ay * 0.8660254) - r;
+}
+
+const MIA_INDIGO = 0.0625;
+const MIA_RED = 0.1875;
+const MIA_BLUE = 0.3125;
+const MIA_GREEN = 0.4375;
+const MIA_ORANGE = 0.5625;
+
+const MIA_RING_COLORS = [
+  MIA_INDIGO,
+  MIA_RED,
+  MIA_BLUE,
+  MIA_GREEN,
+  MIA_ORANGE,
+] as const;
+
+interface MiaRingSpec {
+  group: 'tl' | 'tr' | 'bl' | 'small';
+  x: number;
+  y: number;
+  r: number;
+  thick: number;
+  colorIdx: number;
+  colorPeriod: number;
+  wx: number;
+  wy: number;
+  ampX: number;
+  ampY: number;
+  breathW: number;
+  phase: number;
+}
+
+const MIA_RINGS: readonly MiaRingSpec[] = [
+  // 3 big cropped corner framing hollow rings
+  { group: 'tl', x: -0.04, y: -0.5, r: 0.4, thick: 0.12, colorIdx: 0, colorPeriod: 6.8, wx: 0.34, wy: 0.28, ampX: 0.026, ampY: 0.022, breathW: 0.55, phase: 0.2 },
+  { group: 'tr', x: -0.04, y: -0.52, r: 0.41, thick: 0.12, colorIdx: 4, colorPeriod: 7.9, wx: 0.3, wy: 0.35, ampX: 0.028, ampY: 0.022, breathW: 0.48, phase: 2.1 },
+  { group: 'bl', x: 0.14, y: 0.58, r: 0.4, thick: 0.12, colorIdx: 2, colorPeriod: 9.0, wx: 0.36, wy: 0.31, ampX: 0.026, ampY: 0.02, breathW: 0.52, phase: 4.0 },
+  // 3 small standalone floating hollow rings (3 big + 3 small balance)
+  { group: 'small', x: 0.12, y: -0.18, r: 0.148, thick: 0.052, colorIdx: 3, colorPeriod: 4.8, wx: 0.56, wy: 0.44, ampX: 0.085, ampY: 0.068, breathW: 0.72, phase: 0.9 },
+  { group: 'small', x: 0.44, y: 0.22, r: 0.152, thick: 0.053, colorIdx: 1, colorPeriod: 5.5, wx: 0.48, wy: 0.58, ampX: 0.078, ampY: 0.065, breathW: 0.64, phase: 2.8 },
+  { group: 'small', x: -0.24, y: 0.02, r: 0.144, thick: 0.051, colorIdx: 1, colorPeriod: 5.1, wx: 0.62, wy: 0.47, ampX: 0.082, ampY: 0.072, breathW: 0.68, phase: 4.6 },
+];
+
+function pickRingColor(ringIdx: number, baseIdx: number, cEpoch: number): number {
+  if (cEpoch <= 0) return baseIdx;
+  const shift = 1 + Math.floor(hash2D(ringIdx * 3.7 + cEpoch * 5.3, cEpoch * 2.9 + 1.1) * 4);
+  return (baseIdx + shift) % MIA_RING_COLORS.length;
+}
+
+/**
+ * Balanced 3-big + 3-small hollow pointy-top Mia-Platform hexagon rings
+ * (3 cropped corner brackets + 3 floating interior rings) with sweeping
+ * two-tone color washes over a delicate drifting pastel background
+ * (Lavender / Sky / Crisp Cloud). 8-band dither-proof centers.
+ */
+export function sampleComponentBlocks(
+  nx: number,
+  ny: number,
+  t: number,
+  aspect: number
+): number {
+  const px = (nx - 0.5) * aspect;
+  const py = ny - 0.5;
+  const hw = aspect * 0.5;
+  const sx = Math.min(1, aspect / 1.45);
+  const narrow = aspect < 1.35;
+  const cornerScale = narrow ? 0.78 : 1;
+  const cornerPad = narrow ? 0.04 : 0;
+
+  for (let i = 0; i < MIA_RINGS.length; i += 1) {
+    const ring = MIA_RINGS[i];
+    const isSmall = ring.group === 'small';
+    const rScale = isSmall ? (narrow ? 0.88 : 1) : cornerScale;
+    const moveX = isSmall && narrow ? 0.72 : rScale;
+    const moveY = isSmall && narrow ? 0.78 : rScale;
+
+    const baseX = isSmall
+      ? ring.x * sx
+      : ring.group === 'tr'
+        ? hw + ring.x + cornerPad
+        : -hw + ring.x - cornerPad;
+    const baseY = isSmall
+      ? ring.y
+      : ring.group === 'bl'
+        ? ring.y + cornerPad
+        : ring.y - cornerPad;
+
+    const floatX = Math.sin(t * ring.wx + ring.phase) * ring.ampX * moveX;
+    const floatY = Math.cos(t * ring.wy + ring.phase) * ring.ampY * moveY;
+    const wave = Math.sin(baseX * 2.0 + baseY * 1.6 - t * 0.95);
+
+    const cx = baseX + floatX;
+    const cy = baseY + floatY + wave * 0.022;
+
+    const resize = isSmall
+      ? 0.9 + 0.13 * Math.sin(t * ring.breathW + ring.phase) + 0.04 * wave
+      : 0.92 + 0.1 * Math.sin(t * ring.breathW + ring.phase) + 0.04 * wave;
+
+    const curR = ring.r * resize * rScale;
+    const curThick = ring.thick * resize * rScale;
+    if (curR <= 0.02) continue;
+
+    const d = sdHexPointy(px - cx, py - cy, curR);
+    if (d <= 0 && d >= -curThick) {
+      const cElapsed = t + ring.phase * 1.1;
+      const cEpoch = Math.floor(cElapsed / ring.colorPeriod);
+      const cp = (cElapsed - cEpoch * ring.colorPeriod) / ring.colorPeriod;
+      const curColorIdx = pickRingColor(i, ring.colorIdx, cEpoch);
+      if (cp >= 0.62) {
+        let nextColorIdx = pickRingColor(i, ring.colorIdx, cEpoch + 1);
+        if (nextColorIdx === curColorIdx) {
+          nextColorIdx = (curColorIdx + 1) % MIA_RING_COLORS.length;
+        }
+        const diag = clamp01(((px - cx) * 0.65 + (py - cy) * 0.55) / (curR * 2) + 0.5);
+        if (diag < smoothstep(0.62, 1.0, cp)) {
+          return MIA_RING_COLORS[nextColorIdx];
+        }
+      }
+      return MIA_RING_COLORS[curColorIdx];
+    }
+  }
+
+  const bgWave =
+    0.5 +
+    0.32 * Math.sin(nx * 3.1 + ny * 2.2 - t * 0.38) +
+    0.18 * Math.cos(nx * 2.4 - ny * 3.0 + t * 0.29);
+  return 0.72 + smoothstep(0.12, 0.85, bgWave) * 0.24;
+}

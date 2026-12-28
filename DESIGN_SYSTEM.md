@@ -20,11 +20,11 @@ Controlled via `:root` / `[data-theme='light']` and `[data-theme='dark']`:
 
 | Token | Light | Dark | Role |
 | :--- | :--- | :--- | :--- |
-| `--paper` | `#f7f5f0` | `#0a0a0a` | Primary page canvas |
-| `--paper-2` | `#efece5` | `#121212` | Alternate tonal surface |
+| `--paper` | `#faf9f6` | `#0a0a0a` | Primary page canvas |
+| `--paper-2` | `#f3f1eb` | `#121212` | Alternate tonal surface |
 | `--ink` | `#141414` | `#f3f0e8` | Primary text & active fill |
 | `--muted` | `rgba(20, 20, 20, 0.62)` | `rgba(243, 240, 232, 0.68)` | Secondary text & metadata |
-| `--tonal-1` | `#f0ede6` | `#121212` | Subtle panel fill |
+| `--tonal-1` | `#f4f2ec` | `#121212` | Subtle panel fill |
 | `--tonal-2` | `#e5e1d6` | `#1a1a1a` | Hover / elevated tonal fill |
 | `--tonal-3` | `#d8d3c7` | `#242424` | Strongest flat tonal step |
 | `--glass` | `rgba(228, 224, 214, 0.55)` | `color-mix(in srgb, var(--paper) 72%, rgba(243, 240, 232, 0.1))` | Floating `.glass-bar` only |
@@ -117,7 +117,7 @@ Two intentional faces — **no Inter**:
 - **14 real monocolor SVG icon IDs (`brickIcons.tsx`):** `react`, `typescript`, `javascript`, `vite`, `css`, `figma`, `webgl`, `threejs`, `canvas`, `python`, `pytorch`, `ai`, `swift`, `node`.
 - **`KineticBrickStage`:** Deterministic wave patterns — `staircase`, `conveyor-4x3`, and `harmonic-bar` (dynamic `minHeight = Math.ceil(unitPx * 2.8 * 1.14)` to prevent top whitespace and jitter).
 - **`BrickWord`:** Zero-jitter `typewriter` (leading brick cursor + hidden sizer) and full-word `wave` sweep; supports `hoverMode="wave" | "replay" | "none"` and click-to-replay.
-- **`TiledMediaCanvas` & `PixelArtFrame`:** Quantizes procedural scenes (`diagonal-wave`, `torus-gear`, `tower-scroll`), images, or video into stamped square Tech Bricks (`24px` Macro, `15px` Medium) or ASCII glyphs (`8px` Fine) using 3 band palettes (`Cascade`, `Blossom & Cobalt`, `Olive & Volt`). Uses `Math.round` row/column counts so tiles stay `1:1` square at any aspect ratio.
+- **`TiledMediaCanvas` & `PixelArtFrame`:** Quantizes procedural scenes (`diagonal-wave`, `torus-gear`, `tower-scroll`, `component-blocks`), images, or video into stamped square Tech Bricks (`24px` Macro, `15px` Medium) or ASCII glyphs (`8px` Fine) using band palettes (`Cascade`, `Blossom & Cobalt`, `Mia Spectrum`, `Indigo & Amber`). Uses `Math.round` row/column counts so tiles stay `1:1` square at any aspect ratio.
 
 ---
 

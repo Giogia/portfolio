@@ -280,6 +280,7 @@ body.has-cursor.cursor-chip .cursor-ring {
 /* Tile showcases in sections 08 / 09 */
 .tile-cluster {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: 2px;
   align-items: center;
 }

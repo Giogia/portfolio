@@ -40,6 +40,12 @@ export const BRICK_DESCRIPTIONS: Record<BrickIconId, string> = {
     'Fast bundler and dev server powering this portfolio, design-system showcase, and `/tiles` explorer.',
   css:
     'Authored semantic design tokens, dark-mode themification, editorial layouts, and reduced-motion animations.',
+  gsap:
+    'High-frame-rate timeline choreography and scroll-linked motion for responsive, media-rich web interfaces.',
+  radix:
+    'Accessible, unstyled UI primitives (tabs, dialogs, scroll areas, avatars) powering keyboard-friendly React and Next.js interfaces including RAG Chatbot.',
+  zustand:
+    'Minimal, hook-first React state management powering conversational UI state in RAG Chatbot and production web applications.',
 
   // Back-end & Data
   node:
@@ -72,6 +78,18 @@ export const BRICK_DESCRIPTIONS: Record<BrickIconId, string> = {
     'End-to-end browser testing and visual verification across responsive web user flows.',
   jest:
     'Unit and integration test suite ensuring reliability across Mia-Platform components and TypeScript utilities.',
+  posthog:
+    'Product analytics, session insights, and feature-flag experimentation across production web and mobile apps.',
+  sentry:
+    'Real-time crash reporting, stack-trace diagnostics, and release health monitoring across iOS, Android, and Next.js surfaces.',
+  amplitude:
+    'Event taxonomy, funnel telemetry, and retention analytics across browser and server-side web flows.',
+  firebase:
+    'Native push-notification delivery and cross-platform cloud messaging across iOS and Android mobile apps.',
+  aws:
+    'Cloud object storage (S3 presigned media delivery) and serverless Lambda workflows powering media-rich web applications.',
+  maestro:
+    'Automated end-to-end UI testing flows for native iOS and Android apps across real user journeys.',
 
   // AI & ML
   claude:
@@ -179,6 +197,9 @@ export const BRICK_USAGE_LINKS: Record<BrickIconId, readonly BrickUsageLink[]> =
   figma: [REFS.fankee, REFS.miaLive],
   vite: [REFS.portfolioRepo, REFS.designSystem],
   css: [REFS.fankee, REFS.designSystem],
+  gsap: [REFS.githubRepos],
+  radix: [REFS.ragLive, REFS.ragRepo],
+  zustand: [REFS.ragLive, REFS.ragRepo],
 
   // Back-end & Data
   node: [REFS.hashCode, REFS.portfolioRepo],
@@ -197,6 +218,12 @@ export const BRICK_USAGE_LINKS: Record<BrickIconId, readonly BrickUsageLink[]> =
   gitlab: [REFS.miaRepo],
   playwright: [REFS.portfolioRepo],
   jest: [REFS.miaRepo],
+  posthog: [REFS.githubRepos],
+  sentry: [REFS.githubRepos],
+  amplitude: [REFS.githubRepos],
+  firebase: [REFS.githubRepos],
+  aws: [REFS.githubRepos],
+  maestro: [REFS.githubRepos],
 
   // AI & ML
   claude: [REFS.ragRepo, REFS.portfolioRepo],

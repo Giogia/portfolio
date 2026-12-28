@@ -8,7 +8,6 @@ interface AnimatedFrameTileProps {
   logoTone: string;
   darkLogo?: boolean;
   icons: readonly BrickIconId[];
-  iconTones: readonly string[];
   intervalMs?: number;
 }
 
@@ -25,7 +24,6 @@ export function AnimatedFrameTile({
   logoTone,
   darkLogo = false,
   icons,
-  iconTones,
   intervalMs = 2600,
 }: AnimatedFrameTileProps) {
   const [step, setStep] = useState(0);
@@ -49,7 +47,7 @@ export function AnimatedFrameTile({
   const isLogo = !showGuest;
   const guestIdx = Math.floor(step / CYCLE_LEN) % Math.max(icons.length, 1);
   const iconId = icons[guestIdx];
-  const bgTone = isLogo ? logoTone : iconTones[guestIdx % iconTones.length];
+  const bgTone = isLogo ? logoTone : BRICK_ICONS[iconId].tone;
   const enterClass = step > 0 ? ENTER_CLASSES[step % ENTER_CLASSES.length] : '';
 
   return (

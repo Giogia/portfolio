@@ -28,8 +28,8 @@ export interface TiledMediaCanvasProps {
 }
 
 const BAYER_2X2 = [
-  [-0.07, 0.03],
-  [0.08, -0.02],
+  [-0.05, 0.02],
+  [0.05, -0.02],
 ];
 
 function hash2(a: number, b: number): number {
