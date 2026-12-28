@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { BRICK_ICONS, TechBrick } from '../../components/bricks';
 import type { ProjectEntry } from '../../data/schema';
 import { useIsActiveInView } from '../../hooks/useIsActiveInView';
 import { useBreakdownMorph } from './useBreakdownMorph';
+
+const HOVER_OPEN_MS = 220;
 
 interface ProjectBreakdownProps {
   project: ProjectEntry;
@@ -28,6 +30,42 @@ export function ProjectBreakdown({ project, isOpen, onToggle }: ProjectBreakdown
   const panelId = `breakdown-${project.id}`;
   const isOpenRef = useRef(isOpen);
   isOpenRef.current = isOpen;
+  const hoverTimerRef = useRef<number | null>(null);
+  const suppressHoverRef = useRef(false);
+
+  const clearHoverTimer = useCallback(() => {
+    if (hoverTimerRef.current !== null) {
+      window.clearTimeout(hoverTimerRef.current);
+      hoverTimerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => clearHoverTimer, [clearHoverTimer]);
+
+  const handleMouseEnter = useCallback(() => {
+    if (isOpen || isClosing || suppressHoverRef.current) return;
+    if (typeof window === 'undefined') return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (document.body.classList.contains('is-page-scrolling')) return;
+    clearHoverTimer();
+    hoverTimerRef.current = window.setTimeout(() => {
+      hoverTimerRef.current = null;
+      if (!isOpenRef.current && !document.body.classList.contains('is-page-scrolling')) {
+        handleToggle();
+      }
+    }, HOVER_OPEN_MS);
+  }, [clearHoverTimer, handleToggle, isClosing, isOpen]);
+
+  const handleMouseLeave = useCallback(() => {
+    clearHoverTimer();
+    suppressHoverRef.current = false;
+  }, [clearHoverTimer]);
+
+  const handleButtonClick = useCallback(() => {
+    clearHoverTimer();
+    if (isOpen) suppressHoverRef.current = true;
+    handleToggle();
+  }, [clearHoverTimer, handleToggle, isOpen]);
 
   useEffect(() => {
     const content = contentRef.current;
@@ -61,6 +99,8 @@ export function ProjectBreakdown({ project, isOpen, onToggle }: ProjectBreakdown
     <div
       ref={rootRef}
       className={`pf-breakdown${isRenderedOpen ? ' is-open' : ''}${isClosing ? ' is-closing' : ''}`}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
       data-cursor={isRenderedOpen ? 'surface' : 'action'}
       data-magnetic={isRenderedOpen ? undefined : ''}
     >
@@ -69,7 +109,7 @@ export function ProjectBreakdown({ project, isOpen, onToggle }: ProjectBreakdown
         className="pf-breakdown__toggle"
         aria-expanded={isOpen}
         aria-controls={panelId}
-        onClick={handleToggle}
+        onClick={handleButtonClick}
         data-cursor={isRenderedOpen ? 'chip' : 'action'}
       >
         <span className="mono pf-breakdown__toggle-label">Engineering breakdown</span>

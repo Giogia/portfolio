@@ -501,6 +501,13 @@
   width: 100%;
 }
 
+@media (max-width: 780px) {
+  .pf-breakdown {
+    flex: 0 0 100%;
+    width: 100%;
+  }
+}
+
 .pf-breakdown__toggle {
   width: 100%;
   display: flex;
