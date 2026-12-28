@@ -28,7 +28,6 @@ export function TopNavBar({
   return (
     <nav
       className={`glass-bar pf-nav${compactThemeOnBrand && showBrand ? ' pf-nav--brand-compact' : ''}`}
-      role="toolbar"
       aria-label={ariaLabel}
     >
       <div className={`pf-nav__left${showBrand ? ' is-visible' : ''}`}>

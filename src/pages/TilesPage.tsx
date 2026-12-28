@@ -9,6 +9,10 @@ import {
   type BrickGroup,
   type BrickIconId,
 } from '../components/bricks';
+import {
+  BRICK_DESCRIPTIONS,
+  BRICK_USAGE_LINKS,
+} from '../components/bricks/brickDescriptions';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { TileCard } from './tiles/TileCard';
 import './tiles/tiles.css';
@@ -56,7 +60,7 @@ export function TilesPage() {
         item.label.toLowerCase().includes(q) ||
         item.category.toLowerCase().includes(q) ||
         item.group.toLowerCase().includes(q) ||
-        item.description.toLowerCase().includes(q) ||
+        BRICK_DESCRIPTIONS[item.id].toLowerCase().includes(q) ||
         item.id.toLowerCase().includes(q)
       );
     });
@@ -161,7 +165,7 @@ export function TilesPage() {
   const showGrouped = groupFilter === 'all' && query.trim() === '';
 
   return (
-    <main className="ds-main tiles-main">
+    <main id="main-content" tabIndex={-1} className="ds-main tiles-main">
       <div className="ds-wrap">
         <header className="tiles-head">
           <div
@@ -234,7 +238,7 @@ export function TilesPage() {
                 <div className="tiles-spotlight__exp">
                   <p className="mono tiles-spotlight__exp-label">Where I used it</p>
                   <p className="ds-prose tiles-spotlight__desc" data-cursor="lens">
-                    {activeItem.description}
+                    {BRICK_DESCRIPTIONS[activeItem.id]}
                   </p>
                 </div>
               </div>
@@ -254,7 +258,7 @@ export function TilesPage() {
               >
                 Visit {activeItem.label} ↗
               </a>
-              {activeItem.usedIn.map((ref, idx) =>
+              {BRICK_USAGE_LINKS[activeItem.id].map((ref, idx) =>
                 ref.internal ? (
                   <Link
                     key={`${activeItem.id}:${ref.url}`}

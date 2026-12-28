@@ -13,7 +13,7 @@ export function PortfolioHero({ profile, titleRef }: PortfolioHeroProps) {
   const linkedin = profile?.contact.linkedin ?? 'https://www.linkedin.com/in/giovanni-tommasi/';
 
   return (
-    <header className="ds-hero pf-hero" aria-label="Portfolio hero">
+    <header className="ds-hero pf-hero" id="top" aria-label="Portfolio hero">
       <p
         className="mono soft pf-hero-in"
         style={{ '--pf-in-delay': '0ms' } as CSSProperties}

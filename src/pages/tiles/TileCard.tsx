@@ -1,6 +1,10 @@
 import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { TechBrick, type BrickIconId, type BrickIconMeta } from '../../components/bricks';
+import {
+  BRICK_DESCRIPTIONS,
+  BRICK_USAGE_LINKS,
+} from '../../components/bricks/brickDescriptions';
 
 interface TileCardProps {
   item: BrickIconMeta;
@@ -73,7 +77,7 @@ export function TileCard({
 
               <div className="tiles-card__exp">
                 <p className="mono tiles-spotlight__exp-label">Where I used it</p>
-                <p className="ds-prose tiles-spotlight__desc">{item.description}</p>
+                <p className="ds-prose tiles-spotlight__desc">{BRICK_DESCRIPTIONS[item.id]}</p>
               </div>
             </div>
           </div>
@@ -87,17 +91,19 @@ export function TileCard({
               href={item.url}
               target="_blank"
               rel="noreferrer"
+              tabIndex={isSelected ? undefined : -1}
               className="btn btn--sm tiles-ref-btn"
               onClick={(e) => e.stopPropagation()}
               data-cursor="action"
             >
               Visit {item.label} ↗
             </a>
-            {item.usedIn.map((ref, idx) =>
+            {BRICK_USAGE_LINKS[item.id].map((ref, idx) =>
               ref.internal ? (
                 <Link
                   key={ref.url}
                   to={ref.url}
+                  tabIndex={isSelected ? undefined : -1}
                   className={`btn ghost btn--sm tiles-ref-btn${isSelected ? ' tiles-outside-link' : ''}`}
                   style={{ '--link-i': idx } as CSSProperties}
                   onClick={(e) => e.stopPropagation()}
@@ -111,6 +117,7 @@ export function TileCard({
                   href={ref.url}
                   target="_blank"
                   rel="noreferrer"
+                  tabIndex={isSelected ? undefined : -1}
                   className={`btn ghost btn--sm tiles-ref-btn${isSelected ? ' tiles-outside-link' : ''}`}
                   style={{ '--link-i': idx } as CSSProperties}
                   onClick={(e) => e.stopPropagation()}

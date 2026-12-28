@@ -241,7 +241,7 @@ export function ProjectDemoStage({
           <button
             type="button"
             className="btn ghost btn--sm pf-chrome-reset"
-            aria-label="Close live demo"
+            aria-label={`Close ${primaryMedia?.title ?? project.title} live demo`}
             title="Close live demo"
             onClick={resetToVisual}
             data-cursor="action"
@@ -276,6 +276,7 @@ export function ProjectDemoStage({
               muted
               playsInline
               loop
+              aria-label={primaryMedia?.title ?? `${project.title} demo video`}
               className="pf-stage__video"
             />
           ) : hasError ? (
@@ -320,6 +321,7 @@ export function ProjectDemoStage({
             <button
               type="button"
               className={`btn pf-stage__launch${hovering ? ' is-charging' : ''}`}
+              aria-label={`Launch ${primaryMedia?.title ?? project.title} live demo`}
               onClick={startReveal}
               data-cursor="action"
               data-magnetic

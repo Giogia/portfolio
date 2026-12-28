@@ -121,6 +121,9 @@ function AppShell() {
 
   return (
     <>
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
       <ReactiveCursor enabled={cursorEnabled} />
       <TopNavBar
         ariaLabel={isHome ? 'Portfolio navigation' : 'Site navigation'}

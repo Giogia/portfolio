@@ -570,6 +570,18 @@
   gap: 32px;
 }
 
+.pf-breakdown__content[hidden] {
+  padding: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+@supports not (content-visibility: hidden) {
+  .pf-breakdown__content[hidden] {
+    display: none;
+  }
+}
+
 .pf-breakdown.is-closing .pf-breakdown__content {
   opacity: 0;
   transition: opacity 110ms ease;

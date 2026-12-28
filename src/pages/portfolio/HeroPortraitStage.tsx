@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
-import portraitUrl from '../../../assets/portrait.jpg';
+import portraitUrl from '../../../assets/portrait.webp';
 import {
   BRICK_ICONS,
   BrickIconStage,
@@ -123,7 +123,7 @@ export function HeroPortraitStage() {
       onKeyDown={onKey}
       role="button"
       tabIndex={0}
-      aria-label="Portrait of Giovanni Tommasi inside kinetic staircase Tech Bricks"
+      aria-label="Replay tiled scan animation on Giovanni Tommasi's portrait"
       data-cursor="chip"
     >
       {STAIRCASE_SLOTS.map((slot, idx) => {

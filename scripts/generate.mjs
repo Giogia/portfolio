@@ -15,12 +15,51 @@ const root = path.resolve(__dirname, '..');
 const profile = JSON.parse(
   fs.readFileSync(path.join(root, 'content', 'profile.json'), 'utf8')
 );
+const projectsData = JSON.parse(
+  fs.readFileSync(path.join(root, 'public', 'data', 'projects.json'), 'utf8')
+);
+const allProjects = projectsData.projects ?? [];
+const primaryProjects = allProjects.filter((proj) => (proj.tier ?? 'primary') === 'primary');
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
 
 function write(rel, body) {
   const abs = path.join(root, rel);
   fs.mkdirSync(path.dirname(abs), { recursive: true });
   fs.writeFileSync(abs, body.endsWith('\n') ? body : body + '\n');
   console.log('wrote', rel);
+}
+
+function formatBreakdownMd(proj) {
+  const lines = [];
+  const rolePart = proj.role ? ` · ${proj.role}` : '';
+  lines.push(`### ${proj.title} (${proj.year}${rolePart})`);
+  if (proj.summary) lines.push(proj.summary);
+  if (proj.brickIds?.length) lines.push(`- Stack: ${proj.brickIds.join(', ')}`);
+  if (proj.ndaNote) lines.push(`- Note: ${proj.ndaNote}`);
+  if (proj.highlights?.length) {
+    lines.push('- Key Highlights:');
+    for (const h of proj.highlights) lines.push(`  - ${h}`);
+  }
+  if (proj.engineering?.length) {
+    for (const eng of proj.engineering) {
+      if (eng.challenge) lines.push(`- Challenge: ${eng.challenge}`);
+      if (eng.approach) lines.push(`- Approach: ${eng.approach}`);
+      if (eng.tradeoff) lines.push(`- Trade-off: ${eng.tradeoff}`);
+      if (eng.outcome) lines.push(`- Outcome: ${eng.outcome}`);
+    }
+  }
+  if (proj.links?.length) {
+    lines.push(`- Links: ${proj.links.map((l) => `[${l.label}](${l.url})`).join(' · ')}`);
+  }
+  lines.push('');
+  return lines;
 }
 
 function resumeMd(p) {
@@ -53,16 +92,18 @@ function resumeMd(p) {
     lines.push(`Stack: ${job.stack.join(', ')}`);
     lines.push('');
   }
-  lines.push('## Featured projects');
+  lines.push('## Projects & Engineering Breakdowns');
   lines.push('');
-  for (const proj of p.featured_projects) {
-    lines.push(`### ${proj.name} (${proj.year})`);
-    lines.push(`- Problem: ${proj.problem}`);
-    lines.push(`- Stack: ${proj.stack}`);
-    lines.push(`- Outcome: ${proj.outcome}`);
-    if (proj.url) lines.push(`- URL: ${proj.url}`);
-    lines.push('');
+  for (const proj of allProjects) {
+    if ((proj.tier ?? 'primary') === 'primary') {
+      lines.push(...formatBreakdownMd(proj));
+    } else {
+      const rolePart = proj.role ? ` · ${proj.role}` : '';
+      const linkPart = proj.links?.[0]?.url ? ` — ${proj.links[0].url}` : '';
+      lines.push(`- **${proj.title}** (${proj.year}${rolePart}): ${proj.subtitle}${linkPart}`);
+    }
   }
+  lines.push('');
   lines.push('## Research & achievements');
   lines.push('');
   for (const r of p.research) {
@@ -96,7 +137,8 @@ function resumeMd(p) {
   return lines.join('\n');
 }
 
-function llmsTxt(p) {
+function llmsTxt(p, projects) {
+  const primaries = projects.filter((proj) => (proj.tier ?? 'primary') === 'primary');
   return [
     `# ${p.name}`,
     '',
@@ -120,19 +162,27 @@ function llmsTxt(p) {
     `- [Markdown resume](${p.resume_md}): plain-text CV for agents and ATS`,
     `- [HTML CV](${p.cv_html}): print-ready curriculum vitae`,
     `- [PDF CV](${p.cv_pdf}): downloadable curriculum vitae`,
-    `- [Structured profile](${p.site_url}content/profile.json): machine-readable source`,
-    `- [Portfolio](${p.site_url}): visual site (React SPA; prefer resume.md for facts)`,
+    `- [Structured case studies & engineering breakdowns](${p.site_url}data/projects.json): machine-readable projects JSON`,
+    `- [Structured profile](${p.site_url}data/profile.json): machine-readable profile JSON`,
+    `- [Structured tech bricks](${p.site_url}data/bricks.json): machine-readable skills/tools JSON`,
+    `- [Legacy profile](${p.site_url}content/profile.json): legacy source`,
+    `- [Portfolio](${p.site_url}): visual site (React SPA; prefer resume.md and data/projects.json for facts)`,
     '',
     '## Experience (short)',
     ...p.experience.map(
       (j) => `- ${j.period_display}: ${j.role} @ ${j.company} — ${j.highlights[0]}`
     ),
     '',
-    '## Featured projects',
-    ...p.featured_projects.map(
-      (proj) =>
-        `- ${proj.name} (${proj.year}): ${proj.outcome}${proj.url ? ` — ${proj.url}` : ''}`
-    ),
+    '## Projects & Engineering Breakdowns',
+    '',
+    ...primaries.flatMap((proj) => formatBreakdownMd(proj)),
+    '## Other shipped proof & archive',
+    ...projects
+      .filter((proj) => (proj.tier ?? 'primary') !== 'primary')
+      .map(
+        (proj) =>
+          `- ${proj.title} (${proj.year}): ${proj.subtitle}${proj.links?.[0]?.url ? ` — ${proj.links[0].url}` : ''}`
+      ),
     '',
     '## Primary skills',
     p.skills.primary.join(', '),
@@ -144,51 +194,80 @@ function llmsTxt(p) {
   ].join('\n');
 }
 
-function agentStaticHtml(p) {
+function agentStaticHtml(p, projects) {
   const jobLis = p.experience
     .map(
-      (j) => `      <li><strong>${j.company}</strong> — ${j.role} (${j.period_display}): ${j.highlights[0]}</li>`
+      (j) => `      <li><strong>${escapeHtml(j.company)}</strong> — ${escapeHtml(j.role)} (${escapeHtml(j.period_display)}): ${escapeHtml(j.highlights[0])}</li>`
     )
     .join('\n');
-  const projLis = p.featured_projects
+
+  const breakdownArticles = projects
     .map((proj) => {
-      const link = proj.url
-        ? `<a href="${proj.url}">${proj.name}</a>`
-        : proj.name;
-      return `      <li>${link} (${proj.year}) — ${proj.problem} Stack: ${proj.stack}. Outcome: ${proj.outcome}</li>`;
+      const rolePart = proj.role ? ` · ${escapeHtml(proj.role)}` : '';
+      const stackHtml = proj.brickIds?.length
+        ? `\n    <p><strong>Stack:</strong> ${escapeHtml(proj.brickIds.join(', '))}</p>`
+        : '';
+      const ndaHtml = proj.ndaNote
+        ? `\n    <p><em>${escapeHtml(proj.ndaNote)}</em></p>`
+        : '';
+      const highlightsHtml = proj.highlights?.length
+        ? `\n    <h4>Key Highlights</h4>\n    <ul>\n${proj.highlights
+            .map((h) => `      <li>${escapeHtml(h)}</li>`)
+            .join('\n')}\n    </ul>`
+        : '';
+      const engHtml = (proj.engineering ?? [])
+        .map(
+          (eng) =>
+            `\n    <dl>` +
+            (eng.challenge ? `\n      <dt>Challenge</dt><dd>${escapeHtml(eng.challenge)}</dd>` : '') +
+            (eng.approach ? `\n      <dt>Approach</dt><dd>${escapeHtml(eng.approach)}</dd>` : '') +
+            (eng.tradeoff ? `\n      <dt>Trade-off</dt><dd>${escapeHtml(eng.tradeoff)}</dd>` : '') +
+            (eng.outcome ? `\n      <dt>Outcome</dt><dd>${escapeHtml(eng.outcome)}</dd>` : '') +
+            `\n    </dl>`
+        )
+        .join('');
+      const linksHtml = proj.links?.length
+        ? `\n    <p>Links: ${proj.links
+            .map((l) => `<a href="${escapeHtml(l.url)}">${escapeHtml(l.label)}</a>`)
+            .join(' · ')}</p>`
+        : '';
+      return `  <article id="breakdown-static-${escapeHtml(proj.id)}">
+    <h3>${escapeHtml(proj.title)} (${escapeHtml(proj.year)}${rolePart})</h3>
+    <p>${escapeHtml(proj.summary)}</p>${stackHtml}${ndaHtml}${highlightsHtml}${engHtml}${linksHtml}
+  </article>`;
     })
     .join('\n');
 
   return `<!-- generated by scripts/generate.mjs — do not edit by hand -->
 <section id="agent-profile" class="agent-profile" aria-label="Machine-readable profile">
-  <h1>${p.name}</h1>
-  <p><strong>${p.headline}</strong> · ${p.location}</p>
-  <p>${p.summary}</p>
+  <h1>${escapeHtml(p.name)}</h1>
+  <p><strong>${escapeHtml(p.headline)}</strong> · ${escapeHtml(p.location)}</p>
+  <p>${escapeHtml(p.summary)}</p>
   <h2>Looking for</h2>
-  <p>${p.seeking || ''}</p>
+  <p>${escapeHtml(p.seeking || '')}</p>
   <h2>Work preferences</h2>
-  <p>${p.work_preferences || ''}</p>
-  <h2>Contact</h2>
+  <p>${escapeHtml(p.work_preferences || '')}</p>
+  <h2>Contact &amp; Data</h2>
   <ul>
-    <li>Email: <a href="mailto:${p.contact.email}">${p.contact.email}</a></li>
-    <li>GitHub: <a href="${p.contact.github}">${p.contact.github_label}</a></li>
-    <li>LinkedIn: <a href="${p.contact.linkedin}">${p.contact.linkedin_label}</a></li>
+    <li>Email: <a href="mailto:${escapeHtml(p.contact.email)}">${escapeHtml(p.contact.email)}</a></li>
+    <li>GitHub: <a href="${escapeHtml(p.contact.github)}">${escapeHtml(p.contact.github_label)}</a></li>
+    <li>LinkedIn: <a href="${escapeHtml(p.contact.linkedin)}">${escapeHtml(p.contact.linkedin_label)}</a></li>
     <li>Resume (Markdown): <a href="resume.md">resume.md</a></li>
     <li>CV (HTML): <a href="cv/Giovanni-Tommasi-CV.html">Giovanni-Tommasi-CV.html</a></li>
     <li>CV (PDF): <a href="cv/Giovanni-Tommasi-CV.pdf">Giovanni-Tommasi-CV.pdf</a></li>
-    <li>Profile JSON: <a href="content/profile.json">content/profile.json</a></li>
+    <li>Projects JSON (with Engineering Breakdowns): <a href="data/projects.json">data/projects.json</a></li>
+    <li>Profile JSON: <a href="data/profile.json">data/profile.json</a></li>
+    <li>Tech Bricks JSON: <a href="data/bricks.json">data/bricks.json</a></li>
     <li>llms.txt: <a href="llms.txt">llms.txt</a></li>
   </ul>
   <h2>Experience</h2>
   <ul>
 ${jobLis}
   </ul>
-  <h2>Featured projects</h2>
-  <ul>
-${projLis}
-  </ul>
+  <h2>Projects &amp; Engineering Breakdowns</h2>
+${breakdownArticles}
   <h2>Skills</h2>
-  <p>${p.skills.primary.join(', ')}</p>
+  <p>${escapeHtml(p.skills.primary.join(', '))}</p>
 </section>
 `;
 }
@@ -215,11 +294,11 @@ function jsonLd(p) {
       '@type': 'CollegeOrUniversity',
       name: e.school,
     })),
-    hasCredential: p.featured_projects.slice(0, 3).map((proj) => ({
+    hasCredential: primaryProjects.slice(0, 3).map((proj) => ({
       '@type': 'CreativeWork',
-      name: proj.name,
-      description: proj.outcome,
-      url: proj.url || p.site_url,
+      name: proj.title,
+      description: proj.summary,
+      url: proj.links?.[0]?.url || p.site_url,
       dateCreated: proj.year,
     })),
   };
@@ -260,10 +339,10 @@ function compileJsx() {
 }
 
 const ld = JSON.stringify(jsonLd(profile), null, 2);
-const agent = agentStaticHtml(profile).trimEnd();
+const agent = agentStaticHtml(profile, allProjects).trimEnd();
 
 write('resume.md', resumeMd(profile));
-write('llms.txt', llmsTxt(profile));
+write('llms.txt', llmsTxt(profile, allProjects));
 compileJsx();
 
 function patchIndex() {

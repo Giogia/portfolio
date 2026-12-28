@@ -11,7 +11,7 @@ export interface PortfolioDataState {
 
 interface ResolvedDataset {
   profile: ProfileDataset;
-  bricks: BricksDataset;
+  bricks: BricksDataset | null;
   projects: ProjectsDataset;
 }
 
@@ -20,7 +20,7 @@ let inflightPromise: Promise<ResolvedDataset> | null = null;
 
 async function fetchJson<T>(fileName: string): Promise<T> {
   const url = `${import.meta.env.BASE_URL}data/${fileName}`;
-  const res = await fetch(url);
+  const res = await fetch(url, { mode: 'cors', credentials: 'same-origin' });
   if (!res.ok) {
     throw new Error(`Failed to load ${fileName} (${res.status})`);
   }
@@ -32,11 +32,10 @@ function loadDataset(): Promise<ResolvedDataset> {
   if (!inflightPromise) {
     inflightPromise = Promise.all([
       fetchJson<ProfileDataset>('profile.json'),
-      fetchJson<BricksDataset>('bricks.json'),
       fetchJson<ProjectsDataset>('projects.json'),
     ])
-      .then(([profile, bricks, projects]) => {
-        cachedDataset = { profile, bricks, projects };
+      .then(([profile, projects]) => {
+        cachedDataset = { profile, bricks: null, projects };
         inflightPromise = null;
         return cachedDataset;
       })
@@ -46,6 +45,13 @@ function loadDataset(): Promise<ResolvedDataset> {
       });
   }
   return inflightPromise;
+}
+
+export function preloadPortfolioData(): void {
+  if (typeof window === 'undefined' || cachedDataset || inflightPromise) return;
+  void loadDataset().catch(() => {
+    // Errors are surfaced by usePortfolioData.
+  });
 }
 
 export function usePortfolioData(): PortfolioDataState {

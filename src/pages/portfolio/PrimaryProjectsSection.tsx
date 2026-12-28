@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import miaLogo from '../../../assets/logos/Mia-Platform-2x.png';
-import fankeeLogo from '../../../assets/logos/Fankee-2x.png';
-import politecnicoLogo from '../../../assets/logos/Politecnico-2x.png';
-import jiaoTongLogo from '../../../assets/logos/JiaoTong-2x.png';
+import miaLogo from '../../../assets/logos/Mia-Platform-2x.webp';
+import fankeeLogo from '../../../assets/logos/Fankee-2x.webp';
+import politecnicoLogo from '../../../assets/logos/Politecnico-2x.webp';
+import jiaoTongLogo from '../../../assets/logos/JiaoTong-2x.webp';
 import type { TiledProceduralScene } from '../../components/bricks';
 import type { ProjectEntry } from '../../data/schema';
 import { ProjectBreakdown } from './ProjectBreakdown';
@@ -102,7 +102,7 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
                         style={{ background: `var(--brick-${logo.tone}-bg)` }}
                         aria-hidden="true"
                       >
-                        <img src={logo.src} alt="" className="pf-brand-tile__img" loading="lazy" decoding="async" />
+                        <img src={logo.src} alt="" width={32} height={32} className="pf-brand-tile__img" loading="lazy" decoding="async" />
                       </span>
                     </a>
                   ))}
@@ -180,6 +180,7 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
                           href={link.url}
                           target="_blank"
                           rel="noreferrer"
+                          aria-label={`${link.label} — ${project.title}`}
                           className="btn btn--sm"
                           data-cursor="action"
                           data-magnetic

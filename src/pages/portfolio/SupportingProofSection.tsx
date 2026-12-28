@@ -1,4 +1,4 @@
-import abbotLogo from '../../../assets/logos/Abbot.png';
+import abbotLogo from '../../../assets/logos/Abbot.webp';
 import {
   KineticBrickStage,
   TiledMediaCanvas,
@@ -70,6 +70,7 @@ export function SupportingProofSection({
                         href={link.url}
                         target="_blank"
                         rel="noreferrer"
+                        aria-label={`${link.label} — ${item.title}`}
                         className="mono"
                         style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}
                         data-cursor="link"
@@ -95,6 +96,8 @@ export function SupportingProofSection({
                           <img
                             src={PROOF_LOGO_TILES[item.id].src}
                             alt={PROOF_LOGO_TILES[item.id].alt}
+                            width={32}
+                            height={32}
                             className="pf-brand-tile__img pf-brand-tile__img--opaque"
                             loading="lazy"
                             decoding="async"
@@ -181,6 +184,7 @@ export function SupportingProofSection({
                         href={link.url}
                         target="_blank"
                         rel="noreferrer"
+                        aria-label={`${link.label} — ${item.title}`}
                         className="btn ghost btn--sm"
                         data-cursor="action"
                         data-magnetic

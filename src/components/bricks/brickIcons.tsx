@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import type { BrickTone } from './brickPalettes';
-import { BRICK_DESCRIPTIONS, BRICK_USAGE_LINKS } from './brickDescriptions';
 import { CORE_ICONS, type CoreIconId } from './icons/coreIcons';
 import { PLATFORM_ICONS, type PlatformIconId } from './icons/platformIcons';
 import { CREATIVE_ICONS, type CreativeIconId } from './icons/creativeIcons';
@@ -43,28 +42,15 @@ export interface BrickIconMeta {
   group: BrickGroup;
   tone: BrickTone;
   url: string;
-  description: string;
-  usedIn: readonly BrickUsageLink[];
   render: () => ReactNode;
 }
 
-export type BrickIconBase = Omit<BrickIconMeta, 'description' | 'usedIn'>;
+export type BrickIconBase = BrickIconMeta;
 
-const RAW_ICONS: Record<BrickIconId, BrickIconBase> = {
+export const BRICK_ICONS: Record<BrickIconId, BrickIconMeta> = {
   ...CORE_ICONS,
   ...PLATFORM_ICONS,
   ...CREATIVE_ICONS,
 };
-
-export const BRICK_ICONS = Object.fromEntries(
-  (Object.keys(RAW_ICONS) as BrickIconId[]).map((id) => [
-    id,
-    {
-      ...RAW_ICONS[id],
-      description: BRICK_DESCRIPTIONS[id],
-      usedIn: BRICK_USAGE_LINKS[id],
-    },
-  ])
-) as Record<BrickIconId, BrickIconMeta>;
 
 export const BRICK_ICON_LIST: BrickIconMeta[] = Object.values(BRICK_ICONS);

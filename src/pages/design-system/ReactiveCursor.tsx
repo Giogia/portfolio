@@ -75,7 +75,12 @@ export function ReactiveCursor({ enabled }: ReactiveCursorProps) {
       };
     }
 
-    setLensMapUrl(getLensDisplacementUrl(108));
+    let lensReady = false;
+    const ensureLensMap = () => {
+      if (lensReady) return;
+      lensReady = true;
+      setLensMapUrl(getLensDisplacementUrl(108));
+    };
 
     let x = 0;
     let y = 0;
@@ -138,7 +143,10 @@ export function ReactiveCursor({ enabled }: ReactiveCursorProps) {
       const nextMode = host?.getAttribute('data-cursor') ?? '';
       if (nextMode !== currentMode) {
         if (currentMode) body.classList.remove(`cursor-${currentMode}`);
-        if (nextMode) body.classList.add(`cursor-${nextMode}`);
+        if (nextMode) {
+          if (nextMode === 'lens') ensureLensMap();
+          body.classList.add(`cursor-${nextMode}`);
+        }
         currentMode = nextMode;
       }
     };

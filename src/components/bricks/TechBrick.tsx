@@ -13,6 +13,9 @@ export interface TechBrickProps {
   tone?: BrickTone;
   size?: TechBrickSize;
   label?: string;
+  buttonLabel?: string;
+  toggleable?: boolean;
+  tabIndex?: number;
   active?: boolean;
   decorative?: boolean;
   animateIcon?: boolean;
@@ -34,6 +37,9 @@ export function TechBrick({
   tone,
   size = 'md',
   label,
+  buttonLabel,
+  toggleable = true,
+  tabIndex,
   active = false,
   decorative = false,
   animateIcon = false,
@@ -137,17 +143,19 @@ export function TechBrick({
           brickRef.current = el;
         }}
         type="button"
+        tabIndex={tabIndex}
         className={classes}
         style={brickStyle}
         onClick={() => {
           if (hasCycle && cycleOnClick) advanceCycle();
           onClick?.(activeIcon);
         }}
-        aria-pressed={onClick ? active : undefined}
+        aria-pressed={onClick && toggleable ? active : undefined}
         aria-label={
-          hasCycle && cycleOnClick && !onClick
+          buttonLabel ??
+          (hasCycle && cycleOnClick && !onClick
             ? `Next tech logo (${resolvedLabel})`
-            : `Filter by ${resolvedLabel}`
+            : `Filter by ${resolvedLabel}`)
         }
         title={resolvedLabel}
         data-cursor="chip"

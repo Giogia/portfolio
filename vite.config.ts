@@ -59,10 +59,7 @@ export default defineConfig({
           ) {
             return 'react-vendor';
           }
-          if (
-            id.includes('/src/components/bricks/icons/') ||
-            id.includes('/src/components/bricks/brickDescriptions.ts')
-          ) {
+          if (id.includes('/src/components/bricks/icons/')) {
             return 'brick-icons';
           }
         },

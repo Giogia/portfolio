@@ -10,6 +10,12 @@ if (!rootEl) {
   throw new Error('Root element #root not found');
 }
 
+const agentEl = document.getElementById('agent-profile');
+if (agentEl) {
+  agentEl.setAttribute('aria-hidden', 'true');
+  agentEl.setAttribute('inert', '');
+}
+
 createRoot(rootEl).render(
   <StrictMode>
     <ThemeProvider>

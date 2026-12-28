@@ -25,6 +25,20 @@ export function ProjectBreakdown({ project, isOpen, onToggle }: ProjectBreakdown
     iconRef: toggleIconRef,
   });
 
+  const panelId = `breakdown-${project.id}`;
+  const isOpenRef = useRef(isOpen);
+  isOpenRef.current = isOpen;
+
+  useEffect(() => {
+    const content = contentRef.current;
+    if (!content) return;
+    const onBeforeMatch = () => {
+      if (!isOpenRef.current) onToggle();
+    };
+    content.addEventListener('beforematch', onBeforeMatch);
+    return () => content.removeEventListener('beforematch', onBeforeMatch);
+  }, [onToggle]);
+
   useEffect(() => {
     if (!isOpen || !isActive || count <= 1) return;
     if (
@@ -54,6 +68,7 @@ export function ProjectBreakdown({ project, isOpen, onToggle }: ProjectBreakdown
         type="button"
         className="pf-breakdown__toggle"
         aria-expanded={isOpen}
+        aria-controls={panelId}
         onClick={handleToggle}
         data-cursor={isRenderedOpen ? 'chip' : 'action'}
       >
@@ -77,99 +92,101 @@ export function ProjectBreakdown({ project, isOpen, onToggle }: ProjectBreakdown
         </span>
       </button>
 
-      {isRenderedOpen && (
-        <div ref={contentRef} className="pf-breakdown__content">
-          {activeIconId && activeMeta && (
-            <div
-              className="pf-breakdown__tile pf-bd-in"
-              style={{ '--bd-delay': '40ms' } as CSSProperties}
-            >
-              <span onMouseEnter={next}>
-                <TechBrick
-                  icon={activeIconId}
-                  tone={activeTone}
-                  size="xl"
-                  label={`${activeMeta.label} (${activeMeta.category})`}
-                  animateIcon
-                  onClick={next}
-                />
-              </span>
-              <div>
-                <p className="pf-breakdown__tile-name">
-                  <a
-                    href={activeMeta.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="pf-breakdown__tile-link"
-                    data-cursor="link"
-                  >
-                    {activeMeta.label} ↗
-                  </a>
-                </p>
-                <p className="mono soft">Category · {activeMeta.category}</p>
-                <p className="mono soft">
-                  {activeIdx + 1}/{count}
-                </p>
-              </div>
-            </div>
-          )}
-
-          {project.ndaNote && (
-            <p
-              className="mono soft pf-bd-in"
-              style={{ '--bd-delay': '80ms' } as CSSProperties}
-            >
-              {project.ndaNote}
-            </p>
-          )}
-
+      <div ref={contentRef} id={panelId} className="pf-breakdown__content">
+        {activeIconId && activeMeta && (
           <div
-            className="pf-bd-in"
-            style={{ '--bd-delay': '110ms' } as CSSProperties}
+            className={`pf-breakdown__tile${isRenderedOpen ? ' pf-bd-in' : ''}`}
+            style={{ '--bd-delay': '40ms' } as CSSProperties}
           >
-            <p className="mono pf-breakdown__label" style={{ marginBottom: 10 }}>
-              Key Highlights
-            </p>
-            <ul className="pf-breakdown__list">
-              {project.highlights.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-
-          {project.engineering.map((eng, i) => (
-            <div key={i} className="pf-breakdown__grid">
-              <div
-                className="pf-bd-in"
-                style={{ '--bd-delay': `${170 + i * 60}ms` } as CSSProperties}
-              >
-                <p className="mono pf-breakdown__label" style={{ marginBottom: 6 }}>
-                  Challenge
-                </p>
-                <p className="ds-prose">{eng.challenge}</p>
-              </div>
-              <div
-                className="pf-bd-in"
-                style={{ '--bd-delay': `${230 + i * 60}ms` } as CSSProperties}
-              >
-                <p className="mono pf-breakdown__label" style={{ marginBottom: 6 }}>
-                  Approach
-                </p>
-                <p className="ds-prose">{eng.approach}</p>
-              </div>
-              <div
-                className="pf-bd-in"
-                style={{ '--bd-delay': `${290 + i * 60}ms` } as CSSProperties}
-              >
-                <p className="mono pf-breakdown__label" style={{ marginBottom: 6 }}>
-                  Trade-off
-                </p>
-                <p className="ds-prose">{eng.tradeoff}</p>
-              </div>
+            <span onMouseEnter={next}>
+              <TechBrick
+                icon={activeIconId}
+                tone={activeTone}
+                size="xl"
+                label={`${activeMeta.label} (${activeMeta.category})`}
+                buttonLabel={`Next technology (${activeMeta.label}, ${activeIdx + 1} of ${count})`}
+                toggleable={false}
+                tabIndex={isRenderedOpen ? undefined : -1}
+                animateIcon
+                onClick={next}
+              />
+            </span>
+            <div>
+              <p className="pf-breakdown__tile-name">
+                <a
+                  href={activeMeta.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  tabIndex={isRenderedOpen ? undefined : -1}
+                  className="pf-breakdown__tile-link"
+                  data-cursor="link"
+                >
+                  {activeMeta.label} ↗
+                </a>
+              </p>
+              <p className="mono soft">Category · {activeMeta.category}</p>
+              <p className="mono soft">
+                {activeIdx + 1}/{count}
+              </p>
             </div>
-          ))}
+          </div>
+        )}
+
+        {project.ndaNote && (
+          <p
+            className={`mono soft${isRenderedOpen ? ' pf-bd-in' : ''}`}
+            style={{ '--bd-delay': '80ms' } as CSSProperties}
+          >
+            {project.ndaNote}
+          </p>
+        )}
+
+        <div
+          className={isRenderedOpen ? 'pf-bd-in' : undefined}
+          style={{ '--bd-delay': '110ms' } as CSSProperties}
+        >
+          <p className="mono pf-breakdown__label" style={{ marginBottom: 10 }}>
+            Key Highlights
+          </p>
+          <ul className="pf-breakdown__list">
+            {project.highlights.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </div>
-      )}
+
+        {project.engineering.map((eng, i) => (
+          <div key={i} className="pf-breakdown__grid">
+            <div
+              className={isRenderedOpen ? 'pf-bd-in' : undefined}
+              style={{ '--bd-delay': `${170 + i * 60}ms` } as CSSProperties}
+            >
+              <p className="mono pf-breakdown__label" style={{ marginBottom: 6 }}>
+                Challenge
+              </p>
+              <p className="ds-prose">{eng.challenge}</p>
+            </div>
+            <div
+              className={isRenderedOpen ? 'pf-bd-in' : undefined}
+              style={{ '--bd-delay': `${230 + i * 60}ms` } as CSSProperties}
+            >
+              <p className="mono pf-breakdown__label" style={{ marginBottom: 6 }}>
+                Approach
+              </p>
+              <p className="ds-prose">{eng.approach}</p>
+            </div>
+            <div
+              className={isRenderedOpen ? 'pf-bd-in' : undefined}
+              style={{ '--bd-delay': `${290 + i * 60}ms` } as CSSProperties}
+            >
+              <p className="mono pf-breakdown__label" style={{ marginBottom: 6 }}>
+                Trade-off
+              </p>
+              <p className="ds-prose">{eng.tradeoff}</p>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

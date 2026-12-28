@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import politecnicoLogo from '../../../assets/logos/Politecnico-2x.png';
-import jiaoTongLogo from '../../../assets/logos/JiaoTong-2x.png';
-import portraitUrl from '../../../assets/portrait.jpg';
+import politecnicoLogo from '../../../assets/logos/Politecnico-2x.webp';
+import jiaoTongLogo from '../../../assets/logos/JiaoTong-2x.webp';
+import portraitUrl from '../../../assets/portrait.webp';
 import { TiledMediaCanvas } from '../../components/bricks';
 import type { ProfileDataset } from '../../data/schema';
 import { ToolsSection } from './ToolsSection';
@@ -46,6 +46,8 @@ export function AboutSection({ profile }: AboutSectionProps) {
             alt="Portrait of Giovanni Tommasi"
             className="koto-photo-slot"
             style={{ objectPosition: 'center 20%' }}
+            width={683}
+            height={683}
             loading="lazy"
             decoding="async"
           />
@@ -84,9 +86,9 @@ export function AboutSection({ profile }: AboutSectionProps) {
                     <span
                       className="tech-brick tech-brick--xl pf-brand-tile pf-brand-tile--uni"
                       style={{ background: `var(--brick-${logo.tone}-bg)` }}
-                      title={logo.alt}
+                      aria-hidden="true"
                     >
-                      <img src={logo.src} alt={logo.alt} className="pf-brand-tile__img" loading="lazy" decoding="async" />
+                      <img src={logo.src} alt="" width={48} height={48} className="pf-brand-tile__img" loading="lazy" decoding="async" />
                     </span>
                   )}
                   {edu.school}

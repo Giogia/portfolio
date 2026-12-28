@@ -100,6 +100,7 @@ export function useBreakdownMorph({
     if (!root) return;
 
     if (isOpen && !isClosing) {
+      content?.removeAttribute('hidden');
       const start = startSizeRef.current;
       startSizeRef.current = null;
       if (!start) {
@@ -196,6 +197,9 @@ export function useBreakdownMorph({
     }
 
     cancelAnims();
+    if (!isOpen && !isClosing) {
+      content?.setAttribute('hidden', 'until-found');
+    }
     dispatchCursorRecheck();
   }, [cancelAnims, contentRef, isClosing, isOpen, rootRef]);
 

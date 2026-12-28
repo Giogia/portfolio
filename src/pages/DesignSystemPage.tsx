@@ -9,7 +9,7 @@ export function DesignSystemPage() {
   useScrollReveal();
 
   return (
-    <main className="ds-main">
+    <main id="main-content" tabIndex={-1} className="ds-main">
       <div className="ds-wrap">
         <DesignSystemHero />
         <FoundationsSection />

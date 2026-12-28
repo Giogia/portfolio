@@ -109,10 +109,9 @@ export function TiledMediaCanvas({
     let cachedCols = 0;
     let cachedRows = 0;
     let videoEl: HTMLVideoElement | null = null;
-    let resolvedStamps: (HTMLImageElement | null)[] = palette.bands.map((b, i) =>
-      getBrickStamp(bandIcons[i], b.fg)
-    );
-    let stampsReady = resolvedStamps.every(Boolean);
+    let resolvedStamps: (HTMLImageElement | null)[] = palette.bands.map(() => null);
+    let stampsReady = false;
+    let initialized = false;
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const canAnimate = playing && !prefersReduced;
@@ -136,11 +135,44 @@ export function TiledMediaCanvas({
       cssH = Math.max(40, Math.round(rect.height || 315));
       isMobile = window.innerWidth <= 720;
     };
-    measure();
 
     const scheduleNext = () => {
       if (cancelled || !canAnimate || !inView || docHidden) return;
       rafId = window.requestAnimationFrame(renderFrame);
+    };
+
+    const initAssets = () => {
+      if (initialized) return;
+      initialized = true;
+      measure();
+      resolvedStamps = palette.bands.map((b, i) => getBrickStamp(bandIcons[i], b.fg));
+      stampsReady = resolvedStamps.every(Boolean);
+
+      if (imageSrc) {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          loadedImg = img;
+          cachedLum = null;
+          if (!canAnimate && inView && !cancelled) renderFrame(performance.now());
+        };
+        img.src = imageSrc;
+      }
+
+      if (videoSrc) {
+        const vid = document.createElement('video');
+        vid.crossOrigin = 'anonymous';
+        vid.preload = canAnimate ? 'auto' : 'metadata';
+        vid.src = videoSrc;
+        vid.muted = true;
+        vid.loop = true;
+        vid.playsInline = true;
+        vid.onloadeddata = () => {
+          if (!canAnimate && inView && !cancelled) renderFrame(performance.now());
+        };
+        if (canAnimate && inView) void vid.play().catch(() => {});
+        videoEl = vid;
+      }
     };
 
     const renderFrame = (now: number) => {
@@ -428,6 +460,7 @@ export function TiledMediaCanvas({
 
     const syncPlayback = () => {
       if (inView && !docHidden) {
+        initAssets();
         if (videoEl) {
           if (videoEl.preload === 'none') {
             videoEl.preload = canAnimate ? 'auto' : 'metadata';
@@ -466,36 +499,10 @@ export function TiledMediaCanvas({
               inView = visible;
               syncPlayback();
             },
-            { rootMargin: '80px' }
+            { rootMargin: '200px' }
           )
         : null;
     io?.observe(canvas);
-
-    if (imageSrc) {
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => {
-        loadedImg = img;
-        cachedLum = null;
-        if (!canAnimate && inView && !cancelled) renderFrame(performance.now());
-      };
-      img.src = imageSrc;
-    }
-
-    if (videoSrc) {
-      const vid = document.createElement('video');
-      vid.crossOrigin = 'anonymous';
-      vid.preload = inView ? 'auto' : 'none';
-      vid.src = videoSrc;
-      vid.muted = true;
-      vid.loop = true;
-      vid.playsInline = true;
-      vid.onloadeddata = () => {
-        if (!canAnimate && inView && !cancelled) renderFrame(performance.now());
-      };
-      if (canAnimate && inView) void vid.play().catch(() => {});
-      videoEl = vid;
-    }
 
     if (inView && !docHidden) {
       syncPlayback();
@@ -531,7 +538,11 @@ export function TiledMediaCanvas({
         pointerRef.current.active = false;
       }}
     >
-      <canvas ref={canvasRef} className="tiled-media__canvas" role="img" aria-label={alt} />
+      {alt ? (
+        <canvas ref={canvasRef} className="tiled-media__canvas" role="img" aria-label={alt} />
+      ) : (
+        <canvas ref={canvasRef} className="tiled-media__canvas" aria-hidden="true" />
+      )}
     </div>
   );
 }

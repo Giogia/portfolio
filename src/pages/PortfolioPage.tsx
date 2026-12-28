@@ -1,11 +1,17 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { TiledMediaCanvas } from '../components/bricks';
-import { usePortfolioData } from '../data/usePortfolioData';
+import { preloadPortfolioData, usePortfolioData } from '../data/usePortfolioData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { PortfolioHero } from './portfolio/PortfolioHero';
 import { PrimaryProjectsSection } from './portfolio/PrimaryProjectsSection';
 import { SupportingProofSection } from './portfolio/SupportingProofSection';
 import './portfolio/portfolio.css';
+
+if (typeof window !== 'undefined') {
+  const p = window.location.pathname.replace(/\/+$/, '') || '/';
+  const base = import.meta.env.BASE_URL.replace(/\/+$/, '') || '/';
+  if (p === '/' || p === base) preloadPortfolioData();
+}
 
 const SECTION_IDS = ['work', 'proof', 'about'] as const;
 export type PortfolioSectionId = (typeof SECTION_IDS)[number];
@@ -99,7 +105,7 @@ export function PortfolioPage({
   useScrollReveal(`${allProjects.length}:${Boolean(profile)}`);
 
   return (
-    <main className="ds-main pf-main">
+    <main id="main-content" tabIndex={-1} className="ds-main pf-main">
       <div className="ds-wrap">
         <PortfolioHero profile={profile} titleRef={heroTitleRef} />
         {error && <p className="mono soft">{error}</p>}
