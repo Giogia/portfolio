@@ -74,7 +74,21 @@ export function usePortfolioData(): PortfolioDataState {
   );
 
   useEffect(() => {
-    if (cachedDataset) return;
+    if (cachedDataset) {
+      const resolved = cachedDataset;
+      setState((prev) =>
+        prev.projects === resolved.projects && prev.profile === resolved.profile
+          ? prev
+          : {
+              profile: resolved.profile,
+              bricks: resolved.bricks,
+              projects: resolved.projects,
+              loading: false,
+              error: null,
+            }
+      );
+      return;
+    }
     let mounted = true;
 
     loadDataset()
