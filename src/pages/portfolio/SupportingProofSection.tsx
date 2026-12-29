@@ -56,32 +56,32 @@ export function SupportingProofSection({
           {secondary.map((item, idx) => (
               <div
                 key={item.id}
-                className={`work-row reveal${idx % 2 === 1 ? ' reveal-d1' : ''}`}
+                className={`work-row pf-proof-row reveal${idx % 2 === 1 ? ' reveal-d1' : ''}`}
                 data-cursor="row"
               >
-                <span className="work-row__year mono soft">{item.year}</span>
-                <div style={{ display: 'grid', gap: 6, minWidth: 0 }}>
+                <span className="work-row__year mono soft pf-proof-row__year">{item.year}</span>
+                <span className="mono soft pf-proof-row__tag">{item.tags[0] ?? item.role}</span>
+                <div className="pf-proof-row__body">
                   <span className="title">{item.title}</span>
                   <span className="ds-prose">{item.subtitle}</span>
-                  <div className="pf-proof-links" style={{ marginTop: 4 }}>
-                    {item.links.map((link) => (
-                      <a
-                        key={link.url}
-                        href={link.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`${link.label} — ${item.title}`}
-                        className="mono"
-                        style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}
-                        data-cursor="link"
-                      >
-                        {link.label} ↗
-                      </a>
-                    ))}
-                  </div>
                 </div>
-                <div className="work-row__meta">
-                  <span className="mono soft">{item.tags[0] ?? item.role}</span>
+                <div className="pf-proof-links pf-proof-row__links">
+                  {item.links.map((link) => (
+                    <a
+                      key={link.url}
+                      href={link.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${link.label} — ${item.title}`}
+                      className="mono"
+                      style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}
+                      data-cursor="link"
+                    >
+                      {link.label} ↗
+                    </a>
+                  ))}
+                </div>
+                <div className="pf-proof-row__tiles">
                   <StackBrickCluster
                     icons={item.brickIds}
                     maxCount={3}
@@ -132,19 +132,20 @@ export function SupportingProofSection({
                   className={`work-row pf-archive-row reveal${idx % 3 === 1 ? ' reveal-d1' : idx % 3 === 2 ? ' reveal-d2' : ''}`}
                   data-cursor="row"
                 >
+                  {item.brickIds.length > 0 && (
+                    <div className="pf-archive-row__tiles">
+                      <StackBrickCluster
+                        icons={item.brickIds}
+                        intervalMs={3000 + idx * 340}
+                      />
+                    </div>
+                  )}
                   <span className="work-row__year mono soft pf-archive-row__year">
                     {item.year}
                   </span>
                   <div className="pf-archive-row__body">
                     <span className="title">{item.title}</span>
                     <span className="ds-prose">{item.subtitle}</span>
-                    {item.brickIds.length > 0 && (
-                      <StackBrickCluster
-                        icons={item.brickIds}
-                        intervalMs={3000 + idx * 340}
-                        className="pf-archive-row__tiles"
-                      />
-                    )}
                   </div>
                   {(ARCHIVE_VISUALS[item.id] || item.posterUrl) && (
                     <div

@@ -685,6 +685,77 @@
   align-items: center;
 }
 
+.work-row.pf-proof-row {
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  grid-template-areas:
+    'year body tag'
+    'year links tiles';
+  align-items: start;
+  row-gap: 10px;
+  column-gap: 20px;
+}
+
+.pf-proof-row__year {
+  grid-area: year;
+  align-self: start;
+  padding-top: 4px;
+}
+
+.pf-proof-row__body {
+  grid-area: body;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pf-proof-row__links {
+  grid-area: links;
+  align-self: end;
+  min-width: 0;
+}
+
+.pf-proof-row__tag {
+  grid-area: tag;
+  justify-self: end;
+  align-self: start;
+  padding-top: 4px;
+}
+
+.pf-proof-row__tiles {
+  grid-area: tiles;
+  justify-self: end;
+  align-self: end;
+}
+
+@media (max-width: 720px) {
+  .work-row.pf-proof-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'year tag'
+      'body body'
+      'links tiles';
+    row-gap: 12px;
+    column-gap: 12px;
+    padding: 20px 14px;
+    margin-inline: -14px;
+  }
+  .work-row.pf-proof-row:hover {
+    padding-left: 14px;
+  }
+  .pf-proof-row__year,
+  .pf-proof-row__tag {
+    padding-top: 0;
+    align-self: center;
+  }
+  .pf-proof-row__links {
+    align-self: center;
+  }
+  .pf-proof-row__tiles {
+    justify-self: end;
+    align-self: center;
+  }
+}
+
 .pf-archive-thumb {
   width: 100%;
   max-width: 240px;
@@ -710,28 +781,41 @@
 .work-row.pf-archive-row {
   grid-template-columns: 72px minmax(0, 1fr) auto;
   grid-template-areas:
+    '. tiles thumb'
     'year body thumb'
-    'year body actions';
-  row-gap: 14px;
-  column-gap: 20px;
+    '. actions thumb';
+  row-gap: 12px;
+  column-gap: 28px;
   align-items: start;
+  padding: 28px 14px;
+  margin-inline: -14px;
+}
+
+.work-row.pf-archive-row:hover {
+  padding-left: 14px;
+}
+
+.work-row.pf-archive-row:hover .btn.ghost:not(:hover) {
+  background: var(--tonal-2);
 }
 
 .pf-archive-row__year {
   grid-area: year;
-  align-self: center;
+  align-self: start;
+  padding-top: 4px;
 }
 
 .pf-archive-row__body {
   grid-area: body;
-  align-self: center;
+  align-self: start;
   display: grid;
   gap: 8px;
   min-width: 0;
 }
 
 .pf-archive-row__tiles {
-  margin-top: 6px;
+  grid-area: tiles;
+  min-width: 0;
 }
 
 .pf-brick-link {
@@ -754,12 +838,15 @@
 .pf-archive-row__thumb {
   grid-area: thumb;
   justify-self: end;
+  align-self: center;
   width: 240px;
 }
 
 .pf-archive-row__actions {
   grid-area: actions;
-  justify-self: end;
+  justify-self: start;
+  justify-content: flex-start;
+  margin-top: 4px;
 }
 
 .pf-archive-more {
@@ -785,14 +872,25 @@
   .work-row.pf-archive-row {
     grid-template-columns: 1fr;
     grid-template-areas:
+      'tiles'
       'year'
-      'thumb'
       'body'
+      'thumb'
       'actions';
     row-gap: 12px;
+    padding: 24px 14px;
+    margin-inline: -14px;
+  }
+  .work-row.pf-archive-row:hover {
+    padding-left: 14px;
+  }
+  .pf-archive-row__year {
+    padding-top: 0;
   }
   .pf-archive-row__year,
-  .pf-archive-row__body {
+  .pf-archive-row__tiles,
+  .pf-archive-row__body,
+  .pf-archive-row__thumb {
     align-self: start;
   }
   .pf-archive-row__thumb {
