@@ -63,13 +63,42 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
 
           return (
             <article key={project.id} className="pf-project">
-              <div className="ds-band-label mono reveal" style={{ marginBottom: 0 }}>
-                <span>
-                  0{idx + 1} / 0{projects.length} — {project.tags[0] ?? 'Featured'}
-                </span>
-                <span>
-                  {project.year} · {project.role}
-                </span>
+              <div className="pf-project__eyebrow-group">
+                <div className="pf-project__tiles reveal">
+                  <StackBrickCluster
+                    icons={project.brickIds}
+                    maxCount={8}
+                    intervalMs={2700 + idx * 320}
+                    ariaLabel="Project stack"
+                    trailing={(PROJECT_LOGO_TILES[project.id] ?? []).map((logo) => (
+                      <a
+                        key={logo.alt}
+                        href="#about"
+                        className="pf-brick-link"
+                        aria-label={`${logo.alt} — About & Education`}
+                        title={`${logo.alt} — About & Education`}
+                        data-cursor="chip"
+                      >
+                        <span
+                          className="tech-brick tech-brick--sm pf-brand-tile"
+                          style={{ background: `var(--brick-${logo.tone}-bg)` }}
+                          aria-hidden="true"
+                        >
+                          <img src={logo.src} alt="" width={32} height={32} className="pf-brand-tile__img" loading="lazy" decoding="async" />
+                        </span>
+                      </a>
+                    ))}
+                  />
+                </div>
+
+                <div className="ds-band-label mono reveal" style={{ marginBottom: 0 }}>
+                  <span>
+                    0{idx + 1} / 0{projects.length} — {project.tags[0] ?? 'Featured'}
+                  </span>
+                  <span>
+                    {project.year} · {project.role}
+                  </span>
+                </div>
               </div>
 
               <div className="pf-project__head">
@@ -81,32 +110,6 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
                     {project.subtitle}
                   </p>
                 </div>
-
-                <StackBrickCluster
-                  className="reveal reveal-d2"
-                  icons={project.brickIds}
-                  maxCount={8}
-                  intervalMs={2700 + idx * 320}
-                  ariaLabel="Project stack"
-                  trailing={(PROJECT_LOGO_TILES[project.id] ?? []).map((logo) => (
-                    <a
-                      key={logo.alt}
-                      href="#about"
-                      className="pf-brick-link"
-                      aria-label={`${logo.alt} — About & Education`}
-                      title={`${logo.alt} — About & Education`}
-                      data-cursor="chip"
-                    >
-                      <span
-                        className="tech-brick tech-brick--sm pf-brand-tile"
-                        style={{ background: `var(--brick-${logo.tone}-bg)` }}
-                        aria-hidden="true"
-                      >
-                        <img src={logo.src} alt="" width={32} height={32} className="pf-brand-tile__img" loading="lazy" decoding="async" />
-                      </span>
-                    </a>
-                  ))}
-                />
               </div>
 
               {(() => {
