@@ -1,16 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  TechBrick,
   TiledMediaCanvas,
   type TiledProceduralScene,
 } from '../../components/bricks';
 import type { ProjectEntry, ProjectMedia } from '../../data/schema';
-import { AnimatedFrameTile } from './AnimatedFrameTile';
 
 interface ProjectDemoStageProps {
   project: ProjectEntry;
   media?: ProjectMedia;
-  brandLogo?: { src: string; alt: string; tone: string; darkLogo?: boolean };
   preset: { scene: TiledProceduralScene; paletteIndex: number; tileSize: number };
   carouselSwipeEdges?: boolean;
   revealTrigger?: number;
@@ -26,7 +23,6 @@ const HOVER_REVEAL_MS = 1800;
 export function ProjectDemoStage({
   project,
   media,
-  brandLogo,
   preset,
   carouselSwipeEdges = false,
   revealTrigger = 0,
@@ -211,26 +207,6 @@ export function ProjectDemoStage({
         }}
       >
         <div className="pf-device-chrome__left">
-          {brandLogo ? (
-            <AnimatedFrameTile
-              logoSrc={brandLogo.src}
-              logoAlt={brandLogo.alt}
-              logoTone={brandLogo.tone}
-              darkLogo={brandLogo.darkLogo}
-              icons={project.brickIds}
-              intervalMs={2600}
-            />
-          ) : (
-            <TechBrick
-              icon={project.brickIds[0]}
-              size="sm"
-              animateIcon
-              cycleIcons={project.brickIds}
-              cycleIndex={0}
-              cycleIntervalMs={2600}
-              decorative
-            />
-          )}
           <span className="url">
             {videoUrl
               ? (primaryMedia?.title ?? project.slug)

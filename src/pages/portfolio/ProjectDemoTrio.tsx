@@ -6,7 +6,6 @@ import { ProjectDemoStage } from './ProjectDemoStage';
 interface ProjectDemoTrioProps {
   project: ProjectEntry;
   items: ProjectMedia[];
-  brandLogo?: { src: string; alt: string; tone: string; darkLogo?: boolean };
 }
 
 const TRIO_PRESETS: readonly {
@@ -30,7 +29,6 @@ function shortLabel(item: ProjectMedia): string {
 export function ProjectDemoTrio({
   project,
   items,
-  brandLogo,
 }: ProjectDemoTrioProps) {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const rafRef = useRef(0);
@@ -122,7 +120,6 @@ export function ProjectDemoTrio({
             <ProjectDemoStage
               project={project}
               media={item}
-              brandLogo={brandLogo}
               preset={TRIO_PRESETS[i % TRIO_PRESETS.length]}
               carouselSwipeEdges
               revealTrigger={revealTriggers[i] ?? 0}

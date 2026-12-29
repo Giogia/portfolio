@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import miaLogo from '../../../assets/logos/Mia-Platform-2x.webp';
-import fankeeLogo from '../../../assets/logos/Fankee-2x.webp';
 import politecnicoLogo from '../../../assets/logos/Politecnico-2x.webp';
 import jiaoTongLogo from '../../../assets/logos/JiaoTong-2x.webp';
 import type { TiledProceduralScene } from '../../components/bricks';
@@ -11,14 +9,6 @@ import { ProjectDemoTrio } from './ProjectDemoTrio';
 import { StackBrickCluster } from './StackBrickCluster';
 // Thesis PDF visualization temporarily disabled in favor of a video live demo.
 // import { ThesisPdfCarousel } from './ThesisPdfCarousel';
-
-const FRAME_BRAND_LOGOS: Record<
-  string,
-  { src: string; alt: string; tone: string; darkLogo?: boolean }
-> = {
-  'mia-design-system': { src: miaLogo, alt: 'Mia-Platform', tone: 'aws-tangerine', darkLogo: true },
-  'fankee-fan-platform': { src: fankeeLogo, alt: 'Fankee', tone: 'obsidian' },
-};
 
 const PROJECT_LOGO_TILES: Record<string, { src: string; alt: string; tone: string }[]> = {
   'neural-scene-rendering': [
@@ -119,7 +109,6 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
                     <div className="pf-thesis-split">
                       <ProjectDemoStage
                         project={project}
-                        brandLogo={FRAME_BRAND_LOGOS[project.id]}
                         preset={preset}
                         className="reveal"
                       />
@@ -141,14 +130,12 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
                     <ProjectDemoTrio
                       project={project}
                       items={liveItems}
-                      brandLogo={FRAME_BRAND_LOGOS[project.id]}
                     />
                   );
                 }
                 return (
                   <ProjectDemoStage
                     project={project}
-                    brandLogo={FRAME_BRAND_LOGOS[project.id]}
                     preset={preset}
                     className="reveal"
                   />
