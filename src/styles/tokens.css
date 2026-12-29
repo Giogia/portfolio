@@ -144,15 +144,15 @@
 
 [data-theme='dark'] {
   --paper: #0a0a0a;
-  --paper-2: #121212;
+  --paper-2: #1c1b19;
   --ink: #f3f0e8;
   --ink-soft: rgba(243, 240, 232, 0.64);
   --muted: rgba(243, 240, 232, 0.68);
   --line: rgba(243, 240, 232, 0.14);
   --line-strong: rgba(243, 240, 232, 0.3);
-  --tonal-1: #121212;
-  --tonal-2: #1a1a1a;
-  --tonal-3: #242424;
+  --tonal-1: #23221f;
+  --tonal-2: #2c2b27;
+  --tonal-3: #373530;
   --glass: color-mix(in srgb, var(--paper) 72%, rgba(243, 240, 232, 0.1));
   --glass-edge: rgba(243, 240, 232, 0.16);
   --focus: #f3f0e8;
