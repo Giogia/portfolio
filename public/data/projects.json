@@ -40,8 +40,8 @@
           "type": "live-iframe",
           "title": "Hugel on Fankee",
           "caption": "Public artist experience on Fankee.",
-          "embedUrl": "https://hugel.fankee.com",
-          "url": "hugel.fankee.com",
+          "embedUrl": "https://hugel.fankee.com/i-cant-resist-you",
+          "url": "hugel.fankee.com/i-cant-resist-you",
           "clickToActivate": true,
           "aspectRatio": "9 / 15"
         },

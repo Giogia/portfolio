@@ -21,7 +21,7 @@ const TRIO_PRESETS: readonly {
 
 function shortLabel(item: ProjectMedia): string {
   const url = (item.url ?? '').toLowerCase();
-  if (url.includes('library')) return 'Music App';
+  if (url.includes('library')) return 'Fankee App';
   if (url.includes('hugel')) return 'HUGEL';
   if (url.includes('davidguetta')) return 'David Guetta';
   return item.title;
