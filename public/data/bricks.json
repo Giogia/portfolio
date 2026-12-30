@@ -1120,45 +1120,6 @@
         "bubble-pink",
         "electric-violet"
       ]
-    },
-    {
-      "id": "editorial-swiss",
-      "label": "Ochre & Terracotta",
-      "description": "6-color warm industrial palette — espresso, rust copper, burnt orange, moss, mustard & stone.",
-      "tones": [
-        "deep-espresso",
-        "crimson-core",
-        "aws-tangerine",
-        "forest-moss",
-        "sun-amber",
-        "warm-tan"
-      ]
-    },
-    {
-      "id": "terminal-shader",
-      "label": "Infrared Sunset",
-      "description": "6-color contour spectrum — plum maroon, royal violet, burnt orange, ochre, meadow & cerulean.",
-      "tones": [
-        "plum-maroon",
-        "electric-violet",
-        "aws-tangerine",
-        "sun-amber",
-        "volt-lime",
-        "cyan-pulse"
-      ]
-    },
-    {
-      "id": "signal-systems",
-      "label": "Teal & Copper",
-      "description": "6-color alloy palette — midnight slate, petrol teal, rust copper, olive, meadow & ochre.",
-      "tones": [
-        "obsidian",
-        "petrol-teal",
-        "crimson-core",
-        "moss-olive",
-        "volt-lime",
-        "sun-amber"
-      ]
     }
   ]
 }

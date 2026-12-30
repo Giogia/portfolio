@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   BrickWord,
+  PALETTE_INDEX,
   TechBrick,
   TiledMediaCanvas,
   type BrickIconId,
@@ -27,7 +28,7 @@ export function LiveFramesSection() {
           </span>
         </div>
         <h2 className="ds-display reveal" data-cursor="difference">
-          <BrickWord text="Real product chrome." mode="typewriter" hoverMode="wave" triad="terminal-shader" />
+          <BrickWord text="Real product chrome." mode="typewriter" hoverMode="wave" triad="earth-volt" />
         </h2>
         <p className="ds-prose reveal reveal-d1" data-cursor="lens">
           One desktop and one mobile viewport against live work — Mia Platform design system on
@@ -120,7 +121,7 @@ export function LiveFramesSection() {
         <div className="ds-footer__banner">
           <TiledMediaCanvas
             procedural="diagonal-wave"
-            paletteIndex={0}
+            paletteIndex={PALETTE_INDEX.cascade}
             tileSize={22}
             aspectRatio="24 / 5"
             alt="Animated Tech Brick wave banner"

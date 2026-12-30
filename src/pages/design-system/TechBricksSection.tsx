@@ -2,12 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import {
   BRICK_ANIMATIONS,
   BRICK_ICON_LIST,
-  BRICK_TRIADS,
   BRICK_TRIAD_LIST,
   BrickWord,
   KineticBrickStage,
+  PALETTE_INDEX,
   TechBrick,
-  type BrickTriadId,
   type KineticWavePattern,
 } from '../../components/bricks';
 import { useIsActiveInView } from '../../hooks/useIsActiveInView';
@@ -20,17 +19,23 @@ const WAVE_PATTERNS: { id: KineticWavePattern; label: string }[] = [
 ];
 
 export function TechBricksSection() {
-  const [triad, setTriad] = useState<BrickTriadId>('aws-deployed');
+  const [paletteIdx, setPaletteIdx] = useState<number>(PALETTE_INDEX['olive-thermal']);
   const [pattern, setPattern] = useState<KineticWavePattern>('conveyor-4x3');
   const [playing, setPlaying] = useState(true);
   const [step, setStep] = useState(0);
   const sectionRef = useRef<HTMLElement | null>(null);
   const isActive = useIsActiveInView(sectionRef);
 
-  const activeTones = BRICK_TRIADS[triad].tones;
-  const colorList = (
-    BRICK_TRIADS[triad].description.split(' — ')[1] ?? BRICK_TRIADS[triad].description
+  const activePalette = BRICK_TRIAD_LIST[paletteIdx] ?? BRICK_TRIAD_LIST[0];
+  const triad = activePalette.id;
+  const activeTones = activePalette.tones;
+  const paletteNote = (
+    activePalette.description.split(' — ')[1] ?? activePalette.description
   ).replace(/\.$/, '');
+  const paletteSwatches = activeTones.map((tone) => ({
+    key: tone,
+    bg: `var(--brick-${tone}-bg)`,
+  }));
   const count = BRICK_ICON_LIST.length;
   const activeItem = BRICK_ICON_LIST[step % count];
   const activeTone = activeTones[step % activeTones.length];
@@ -96,24 +101,29 @@ export function TechBricksSection() {
       <div style={{ marginTop: 'clamp(64px, 9vh, 96px)' }}>
         <div className="section-head-demo mono">
           <span>
-            Palette<span className="desktop-only"> ({colorList})</span>
+            Palette<span className="desktop-only"> ({paletteNote})</span>
           </span>
         </div>
         <div className="palette-strip" style={{ marginTop: 0 }} aria-hidden="true">
-          {activeTones.map((tone) => (
-            <span key={tone} style={{ background: `var(--brick-${tone}-bg)` }} />
+          {paletteSwatches.map((swatch) => (
+            <span key={swatch.key} style={{ background: swatch.bg }} />
           ))}
         </div>
-        <div className="seg" role="group" aria-label="Color pattern" style={{ marginTop: 24 }}>
-          {BRICK_TRIAD_LIST.map((t) => (
+        <div
+          className="seg"
+          role="group"
+          aria-label="Color pattern"
+          style={{ marginTop: 24, flexWrap: 'wrap' }}
+        >
+          {BRICK_TRIAD_LIST.map((pal, idx) => (
             <button
-              key={t.id}
+              key={pal.id}
               type="button"
-              aria-pressed={triad === t.id}
-              onClick={() => setTriad(t.id)}
+              aria-pressed={paletteIdx === idx}
+              onClick={() => setPaletteIdx(idx)}
               data-cursor="chip"
             >
-              {t.label}
+              {pal.label}
             </button>
           ))}
         </div>
@@ -198,7 +208,11 @@ export function TechBricksSection() {
           </div>
         </div>
 
-        <MorphAndMediaDemo autoPlay={playing} />
+        <MorphAndMediaDemo
+          autoPlay={playing}
+          paletteIdx={paletteIdx}
+          onPaletteIdxChange={setPaletteIdx}
+        />
       </div>
     </section>
   );

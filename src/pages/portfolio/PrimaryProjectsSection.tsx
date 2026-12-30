@@ -1,10 +1,11 @@
 import { useState } from 'react';
+import miaWordmark from '../../../assets/logos/MiaWordmark.svg';
 import politecnicoLogo from '../../../assets/logos/Politecnico-2x.webp';
 import jiaoTongLogo from '../../../assets/logos/JiaoTong-2x.webp';
-import type { TiledProceduralScene } from '../../components/bricks';
+import { PALETTE_INDEX } from '../../components/bricks';
 import type { ProjectEntry } from '../../data/schema';
 import { ProjectBreakdown } from './ProjectBreakdown';
-import { ProjectDemoStage } from './ProjectDemoStage';
+import { ProjectDemoStage, type DemoVisualPreset } from './ProjectDemoStage';
 import { ProjectDemoTrio } from './ProjectDemoTrio';
 import { StackBrickCluster } from './StackBrickCluster';
 // Thesis PDF visualization temporarily disabled in favor of a video live demo.
@@ -17,17 +18,15 @@ const PROJECT_LOGO_TILES: Record<string, { src: string; alt: string; tone: strin
   ],
 };
 
-interface VisualPreset {
-  scene: TiledProceduralScene;
-  paletteIndex: number;
-  tileSize: number;
-}
-
-const VISUAL_PRESETS: Record<string, VisualPreset> = {
-  'mia-design-system': { scene: 'component-blocks', paletteIndex: 2, tileSize: 15 },
-  'fankee-fan-platform': { scene: 'diagonal-wave', paletteIndex: 1, tileSize: 18 },
-  'room-planner-webgl': { scene: 'house-3d', paletteIndex: 0, tileSize: 15 },
-  'neural-scene-rendering': { scene: 'neural-raytrace', paletteIndex: 3, tileSize: 15 },
+const VISUAL_PRESETS: Record<string, DemoVisualPreset> = {
+  'mia-design-system': { scene: 'component-blocks', paletteIndex: PALETTE_INDEX.cascade, tileSize: 8 },
+  'room-planner-webgl': { scene: 'house-3d', paletteIndex: PALETTE_INDEX.cascade, tileSize: 8 },
+  'neural-scene-rendering': {
+    videoSrc: `${import.meta.env.BASE_URL}assets/videos/neural-preview.mp4`,
+    paletteIndex: PALETTE_INDEX['olive-thermal'],
+    tileSize: 8,
+    spread: 58,
+  },
 };
 
 interface PrimaryProjectsSectionProps {
@@ -136,6 +135,11 @@ export function PrimaryProjectsSection({ projects }: PrimaryProjectsSectionProps
                 return (
                   <ProjectDemoStage
                     project={project}
+                    stageLogo={
+                      project.id === 'mia-design-system'
+                        ? { src: miaWordmark, alt: 'Mia-Platform' }
+                        : undefined
+                    }
                     preset={preset}
                     className="reveal"
                   />

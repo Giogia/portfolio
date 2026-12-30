@@ -56,6 +56,7 @@ export {
   KOTO_PALETTE,
   BRICK_TRIADS,
   BRICK_TRIAD_LIST,
+  PALETTE_INDEX,
   type BrickTone,
   type BrickTriadId,
   type BrickToneMeta,

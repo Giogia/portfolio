@@ -1,19 +1,39 @@
+import { useState } from 'react';
 import abbotLogo from '../../../assets/logos/Abbot.webp';
 import {
   KineticBrickStage,
+  PALETTE_INDEX,
   TiledMediaCanvas,
-  type TiledProceduralScene,
 } from '../../components/bricks';
 import type { ProfileDataset, ProjectEntry } from '../../data/schema';
 import { AboutSection } from './AboutSection';
+import { PosterLightbox, downloadPosterImage } from './PosterLightbox';
 import { StackBrickCluster } from './StackBrickCluster';
+
+const BASE = import.meta.env.BASE_URL;
 
 const ARCHIVE_VISUALS: Record<
   string,
-  { scene: TiledProceduralScene; paletteIndex: number; tileSize: number }
+  { videoSrc: string; paletteIndex: number; tileSize: number; spread: number }
 > = {
-  'rag-chatbot-eloquent-ai': { scene: 'rag-chat', paletteIndex: 0, tileSize: 12 },
-  'video-manager': { scene: 'video-timeline', paletteIndex: 3, tileSize: 12 },
+  'rag-chatbot-eloquent-ai': {
+    videoSrc: `${BASE}assets/videos/rag-preview.mp4`,
+    paletteIndex: PALETTE_INDEX.ultraviolet,
+    tileSize: 8,
+    spread: 55,
+  },
+  'video-manager': {
+    videoSrc: `${BASE}assets/videos/video-manager-preview.mp4`,
+    paletteIndex: PALETTE_INDEX['aws-deployed'],
+    tileSize: 8,
+    spread: 55,
+  },
+  '3d-room': {
+    videoSrc: `${BASE}assets/videos/room-depth-preview.mp4`,
+    paletteIndex: PALETTE_INDEX['studio-stone'],
+    tileSize: 8,
+    spread: 55,
+  },
 };
 
 const PROOF_LOGO_TILES: Record<string, { src: string; alt: string; tone: string }> = {
@@ -31,6 +51,11 @@ export function SupportingProofSection({
   archive,
   profile,
 }: SupportingProofSectionProps) {
+  const [activePoster, setActivePoster] = useState<{
+    src: string;
+    title: string;
+    slug: string;
+  } | null>(null);
   const githubReposUrl = `${(profile?.contact.github ?? 'https://github.com/Giogia').replace(/\/+$/, '')}?tab=repositories&q=&type=&language=&sort=stargazers`;
 
   return (
@@ -147,38 +172,53 @@ export function SupportingProofSection({
                     <span className="title">{item.title}</span>
                     <span className="ds-prose">{item.subtitle}</span>
                   </div>
-                  {(ARCHIVE_VISUALS[item.id] || item.posterUrl) && (
-                    <div
-                      className={`pf-archive-thumb pf-archive-row__thumb${ARCHIVE_VISUALS[item.id] ? '' : ' pf-archive-thumb--scroll'}`}
-                      {...(ARCHIVE_VISUALS[item.id]
-                        ? {}
-                        : {
-                            tabIndex: 0,
-                            role: 'region',
-                            'aria-label': `${item.title} poster — scroll to view`,
-                          })}
-                    >
-                      {ARCHIVE_VISUALS[item.id] ? (
-                        <TiledMediaCanvas
-                          icons={item.brickIds}
-                          procedural={ARCHIVE_VISUALS[item.id].scene}
-                          paletteIndex={ARCHIVE_VISUALS[item.id].paletteIndex}
-                          tileSize={ARCHIVE_VISUALS[item.id].tileSize}
-                          aspectRatio="16 / 10"
-                          alt={`${item.title} animated Tech Brick preview`}
-                        />
-                      ) : (
-                        <img
-                          src={item.posterUrl}
-                          alt={`${item.title} reconstruction poster`}
-                          className="pf-archive-poster"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      )}
+                  {ARCHIVE_VISUALS[item.id] && (
+                    <div className="pf-archive-thumb pf-archive-row__thumb">
+                      <TiledMediaCanvas
+                        icons={item.brickIds}
+                        videoSrc={ARCHIVE_VISUALS[item.id].videoSrc}
+                        paletteIndex={ARCHIVE_VISUALS[item.id].paletteIndex}
+                        spread={ARCHIVE_VISUALS[item.id].spread}
+                        tileSize={ARCHIVE_VISUALS[item.id].tileSize}
+                        aspectRatio="16 / 10"
+                        alt={`${item.title} animated Tech Brick preview`}
+                      />
                     </div>
                   )}
                   <div className="pf-row-actions pf-archive-row__actions">
+                    {item.posterUrl && (
+                      <>
+                        <button
+                          type="button"
+                          className="btn ghost btn--sm"
+                          onClick={() =>
+                            setActivePoster({
+                              src: item.posterUrl!,
+                              title: item.title,
+                              slug: item.slug,
+                            })
+                          }
+                          data-cursor="action"
+                          data-magnetic
+                        >
+                          View Poster
+                        </button>
+                        <button
+                          type="button"
+                          className="btn ghost btn--sm"
+                          onClick={() =>
+                            void downloadPosterImage(
+                              item.posterUrl!,
+                              `${item.slug}-poster.jpg`
+                            )
+                          }
+                          data-cursor="action"
+                          data-magnetic
+                        >
+                          Download Poster ↓
+                        </button>
+                      </>
+                    )}
                     {item.links.map((link) => (
                       <a
                         key={link.url}
@@ -214,6 +254,20 @@ export function SupportingProofSection({
       </section>
 
       <AboutSection profile={profile} />
+
+      <PosterLightbox
+        open={Boolean(activePoster)}
+        src={activePoster?.src ?? ''}
+        title={activePoster?.title ?? ''}
+        onClose={() => setActivePoster(null)}
+        onDownload={() => {
+          if (!activePoster) return;
+          void downloadPosterImage(
+            activePoster.src,
+            `${activePoster.slug}-poster.jpg`
+          );
+        }}
+      />
     </>
   );
 }

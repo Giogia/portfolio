@@ -1,21 +1,40 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { TiledProceduralScene } from '../../components/bricks';
+import fankeeWordmark from '../../../assets/logos/FankeeWordmark.svg';
+import hugelLogo from '../../../assets/logos/Hugel.webp';
+import guettaLogo from '../../../assets/logos/DavidGuetta.svg';
+import { PALETTE_INDEX } from '../../components/bricks';
 import type { ProjectEntry, ProjectMedia } from '../../data/schema';
-import { ProjectDemoStage } from './ProjectDemoStage';
+import { ProjectDemoStage, type DemoVisualPreset } from './ProjectDemoStage';
 
 interface ProjectDemoTrioProps {
   project: ProjectEntry;
   items: ProjectMedia[];
 }
 
-const TRIO_PRESETS: readonly {
-  scene: TiledProceduralScene;
-  paletteIndex: number;
-  tileSize: number;
-}[] = [
-  { scene: 'diagonal-wave', paletteIndex: 1, tileSize: 16 },
-  { scene: 'torus-gear', paletteIndex: 0, tileSize: 14 },
-  { scene: 'tower-scroll', paletteIndex: 3, tileSize: 14 },
+const TRIO_PRESETS: readonly (DemoVisualPreset & {
+  stageLogo: { src: string; alt: string };
+})[] = [
+  {
+    videoSrc: `${import.meta.env.BASE_URL}assets/videos/fankee-preview.mp4`,
+    spread: 55,
+    paletteIndex: PALETTE_INDEX['olive-thermal'],
+    tileSize: 8,
+    stageLogo: { src: fankeeWordmark, alt: 'Fankee' },
+  },
+  {
+    videoSrc: `${import.meta.env.BASE_URL}assets/videos/hugel-preview.mp4`,
+    spread: 55,
+    paletteIndex: PALETTE_INDEX['earth-volt'],
+    tileSize: 8,
+    stageLogo: { src: hugelLogo, alt: 'HUGEL' },
+  },
+  {
+    videoSrc: `${import.meta.env.BASE_URL}assets/videos/guetta-preview.mp4`,
+    spread: 55,
+    paletteIndex: PALETTE_INDEX['aws-deployed'],
+    tileSize: 8,
+    stageLogo: { src: guettaLogo, alt: 'David Guetta' },
+  },
 ];
 
 function shortLabel(item: ProjectMedia): string {
@@ -36,6 +55,12 @@ export function ProjectDemoTrio({
   const [activeIdx, setActiveIdx] = useState(initialIdx);
   const [revealTriggers, setRevealTriggers] = useState<Record<number, number>>({});
   const [closeAllCount, setCloseAllCount] = useState(0);
+  const openIndicesRef = useRef<Set<number>>(new Set());
+
+  const handleStageOpenChange = useCallback((idx: number, isOpen: boolean) => {
+    if (isOpen) openIndicesRef.current.add(idx);
+    else openIndicesRef.current.delete(idx);
+  }, []);
 
   const handleStageClose = useCallback(() => {
     if (typeof window !== 'undefined' && window.matchMedia('(max-width: 720px)').matches) {
@@ -79,10 +104,12 @@ export function ProjectDemoTrio({
         behavior: reduced ? 'auto' : 'smooth',
       });
       setActiveIdx(clamped);
-      setRevealTriggers((prev) => ({
-        ...prev,
-        [clamped]: (prev[clamped] ?? 0) + 1,
-      }));
+      if (openIndicesRef.current.size > 0 && !openIndicesRef.current.has(clamped)) {
+        setRevealTriggers((prev) => ({
+          ...prev,
+          [clamped]: (prev[clamped] ?? 0) + 1,
+        }));
+      }
     },
     [items.length]
   );
@@ -120,10 +147,12 @@ export function ProjectDemoTrio({
             <ProjectDemoStage
               project={project}
               media={item}
+              stageLogo={TRIO_PRESETS[i % TRIO_PRESETS.length].stageLogo}
               preset={TRIO_PRESETS[i % TRIO_PRESETS.length]}
               carouselSwipeEdges
               revealTrigger={revealTriggers[i] ?? 0}
               closeTrigger={closeAllCount}
+              onOpenChange={(isOpen) => handleStageOpenChange(i, isOpen)}
               onClose={handleStageClose}
             />
           </div>

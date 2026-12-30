@@ -240,6 +240,9 @@
   .pf-stage {
     transition: none !important;
   }
+  .pf-stage__overlay {
+    transition: none !important;
+  }
   .pf-about-photo__tiles {
     transition: none !important;
   }
@@ -302,9 +305,10 @@
     padding: 24px 0 0;
   }
   .pf-stage {
+    --pf-stage-idle-h: clamp(230px, 64vw, 320px);
     --pf-stage-open-h: min(calc((100vw - 60px) * 1.72), 72svh);
     aspect-ratio: auto;
-    height: clamp(180px, 50vw, 260px);
+    height: var(--pf-stage-idle-h);
     will-change: height;
     transition: height 1050ms cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -324,7 +328,7 @@
   }
   .pf-stage__overlay--dissolving {
     bottom: auto;
-    height: clamp(180px, 50vw, 260px);
+    height: var(--pf-stage-idle-h);
   }
 }
 
@@ -349,9 +353,12 @@
   position: absolute;
   inset: 0;
   z-index: 2;
+  opacity: 1;
+  transition: opacity 460ms var(--ease);
 }
 
 .pf-stage__overlay--dissolving {
+  opacity: 0;
   pointer-events: none;
 }
 
@@ -362,6 +369,24 @@
   display: grid;
   place-items: center;
   pointer-events: none;
+}
+
+.pf-stage__top-logo {
+  position: absolute;
+  top: calc(25% - 10px);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.pf-stage__logo-img {
+  display: block;
+  height: 36px;
+  width: auto;
+  max-width: 196px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55));
 }
 
 .pf-stage__launch {
@@ -478,13 +503,19 @@
     grid-template-columns: 1fr;
     grid-template-areas:
       'summary'
-      'actions'
-      'stat';
+      'stat'
+      'actions';
     gap: 20px;
   }
   .pf-project__stat {
     text-align: left;
-    margin-top: 4px;
+    margin-top: 0;
+  }
+  .pf-project__stat .koto-stat {
+    font-size: clamp(1.15rem, 4.8vw, 1.35rem);
+  }
+  .pf-project__stat .koto-stat-caption {
+    font-size: 10.5px;
   }
 }
 
@@ -764,18 +795,88 @@
   background: var(--tonal-1);
 }
 
-.pf-archive-thumb--scroll {
-  overflow-y: auto;
-  overflow-x: hidden;
-  overscroll-behavior: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
+.pf-poster-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 28px);
+  background: rgba(10, 10, 10, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: pf-poster-fade 180ms var(--ease);
 }
 
-.pf-archive-poster {
+@keyframes pf-poster-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.pf-poster-modal__dialog {
+  width: min(960px, 100%);
+  max-height: 90svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+}
+
+.pf-poster-modal__head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--paper-2);
+  border-bottom: 1px solid var(--hairline-strong);
+}
+
+.pf-poster-modal__title {
+  color: var(--ink);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-poster-modal__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.pf-poster-modal__body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: calc(90svh - 52px);
+  background: var(--tonal-1);
+}
+
+.pf-poster-modal__img {
   display: block;
   width: 100%;
   height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-poster-modal {
+    animation: none;
+  }
 }
 
 .work-row.pf-archive-row {
@@ -953,12 +1054,19 @@
   position: absolute;
   inset: 0;
   z-index: 2;
-  transition: opacity 380ms var(--ease);
+  pointer-events: none;
+  transition: opacity 460ms var(--ease);
 }
 
 .pf-about-photo.is-revealed .pf-about-photo__tiles {
   opacity: 0;
-  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pf-about-photo:hover .pf-about-photo__tiles,
+  .pf-about-photo:focus-visible .pf-about-photo__tiles {
+    opacity: 0;
+  }
 }
 
 .pf-edu-grid {
@@ -1264,9 +1372,10 @@
     scroll-snap-align: center;
   }
   .pf-trio .pf-stage {
+    --pf-stage-idle-h: clamp(320px, 92vw, 440px);
     --pf-stage-open-h: min(calc((78vw - 20px) * 1.75), 72svh);
     aspect-ratio: auto;
-    height: clamp(180px, 50vw, 260px);
+    height: var(--pf-stage-idle-h);
   }
   .pf-trio .pf-stage.pf-stage--open,
   .pf-trio .pf-stage video {

@@ -5,40 +5,74 @@ import {
 } from '../../components/bricks';
 import type { ProjectEntry, ProjectMedia } from '../../data/schema';
 
+export interface DemoVisualPreset {
+  scene?: TiledProceduralScene;
+  imageSrc?: string;
+  videoSrc?: string;
+  orbitScan3d?: boolean;
+  paletteIndex: number;
+  tileSize: number;
+  spread?: number;
+  waveAmp?: number;
+}
+
 interface ProjectDemoStageProps {
   project: ProjectEntry;
   media?: ProjectMedia;
-  preset: { scene: TiledProceduralScene; paletteIndex: number; tileSize: number };
+  stageLogo?: { src: string; alt: string };
+  preset: DemoVisualPreset;
   carouselSwipeEdges?: boolean;
   revealTrigger?: number;
   closeTrigger?: number;
+  onOpenChange?: (isOpen: boolean) => void;
   onClose?: () => void;
   className?: string;
+}
+
+function centerTrioItem(deviceEl: HTMLDivElement | null, behavior: ScrollBehavior): void {
+  const track = deviceEl?.closest('.pf-trio') as HTMLElement | null;
+  const item = deviceEl?.closest('.pf-trio__item') as HTMLElement | null;
+  if (!track || !item) return;
+  track.scrollTo({
+    left: item.offsetLeft - (track.clientWidth - item.clientWidth) / 2,
+    behavior,
+  });
 }
 
 type StageState = 'idle' | 'dissolving' | 'live';
 
 const HOVER_REVEAL_MS = 1800;
+const FADE_OUT_MS = 460;
 
 export function ProjectDemoStage({
   project,
   media,
+  stageLogo,
   preset,
   carouselSwipeEdges = false,
   revealTrigger = 0,
   closeTrigger = 0,
+  onOpenChange,
   onClose,
   className = '',
 }: ProjectDemoStageProps) {
   const [stage, setStage] = useState<StageState>('idle');
   const stageStateRef = useRef<StageState>('idle');
   stageStateRef.current = stage;
+  const isOpen = stage !== 'idle';
+  const prevIsOpenRef = useRef(isOpen);
+  const onOpenChangeRef = useRef(onOpenChange);
+  onOpenChangeRef.current = onOpenChange;
   const prevRevealTriggerRef = useRef(revealTrigger);
   const prevCloseTriggerRef = useRef(closeTrigger);
-  const [dissolveDuration, setDissolveDuration] = useState(1.85);
+  // Tile-by-tile dissolve temporarily commented out in favor of a simple opacity fade-out.
+  // const [dissolveDuration, setDissolveDuration] = useState(1.85);
+  // const [dissolveOrigin, setDissolveOrigin] = useState({ x: 0.5, y: 0.5 });
+  // const pointerOriginRef = useRef({ x: 0.5, y: 0.5 });
   const [hovering, setHovering] = useState(false);
   const [hasError, setHasError] = useState(false);
   const hoverTimerRef = useRef<number | null>(null);
+  const fadeTimerRef = useRef<number | null>(null);
   const scrollTimerRef = useRef<number | null>(null);
   const deviceRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -58,11 +92,19 @@ export function ProjectDemoStage({
       window.clearTimeout(hoverTimerRef.current);
       hoverTimerRef.current = null;
     }
+  }, []);
+
+  const clearAllTimers = useCallback(() => {
+    clearHoverTimer();
+    if (fadeTimerRef.current !== null) {
+      window.clearTimeout(fadeTimerRef.current);
+      fadeTimerRef.current = null;
+    }
     if (scrollTimerRef.current !== null) {
       window.clearTimeout(scrollTimerRef.current);
       scrollTimerRef.current = null;
     }
-  }, []);
+  }, [clearHoverTimer]);
 
   const scrollExpandedIntoView = useCallback((reduced: boolean) => {
     const behavior: ScrollBehavior = reduced ? 'auto' : 'smooth';
@@ -71,14 +113,7 @@ export function ProjectDemoStage({
       const stageEl = stageRef.current;
       if (!deviceEl || !stageEl) return;
 
-      const track = deviceEl.closest('.pf-trio') as HTMLElement | null;
-      const item = deviceEl.closest('.pf-trio__item') as HTMLElement | null;
-      if (track && item) {
-        track.scrollTo({
-          left: item.offsetLeft - (track.clientWidth - item.clientWidth) / 2,
-          behavior,
-        });
-      }
+      centerTrioItem(deviceEl, behavior);
 
       const rect = deviceEl.getBoundingClientRect();
       const mediaEl = stageEl.querySelector('iframe, video') as HTMLElement | null;
@@ -109,10 +144,15 @@ export function ProjectDemoStage({
     }, 450);
   }, []);
 
+  const handleDissolveComplete = useCallback(() => {
+    setStage('live');
+  }, []);
+
   const startReveal = useCallback(() => {
     if (!hasDemo) return;
-    clearHoverTimer();
+    clearAllTimers();
     setHovering(false);
+    // setDissolveOrigin(origin ?? pointerOriginRef.current);
     const reduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -124,21 +164,18 @@ export function ProjectDemoStage({
       if (isMobile) scrollExpandedIntoView(true);
       return;
     }
-    setDissolveDuration(isMobile ? 0.68 : 1.85);
+    // setDissolveDuration(isMobile ? 0.68 : 1.85);
     setStage('dissolving');
+    fadeTimerRef.current = window.setTimeout(handleDissolveComplete, FADE_OUT_MS);
     if (isMobile) scrollExpandedIntoView(false);
-  }, [clearHoverTimer, hasDemo, scrollExpandedIntoView]);
-
-  const handleDissolveComplete = useCallback(() => {
-    setStage('live');
-  }, []);
+  }, [clearAllTimers, handleDissolveComplete, hasDemo, scrollExpandedIntoView]);
 
   const resetStageLocal = useCallback(() => {
-    clearHoverTimer();
+    clearAllTimers();
     setHovering(false);
     setHasError(false);
     setStage('idle');
-  }, [clearHoverTimer]);
+  }, [clearAllTimers]);
 
   const resetToVisual = useCallback(() => {
     resetStageLocal();
@@ -153,12 +190,29 @@ export function ProjectDemoStage({
     hoverTimerRef.current = window.setTimeout(startReveal, HOVER_REVEAL_MS);
   }, [clearHoverTimer, hasDemo, stage, startReveal]);
 
+  /*
+  const handleStageMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    pointerOriginRef.current = {
+      x: Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width)),
+      y: Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height)),
+    };
+  }, []);
+  */
+
   const handleStageLeave = useCallback(() => {
     clearHoverTimer();
     setHovering(false);
   }, [clearHoverTimer]);
 
-  useEffect(() => clearHoverTimer, [clearHoverTimer]);
+  useEffect(() => clearAllTimers, [clearAllTimers]);
+
+  useEffect(() => {
+    if (isOpen === prevIsOpenRef.current) return;
+    prevIsOpenRef.current = isOpen;
+    onOpenChangeRef.current?.(isOpen);
+  }, [isOpen]);
 
   useEffect(() => {
     if (revealTrigger === prevRevealTriggerRef.current) return;
@@ -195,15 +249,8 @@ export function ProjectDemoStage({
         onClick={(e) => {
           if (!carouselSwipeEdges) return;
           if ((e.target as HTMLElement | null)?.closest('button')) return;
-          const deviceEl = deviceRef.current;
-          const track = deviceEl?.closest('.pf-trio') as HTMLElement | null;
-          const item = deviceEl?.closest('.pf-trio__item') as HTMLElement | null;
-          if (!track || !item) return;
           const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          track.scrollTo({
-            left: item.offsetLeft - (track.clientWidth - item.clientWidth) / 2,
-            behavior: reduced ? 'auto' : 'smooth',
-          });
+          centerTrioItem(deviceRef.current, reduced ? 'auto' : 'smooth');
         }}
       >
         <div className="pf-device-chrome__left">
@@ -241,6 +288,7 @@ export function ProjectDemoStage({
         ref={stageRef}
         className={`pf-stage${stage !== 'idle' ? ' pf-stage--open' : ''}${videoUrl ? ' pf-stage--video' : ''}`}
         onMouseEnter={handleStageEnter}
+        // onMouseMove={handleStageMouseMove}
         onMouseLeave={handleStageLeave}
       >
         {hasDemo && (stage === 'dissolving' || stage === 'live') &&
@@ -279,15 +327,32 @@ export function ProjectDemoStage({
           >
             <TiledMediaCanvas
               icons={project.brickIds}
-              procedural={preset.scene}
+              imageSrc={preset.imageSrc}
+              videoSrc={preset.videoSrc}
+              orbitScan3d={preset.orbitScan3d}
+              procedural={preset.scene ?? 'diagonal-wave'}
               paletteIndex={preset.paletteIndex}
+              spread={preset.spread}
+              waveAmp={preset.waveAmp}
               tileSize={preset.tileSize}
               aspectRatio=""
               className="pf-stage__canvas"
-              dissolving={stage === 'dissolving'}
-              dissolveDuration={dissolveDuration}
-              onDissolveComplete={handleDissolveComplete}
+              // dissolving={stage === 'dissolving'}
+              // dissolveDuration={dissolveDuration}
+              // dissolveOrigin={dissolveOrigin}
+              // onDissolveComplete={handleDissolveComplete}
               alt={`${project.title} animated Tech Brick preview`}
+            />
+          </div>
+        )}
+
+        {hasDemo && stage === 'idle' && stageLogo && (
+          <div className="pf-stage__top-logo" aria-hidden="true">
+            <img
+              src={stageLogo.src}
+              alt=""
+              className="pf-stage__logo-img"
+              decoding="async"
             />
           </div>
         )}

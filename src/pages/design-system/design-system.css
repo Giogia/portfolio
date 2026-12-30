@@ -684,6 +684,7 @@ body.has-cursor.cursor-chip .cursor-ring {
 }
 .type-band {
   padding: clamp(32px, 4.5vw, 48px) clamp(28px, 4vw, 44px);
+  display: grid;
 }
 
 .cursor-grid {
