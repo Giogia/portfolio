@@ -25,7 +25,7 @@ const TRIO_PRESETS: readonly {
   {
     videoSrc: `${import.meta.env.BASE_URL}assets/videos/fankee-preview.mp4`,
     spread: 55,
-    paletteIndex: 3,
+    paletteIndex: 2,
     tileSize: 8,
     stageLogo: { src: fankeeWordmark, alt: 'Fankee' },
   },
@@ -39,7 +39,7 @@ const TRIO_PRESETS: readonly {
   {
     videoSrc: `${import.meta.env.BASE_URL}assets/videos/guetta-preview.mp4`,
     spread: 55,
-    paletteIndex: 0,
+    paletteIndex: 5,
     tileSize: 8,
     stageLogo: { src: guettaLogo, alt: 'David Guetta' },
   },

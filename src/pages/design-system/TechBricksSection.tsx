@@ -18,7 +18,7 @@ const WAVE_PATTERNS: { id: KineticWavePattern; label: string }[] = [
 ];
 
 export function TechBricksSection() {
-  const [paletteIdx, setPaletteIdx] = useState(0);
+  const [paletteIdx, setPaletteIdx] = useState(2);
   const [pattern, setPattern] = useState<KineticWavePattern>('conveyor-4x3');
   const [playing, setPlaying] = useState(true);
   const [step, setStep] = useState(0);

@@ -305,9 +305,10 @@
     padding: 24px 0 0;
   }
   .pf-stage {
+    --pf-stage-idle-h: clamp(230px, 64vw, 320px);
     --pf-stage-open-h: min(calc((100vw - 60px) * 1.72), 72svh);
     aspect-ratio: auto;
-    height: clamp(180px, 50vw, 260px);
+    height: var(--pf-stage-idle-h);
     will-change: height;
     transition: height 1050ms cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -327,7 +328,7 @@
   }
   .pf-stage__overlay--dissolving {
     bottom: auto;
-    height: clamp(180px, 50vw, 260px);
+    height: var(--pf-stage-idle-h);
   }
 }
 
@@ -1295,9 +1296,10 @@
     scroll-snap-align: center;
   }
   .pf-trio .pf-stage {
+    --pf-stage-idle-h: clamp(320px, 92vw, 440px);
     --pf-stage-open-h: min(calc((78vw - 20px) * 1.75), 72svh);
     aspect-ratio: auto;
-    height: clamp(180px, 50vw, 260px);
+    height: var(--pf-stage-idle-h);
   }
   .pf-trio .pf-stage.pf-stage--open,
   .pf-trio .pf-stage video {

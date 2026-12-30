@@ -39,9 +39,9 @@ const MODE_PRESETS: readonly {
   { mode: 'house-3d', label: 'Room Planner', paletteIndex: 0, tileSize: 8, spread: 50 },
   { mode: 'neural-video', label: 'Neural 3D', paletteIndex: 2, tileSize: 8, spread: 58 },
   { mode: 'neural-scan', label: 'Neural Bust', paletteIndex: 2, tileSize: 8, spread: 58 },
-  { mode: 'fankee-video', label: 'Fankee App', paletteIndex: 3, tileSize: 8, spread: 55 },
+  { mode: 'fankee-video', label: 'Fankee App', paletteIndex: 2, tileSize: 8, spread: 55 },
   { mode: 'hugel-video', label: 'HUGEL', paletteIndex: 6, tileSize: 8, spread: 55 },
-  { mode: 'guetta-video', label: 'David Guetta', paletteIndex: 0, tileSize: 8, spread: 55 },
+  { mode: 'guetta-video', label: 'David Guetta', paletteIndex: 5, tileSize: 8, spread: 55 },
   { mode: 'rag-chat', label: 'RAG Wave', paletteIndex: 4, tileSize: 8, spread: 50 },
   { mode: 'video-timeline', label: 'Video Folder', paletteIndex: 1, tileSize: 8, spread: 50 },
   { mode: 'torus-gear', label: '3D Gear', paletteIndex: 1, tileSize: 8, spread: 50 },
@@ -66,10 +66,10 @@ export function MorphAndMediaDemo({
   paletteIdx,
   onPaletteIdxChange,
 }: MorphAndMediaDemoProps) {
-  const [mode, setMode] = useState<MediaMode>('diagonal-wave');
-  const [internalPaletteIdx, setInternalPaletteIdx] = useState(5);
+  const [mode, setMode] = useState<MediaMode>('neural-scan');
+  const [internalPaletteIdx, setInternalPaletteIdx] = useState(2);
   const [tileSize, setTileSize] = useState<number>(8);
-  const [spread, setSpread] = useState<number>(50);
+  const [spread, setSpread] = useState<number>(58);
   const [customMedia, setCustomMedia] = useState<{ url: string; isVideo: boolean } | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const activePaletteIdx = paletteIdx ?? internalPaletteIdx;
@@ -175,10 +175,10 @@ export function MorphAndMediaDemo({
                 onClick={() => {
                   URL.revokeObjectURL(customMedia.url);
                   setCustomMedia(null);
-                  setMode('diagonal-wave');
-                  selectPalette(5);
+                  setMode('neural-scan');
+                  selectPalette(2);
                   setTileSize(8);
-                  setSpread(50);
+                  setSpread(58);
                   if (fileInputRef.current) fileInputRef.current.value = '';
                 }}
                 data-cursor="action"

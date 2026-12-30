@@ -20,7 +20,7 @@ export type BrickTriadId =
   | 'cascade'
   | 'ultraviolet'
   | 'olive-thermal'
-  | 'indigo-gold'
+  | 'olive-amber'
   | 'studio-stone'
   | 'aws-deployed'
   | 'earth-volt';
@@ -78,11 +78,12 @@ export const BRICK_TRIADS: Record<BrickTriadId, BrickTriadMeta> = {
     description: '6-color heat-scan spectrum — deep olive, deep violet, periwinkle sky, pastel blossom, vivid orange & neon lime.',
     tones: ['moss-olive', 'plum-maroon', 'cyan-pulse', 'bubble-pink', 'aws-tangerine', 'volt-lime'],
   },
-  'indigo-gold': {
-    id: 'indigo-gold',
-    label: 'Indigo & Gold',
-    description: '6-color evening spectrum — midnight navy, deep violet, electric blue, forest moss, pastel blossom & vivid gold.',
-    tones: ['obsidian', 'plum-maroon', 'cobalt-ink', 'forest-moss', 'bubble-pink', 'sun-amber'],
+  'olive-amber': {
+    id: 'olive-amber',
+    label: 'Olive & Amber',
+    description:
+      '5-color solar-olive spectrum — deep olive, warm stone, neon lime, vivid orange & vivid gold.',
+    tones: ['moss-olive', 'warm-tan', 'volt-lime', 'aws-tangerine', 'sun-amber'],
   },
   'studio-stone': {
     id: 'studio-stone',

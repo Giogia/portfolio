@@ -66,7 +66,7 @@ Single registry in `brickPalettes.ts` — every combination works across `TechBr
 | `cascade` | Cascade | `obsidian`, `petrol-teal`, `cyan-pulse`, `electric-violet`, `aws-tangerine`, `warm-tan` |
 | `ultraviolet` | Ultraviolet | `plum-maroon`, `cobalt-ink`, `forest-moss`, `aws-tangerine`, `bubble-pink`, `volt-lime` |
 | `olive-thermal` | Olive Thermal | `moss-olive`, `plum-maroon`, `cyan-pulse`, `bubble-pink`, `aws-tangerine`, `volt-lime` |
-| `indigo-gold` | Indigo & Gold | `obsidian`, `plum-maroon`, `cobalt-ink`, `forest-moss`, `bubble-pink`, `sun-amber` |
+| `olive-amber` | Olive & Amber | `moss-olive`, `warm-tan`, `volt-lime`, `aws-tangerine`, `sun-amber` |
 | `studio-stone` | Studio Stone | `warm-tan`, `deep-espresso`, `crimson-core`, `electric-violet`, `volt-lime`, `aws-tangerine` |
 | `aws-deployed` | Thermal Indigo | `obsidian`, `cobalt-ink`, `electric-violet`, `bubble-pink`, `aws-tangerine`, `sun-amber`, `volt-lime` |
 | `earth-volt` | Khaki & Prism | `deep-espresso`, `moss-olive`, `warm-tan`, `aws-tangerine`, `bubble-pink`, `electric-violet` |
