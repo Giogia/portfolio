@@ -5,6 +5,7 @@ import {
   BRICK_TRIAD_LIST,
   BrickWord,
   KineticBrickStage,
+  PALETTE_INDEX,
   TechBrick,
   type KineticWavePattern,
 } from '../../components/bricks';
@@ -18,7 +19,7 @@ const WAVE_PATTERNS: { id: KineticWavePattern; label: string }[] = [
 ];
 
 export function TechBricksSection() {
-  const [paletteIdx, setPaletteIdx] = useState(2);
+  const [paletteIdx, setPaletteIdx] = useState<number>(PALETTE_INDEX['olive-thermal']);
   const [pattern, setPattern] = useState<KineticWavePattern>('conveyor-4x3');
   const [playing, setPlaying] = useState(true);
   const [step, setStep] = useState(0);

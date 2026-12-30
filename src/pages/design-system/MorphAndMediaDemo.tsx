@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import portraitUrl from '../../../assets/portrait.jpg';
 import neuralScanImg from '../../../assets/previews/neural-scan.webp';
 import {
+  PALETTE_INDEX,
   TILED_PALETTES,
   TiledMediaCanvas,
   type TiledProceduralScene,
@@ -34,21 +35,21 @@ const MODE_PRESETS: readonly {
   tileSize: number;
   spread: number;
 }[] = [
-  { mode: 'neural-scan', label: 'Neural Bust', paletteIndex: 2, tileSize: 8, spread: 58 },
-  { mode: 'diagonal-wave', label: 'Brick Wave', paletteIndex: 5, tileSize: 8, spread: 50 },
-  { mode: 'warped-wave', label: 'Footer Wave', paletteIndex: 6, tileSize: 8, spread: 50 },
-  { mode: 'component-blocks', label: 'Mia Hexagons', paletteIndex: 0, tileSize: 8, spread: 50 },
-  { mode: 'house-3d', label: 'Room Planner', paletteIndex: 0, tileSize: 8, spread: 50 },
-  { mode: 'neural-video', label: 'Neural 3D', paletteIndex: 2, tileSize: 8, spread: 58 },
-  { mode: 'fankee-video', label: 'Fankee App', paletteIndex: 2, tileSize: 8, spread: 55 },
-  { mode: 'hugel-video', label: 'HUGEL', paletteIndex: 6, tileSize: 8, spread: 55 },
-  { mode: 'guetta-video', label: 'David Guetta', paletteIndex: 5, tileSize: 8, spread: 55 },
-  { mode: 'rag-video', label: 'RAG Network', paletteIndex: 1, tileSize: 8, spread: 55 },
-  { mode: 'video-manager-video', label: 'Video Editor', paletteIndex: 5, tileSize: 8, spread: 55 },
-  { mode: 'room-depth-video', label: '3D Room Scan', paletteIndex: 4, tileSize: 8, spread: 55 },
-  { mode: 'torus-gear', label: '3D Gear', paletteIndex: 1, tileSize: 8, spread: 50 },
-  { mode: 'tower-scroll', label: 'Tower', paletteIndex: 3, tileSize: 8, spread: 50 },
-  { mode: 'portrait', label: 'Portrait Photo', paletteIndex: 0, tileSize: 15, spread: 50 },
+  { mode: 'neural-scan', label: 'Neural Bust', paletteIndex: PALETTE_INDEX['olive-thermal'], tileSize: 8, spread: 58 },
+  { mode: 'diagonal-wave', label: 'Brick Wave', paletteIndex: PALETTE_INDEX['aws-deployed'], tileSize: 8, spread: 50 },
+  { mode: 'warped-wave', label: 'Footer Wave', paletteIndex: PALETTE_INDEX['earth-volt'], tileSize: 8, spread: 50 },
+  { mode: 'component-blocks', label: 'Mia Hexagons', paletteIndex: PALETTE_INDEX.cascade, tileSize: 8, spread: 50 },
+  { mode: 'house-3d', label: 'Room Planner', paletteIndex: PALETTE_INDEX.cascade, tileSize: 8, spread: 50 },
+  { mode: 'neural-video', label: 'Neural 3D', paletteIndex: PALETTE_INDEX['olive-thermal'], tileSize: 8, spread: 58 },
+  { mode: 'fankee-video', label: 'Fankee App', paletteIndex: PALETTE_INDEX['olive-thermal'], tileSize: 8, spread: 55 },
+  { mode: 'hugel-video', label: 'HUGEL', paletteIndex: PALETTE_INDEX['earth-volt'], tileSize: 8, spread: 55 },
+  { mode: 'guetta-video', label: 'David Guetta', paletteIndex: PALETTE_INDEX['aws-deployed'], tileSize: 8, spread: 55 },
+  { mode: 'rag-video', label: 'RAG Network', paletteIndex: PALETTE_INDEX.ultraviolet, tileSize: 8, spread: 55 },
+  { mode: 'video-manager-video', label: 'Video Editor', paletteIndex: PALETTE_INDEX['aws-deployed'], tileSize: 8, spread: 55 },
+  { mode: 'room-depth-video', label: '3D Room Scan', paletteIndex: PALETTE_INDEX['studio-stone'], tileSize: 8, spread: 55 },
+  { mode: 'torus-gear', label: '3D Gear', paletteIndex: PALETTE_INDEX.ultraviolet, tileSize: 8, spread: 50 },
+  { mode: 'tower-scroll', label: 'Tower', paletteIndex: PALETTE_INDEX['olive-amber'], tileSize: 8, spread: 50 },
+  { mode: 'portrait', label: 'Portrait Photo', paletteIndex: PALETTE_INDEX.cascade, tileSize: 15, spread: 50 },
 ];
 
 const TILE_SIZES = [
@@ -69,7 +70,7 @@ export function MorphAndMediaDemo({
   onPaletteIdxChange,
 }: MorphAndMediaDemoProps) {
   const [mode, setMode] = useState<MediaMode>('neural-scan');
-  const [internalPaletteIdx, setInternalPaletteIdx] = useState(2);
+  const [internalPaletteIdx, setInternalPaletteIdx] = useState<number>(PALETTE_INDEX['olive-thermal']);
   const [tileSize, setTileSize] = useState<number>(8);
   const [spread, setSpread] = useState<number>(58);
   const [customMedia, setCustomMedia] = useState<{ url: string; isVideo: boolean } | null>(null);
@@ -182,7 +183,7 @@ export function MorphAndMediaDemo({
                   URL.revokeObjectURL(customMedia.url);
                   setCustomMedia(null);
                   setMode('neural-scan');
-                  selectPalette(2);
+                  selectPalette(PALETTE_INDEX['olive-thermal']);
                   setTileSize(8);
                   setSpread(58);
                   if (fileInputRef.current) fileInputRef.current.value = '';

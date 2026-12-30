@@ -38,6 +38,7 @@ export function PosterLightbox({
 
   useEffect(() => {
     if (!open) return;
+    const prevFocus = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     closeBtnRef.current?.focus();
@@ -49,6 +50,7 @@ export function PosterLightbox({
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
+      prevFocus?.focus();
     };
   }, [open, onClose]);
 

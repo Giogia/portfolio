@@ -2,7 +2,7 @@ import { useState } from 'react';
 import politecnicoLogo from '../../../assets/logos/Politecnico-2x.webp';
 import jiaoTongLogo from '../../../assets/logos/JiaoTong-2x.webp';
 import portraitUrl from '../../../assets/portrait.webp';
-import { TiledMediaCanvas } from '../../components/bricks';
+import { PALETTE_INDEX, TiledMediaCanvas } from '../../components/bricks';
 import type { ProfileDataset } from '../../data/schema';
 import { ToolsSection } from './ToolsSection';
 
@@ -55,7 +55,7 @@ export function AboutSection({ profile }: AboutSectionProps) {
             <TiledMediaCanvas
               imageSrc={portraitUrl}
               playing={!revealed}
-              paletteIndex={0}
+              paletteIndex={PALETTE_INDEX.cascade}
               tileSize={4}
               aspectRatio="1 / 1"
               calmBackground

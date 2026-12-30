@@ -17,9 +17,9 @@ export type BrickTone =
   | 'forest-moss';
 
 export type BrickTriadId =
+  | 'olive-thermal'
   | 'cascade'
   | 'ultraviolet'
-  | 'olive-thermal'
   | 'olive-amber'
   | 'studio-stone'
   | 'aws-deployed'
@@ -60,6 +60,12 @@ export const KOTO_PALETTE: BrickToneMeta[] = [
 ];
 
 export const BRICK_TRIADS: Record<BrickTriadId, BrickTriadMeta> = {
+  'olive-thermal': {
+    id: 'olive-thermal',
+    label: 'Olive Thermal',
+    description: '6-color heat-scan spectrum — deep olive, deep violet, periwinkle sky, pastel blossom, vivid orange & neon lime.',
+    tones: ['moss-olive', 'plum-maroon', 'cyan-pulse', 'bubble-pink', 'aws-tangerine', 'volt-lime'],
+  },
   cascade: {
     id: 'cascade',
     label: 'Cascade',
@@ -71,12 +77,6 @@ export const BRICK_TRIADS: Record<BrickTriadId, BrickTriadMeta> = {
     label: 'Ultraviolet',
     description: '6-color deep-violet spectrum — deep violet, electric blue, forest moss, vivid orange, pastel blossom & neon lime.',
     tones: ['plum-maroon', 'cobalt-ink', 'forest-moss', 'aws-tangerine', 'bubble-pink', 'volt-lime'],
-  },
-  'olive-thermal': {
-    id: 'olive-thermal',
-    label: 'Olive Thermal',
-    description: '6-color heat-scan spectrum — deep olive, deep violet, periwinkle sky, pastel blossom, vivid orange & neon lime.',
-    tones: ['moss-olive', 'plum-maroon', 'cyan-pulse', 'bubble-pink', 'aws-tangerine', 'volt-lime'],
   },
   'olive-amber': {
     id: 'olive-amber',
@@ -121,3 +121,7 @@ export const BRICK_TRIADS: Record<BrickTriadId, BrickTriadMeta> = {
 };
 
 export const BRICK_TRIAD_LIST: BrickTriadMeta[] = Object.values(BRICK_TRIADS);
+
+export const PALETTE_INDEX = Object.fromEntries(
+  BRICK_TRIAD_LIST.map((pal, idx) => [pal.id, idx])
+) as Record<BrickTriadId, number>;

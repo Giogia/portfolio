@@ -2,6 +2,7 @@ import { useState } from 'react';
 import abbotLogo from '../../../assets/logos/Abbot.webp';
 import {
   KineticBrickStage,
+  PALETTE_INDEX,
   TiledMediaCanvas,
 } from '../../components/bricks';
 import type { ProfileDataset, ProjectEntry } from '../../data/schema';
@@ -17,19 +18,19 @@ const ARCHIVE_VISUALS: Record<
 > = {
   'rag-chatbot-eloquent-ai': {
     videoSrc: `${BASE}assets/videos/rag-preview.mp4`,
-    paletteIndex: 1,
+    paletteIndex: PALETTE_INDEX.ultraviolet,
     tileSize: 8,
     spread: 55,
   },
   'video-manager': {
     videoSrc: `${BASE}assets/videos/video-manager-preview.mp4`,
-    paletteIndex: 5,
+    paletteIndex: PALETTE_INDEX['aws-deployed'],
     tileSize: 8,
     spread: 55,
   },
   '3d-room': {
     videoSrc: `${BASE}assets/videos/room-depth-preview.mp4`,
-    paletteIndex: 4,
+    paletteIndex: PALETTE_INDEX['studio-stone'],
     tileSize: 8,
     spread: 55,
   },

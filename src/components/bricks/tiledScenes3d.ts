@@ -272,18 +272,33 @@ const MIA_RINGS: readonly MiaRingSpec[] = [
   { group: 'small', x: -0.34, y: 0.02, r: 0.128, thick: 0.044, colorIdx: 4, wx: 0.25, wy: 0.27, ampX: 0.036, ampY: 0.032, breathW: 0.34, zoomAmp: 0.15, lifePeriod: 16.0, lifeDuty: 0.88, phase: 9.0 },
 ];
 
-/**
- * Full-bleed animated hollow Mia-Platform hexagon rings (calm slow glide & zoom,
- * no rotation) with fake-3D faceted bevel shading across the active unified palette.
- */
-export function sampleComponentBlocks(
-  nx: number,
-  ny: number,
-  t: number,
-  aspect: number
-): number {
-  const px = (nx - 0.5) * aspect;
-  const py = ny - 0.5;
+interface MiaCachedRing {
+  active: boolean;
+  cx: number;
+  cy: number;
+  curR: number;
+  curThick: number;
+  lightAng: number;
+  ringShift: number;
+}
+
+let miaFrameT = Number.NaN;
+let miaFrameAspect = Number.NaN;
+const miaCachedRings: MiaCachedRing[] = MIA_RINGS.map(() => ({
+  active: false,
+  cx: 0,
+  cy: 0,
+  curR: 0,
+  curThick: 0,
+  lightAng: 0,
+  ringShift: 0,
+}));
+
+function updateMiaRings(t: number, aspect: number): void {
+  if (miaFrameT === t && miaFrameAspect === aspect) return;
+  miaFrameT = t;
+  miaFrameAspect = aspect;
+
   const hw = aspect * 0.5;
   const sx = Math.min(1, aspect / 1.45);
   const narrow = aspect < 1.35;
@@ -292,16 +307,19 @@ export function sampleComponentBlocks(
 
   for (let i = 0; i < MIA_RINGS.length; i += 1) {
     const ring = MIA_RINGS[i];
-    const isPersistent = ring.lifeDuty >= 1;
+    const out = miaCachedRings[i];
     let lifeScale = 1;
-    if (!isPersistent) {
+    if (ring.lifeDuty < 1) {
       const lifeElapsed = t + ring.phase;
       const lifeEpoch = Math.floor(lifeElapsed / ring.lifePeriod);
       const lifeU = (lifeElapsed - lifeEpoch * ring.lifePeriod) / ring.lifePeriod;
       lifeScale =
         smoothstep(0, 0.28, lifeU) *
         (1 - smoothstep(ring.lifeDuty - 0.3, ring.lifeDuty, lifeU));
-      if (lifeScale <= 0.04) continue;
+      if (lifeScale <= 0.04) {
+        out.active = false;
+        continue;
+      }
     }
 
     const isSmall = ring.group === 'small';
@@ -323,32 +341,54 @@ export function sampleComponentBlocks(
     const floatX = Math.sin(t * ring.wx + ring.phase) * ring.ampX * moveX;
     const floatY = Math.cos(t * ring.wy + ring.phase) * ring.ampY * moveY;
     const wave = Math.sin(baseX * 2.0 + baseY * 1.6 - t * 0.42);
-
-    const cx = baseX + floatX;
-    const cy = baseY + floatY + wave * 0.016;
-
     const resize =
       (1 + ring.zoomAmp * Math.sin(t * ring.breathW + ring.phase) + 0.06 * wave) *
       lifeScale;
-
     const curR = ring.r * resize * rScale;
-    const curThick = ring.thick * resize * rScale;
-    if (curR <= 0.02) continue;
 
-    const dx = px - cx;
-    const dy = py - cy;
+    if (curR <= 0.02) {
+      out.active = false;
+      continue;
+    }
 
-    const d = sdHexPointy(dx, dy, curR);
-    if (d <= 0 && d >= -curThick) {
+    out.active = true;
+    out.cx = baseX + floatX;
+    out.cy = baseY + floatY + wave * 0.016;
+    out.curR = curR;
+    out.curThick = ring.thick * resize * rScale;
+    out.lightAng = -0.75 + Math.sin(t * 0.24 + ring.phase) * 0.85;
+    out.ringShift = ((ring.colorIdx % 3) - 1) * 0.14 + Math.sin(t * 0.22 + ring.phase) * 0.12;
+  }
+}
+
+/**
+ * Full-bleed animated hollow Mia-Platform hexagon rings (calm slow glide & zoom,
+ * no rotation) with fake-3D faceted bevel shading across the active unified palette.
+ */
+export function sampleComponentBlocks(
+  nx: number,
+  ny: number,
+  t: number,
+  aspect: number
+): number {
+  updateMiaRings(t, aspect);
+  const px = (nx - 0.5) * aspect;
+  const py = ny - 0.5;
+
+  for (let i = 0; i < miaCachedRings.length; i += 1) {
+    const ring = miaCachedRings[i];
+    if (!ring.active) continue;
+
+    const dx = px - ring.cx;
+    const dy = py - ring.cy;
+    const d = sdHexPointy(dx, dy, ring.curR);
+    if (d <= 0 && d >= -ring.curThick) {
       const ang = Math.atan2(dy, dx);
       const facetAng = Math.round(ang / (Math.PI / 3)) * (Math.PI / 3);
-      const lightAng = -0.75 + Math.sin(t * 0.24 + ring.phase) * 0.85;
-      const facetLit = Math.cos(facetAng - lightAng);
-      const radial = clamp01(-d / curThick);
+      const facetLit = Math.cos(facetAng - ring.lightAng);
+      const radial = clamp01(-d / ring.curThick);
       const bevelLit = (0.5 - radial) * 0.55;
-      const ringShift =
-        ((ring.colorIdx % 3) - 1) * 0.14 + Math.sin(t * 0.22 + ring.phase) * 0.12;
-      const shade = clamp01(0.5 + facetLit * 0.34 + bevelLit + ringShift);
+      const shade = clamp01(0.5 + facetLit * 0.34 + bevelLit + ring.ringShift);
       const band = Math.min(
         MIA_RING_COLORS.length - 1,
         Math.floor(shade * MIA_RING_COLORS.length)

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   BrickWord,
+  PALETTE_INDEX,
   TechBrick,
   TiledMediaCanvas,
   type BrickIconId,
@@ -120,7 +121,7 @@ export function LiveFramesSection() {
         <div className="ds-footer__banner">
           <TiledMediaCanvas
             procedural="diagonal-wave"
-            paletteIndex={0}
+            paletteIndex={PALETTE_INDEX.cascade}
             tileSize={22}
             aspectRatio="24 / 5"
             alt="Animated Tech Brick wave banner"

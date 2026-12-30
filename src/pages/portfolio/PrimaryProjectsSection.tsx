@@ -2,6 +2,7 @@ import { useState } from 'react';
 import miaWordmark from '../../../assets/logos/MiaWordmark.svg';
 import politecnicoLogo from '../../../assets/logos/Politecnico-2x.webp';
 import jiaoTongLogo from '../../../assets/logos/JiaoTong-2x.webp';
+import { PALETTE_INDEX } from '../../components/bricks';
 import type { ProjectEntry } from '../../data/schema';
 import { ProjectBreakdown } from './ProjectBreakdown';
 import { ProjectDemoStage, type DemoVisualPreset } from './ProjectDemoStage';
@@ -18,11 +19,11 @@ const PROJECT_LOGO_TILES: Record<string, { src: string; alt: string; tone: strin
 };
 
 const VISUAL_PRESETS: Record<string, DemoVisualPreset> = {
-  'mia-design-system': { scene: 'component-blocks', paletteIndex: 0, tileSize: 8 },
-  'room-planner-webgl': { scene: 'house-3d', paletteIndex: 0, tileSize: 8 },
+  'mia-design-system': { scene: 'component-blocks', paletteIndex: PALETTE_INDEX.cascade, tileSize: 8 },
+  'room-planner-webgl': { scene: 'house-3d', paletteIndex: PALETTE_INDEX.cascade, tileSize: 8 },
   'neural-scene-rendering': {
     videoSrc: `${import.meta.env.BASE_URL}assets/videos/neural-preview.mp4`,
-    paletteIndex: 2,
+    paletteIndex: PALETTE_INDEX['olive-thermal'],
     tileSize: 8,
     spread: 58,
   },

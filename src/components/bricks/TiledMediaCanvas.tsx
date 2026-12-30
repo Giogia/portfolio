@@ -82,6 +82,8 @@ export function TiledMediaCanvas({
   dissolveOriginRef.current = dissolveOrigin;
   const dissolveParamsRef = useRef(DEFAULT_DISSOLVE_PARAMS);
   const onDissolveCompleteRef = useRef(onDissolveComplete);
+  const onScanCompleteRef = useRef(onScanComplete);
+  onScanCompleteRef.current = onScanComplete;
 
   useEffect(() => {
     dissolveDurationRef.current = dissolveDuration;
@@ -135,6 +137,11 @@ export function TiledMediaCanvas({
     let cachedSubjectMask: Float32Array | null = null;
     let cachedCols = 0;
     let cachedRows = 0;
+    let lastVideoTime = -1;
+    let lastDrawnPaletteIdx = -1;
+    let lastPtrActive = false;
+    let lastCols = 0;
+    let lastRows = 0;
     let videoEl: HTMLVideoElement | null = null;
     let resolvedStamps: (HTMLCanvasElement | null)[] = palette.bands.map(() => null);
     let bandSprites: (HTMLCanvasElement | null)[] | null = null;
@@ -291,6 +298,30 @@ export function TiledMediaCanvas({
         canvas.height = bufH;
         cachedLum = null;
         cachedSubjectMask = null;
+        lastVideoTime = -1;
+      }
+
+      const prevPaletteForSkip = currentPaletteIdx;
+      syncPalette();
+      if (currentPaletteIdx !== prevPaletteForSkip) {
+        lastVideoTime = -1;
+      }
+
+      if (
+        videoEl &&
+        videoEl.readyState >= 2 &&
+        !rowScan &&
+        !isDissolving &&
+        !prevBandRgbs &&
+        !ptr.active &&
+        !lastPtrActive &&
+        currentPaletteIdx === lastDrawnPaletteIdx &&
+        cols === lastCols &&
+        rows === lastRows &&
+        videoEl.currentTime === lastVideoTime
+      ) {
+        scheduleNext();
+        return;
       }
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -301,11 +332,16 @@ export function TiledMediaCanvas({
       let subjectMask: Float32Array | null = null;
 
       if (videoEl && videoEl.readyState >= 2 && sampleCtx) {
-        sampleCanvas.width = cols;
-        sampleCanvas.height = rows;
+        if (sampleCanvas.width !== cols) sampleCanvas.width = cols;
+        if (sampleCanvas.height !== rows) sampleCanvas.height = rows;
         try {
           drawCoverToCanvas(sampleCtx, videoEl, videoEl.videoWidth, videoEl.videoHeight, cols, rows);
           pixels = sampleCtx.getImageData(0, 0, cols, rows).data;
+          lastVideoTime = videoEl.currentTime;
+          lastDrawnPaletteIdx = currentPaletteIdx;
+          lastPtrActive = ptr.active;
+          lastCols = cols;
+          lastRows = rows;
         } catch {
           pixels = null;
         }
@@ -405,6 +441,10 @@ export function TiledMediaCanvas({
       }
 
       const dp = dissolveParamsRef.current;
+      const spreadGamma =
+        procedural !== 'component-blocks' && spread !== 50
+          ? Math.pow(2, (50 - spread) / 40)
+          : 1;
       const maxHoleDist =
         Math.hypot(
           Math.max(dp.originX, 1 - dp.originX) * aspect,
@@ -481,8 +521,8 @@ export function TiledMediaCanvas({
 
           const clamped = Math.min(0.999, Math.max(0, lum));
           const mapped =
-            procedural !== 'component-blocks' && spread !== 50
-              ? Math.min(0.999, Math.max(0, Math.pow(clamped, Math.pow(2, (50 - spread) / 40))))
+            spreadGamma !== 1
+              ? Math.min(0.999, Math.max(0, Math.pow(clamped, spreadGamma)))
               : clamped;
           const bandIdx = Math.min(bandCount - 1, Math.floor(mapped * bandCount));
           const x = offsetX + c * cell;
@@ -564,7 +604,7 @@ export function TiledMediaCanvas({
         return;
       }
       if (rowScan && scanT > totalDur) {
-        if (!cancelled) onScanComplete?.();
+        if (!cancelled) onScanCompleteRef.current?.();
         return;
       }
       scheduleNext();
@@ -655,7 +695,7 @@ export function TiledMediaCanvas({
         videoEl.src = '';
       }
     };
-  }, [imageSrc, videoSrc, orbitScan3d, iconsKey, procedural, paletteTransitionMs, spread, waveAmp, tileSize, playing, rowScan, onScanComplete, calmBackground]);
+  }, [imageSrc, videoSrc, orbitScan3d, iconsKey, procedural, paletteTransitionMs, spread, waveAmp, tileSize, playing, rowScan, calmBackground]);
 
   return (
     <div

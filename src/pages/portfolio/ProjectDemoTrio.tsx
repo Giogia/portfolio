@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import fankeeWordmark from '../../../assets/logos/FankeeWordmark.svg';
 import hugelLogo from '../../../assets/logos/Hugel.webp';
 import guettaLogo from '../../../assets/logos/DavidGuetta.svg';
+import { PALETTE_INDEX } from '../../components/bricks';
 import type { ProjectEntry, ProjectMedia } from '../../data/schema';
 import { ProjectDemoStage, type DemoVisualPreset } from './ProjectDemoStage';
 
@@ -16,21 +17,21 @@ const TRIO_PRESETS: readonly (DemoVisualPreset & {
   {
     videoSrc: `${import.meta.env.BASE_URL}assets/videos/fankee-preview.mp4`,
     spread: 55,
-    paletteIndex: 2,
+    paletteIndex: PALETTE_INDEX['olive-thermal'],
     tileSize: 8,
     stageLogo: { src: fankeeWordmark, alt: 'Fankee' },
   },
   {
     videoSrc: `${import.meta.env.BASE_URL}assets/videos/hugel-preview.mp4`,
     spread: 55,
-    paletteIndex: 6,
+    paletteIndex: PALETTE_INDEX['earth-volt'],
     tileSize: 8,
     stageLogo: { src: hugelLogo, alt: 'HUGEL' },
   },
   {
     videoSrc: `${import.meta.env.BASE_URL}assets/videos/guetta-preview.mp4`,
     spread: 55,
-    paletteIndex: 5,
+    paletteIndex: PALETTE_INDEX['aws-deployed'],
     tileSize: 8,
     stageLogo: { src: guettaLogo, alt: 'David Guetta' },
   },

@@ -67,8 +67,8 @@ export function sampleImageLuminance(
   rows: number,
   calmBackground: boolean
 ): { lum: Float32Array; subjectMask: Float32Array | null } | null {
-  sampleCanvas.width = cols;
-  sampleCanvas.height = rows;
+  if (sampleCanvas.width !== cols) sampleCanvas.width = cols;
+  if (sampleCanvas.height !== rows) sampleCanvas.height = rows;
   try {
     drawCoverToCanvas(sampleCtx, img, img.naturalWidth, img.naturalHeight, cols, rows);
     const data = sampleCtx.getImageData(0, 0, cols, rows).data;

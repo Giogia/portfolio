@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { TiledMediaCanvas } from '../components/bricks';
+import { PALETTE_INDEX, TiledMediaCanvas } from '../components/bricks';
 import { preloadPortfolioData, usePortfolioData } from '../data/usePortfolioData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { PortfolioHero } from './portfolio/PortfolioHero';
@@ -190,7 +190,7 @@ export function PortfolioPage({
           <div className="ds-footer__banner reveal reveal-d1">
             <TiledMediaCanvas
               procedural="warped-wave"
-              paletteIndex={6}
+              paletteIndex={PALETTE_INDEX['earth-volt']}
               tileSize={8}
               aspectRatio="24 / 5"
               alt="Animated Tech Brick wave banner"
