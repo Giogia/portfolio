@@ -503,13 +503,19 @@
     grid-template-columns: 1fr;
     grid-template-areas:
       'summary'
-      'actions'
-      'stat';
+      'stat'
+      'actions';
     gap: 20px;
   }
   .pf-project__stat {
     text-align: left;
-    margin-top: 4px;
+    margin-top: 0;
+  }
+  .pf-project__stat .koto-stat {
+    font-size: clamp(1.15rem, 4.8vw, 1.35rem);
+  }
+  .pf-project__stat .koto-stat-caption {
+    font-size: 10.5px;
   }
 }
 
