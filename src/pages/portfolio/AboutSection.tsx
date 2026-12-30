@@ -58,7 +58,7 @@ export function AboutSection({ profile }: AboutSectionProps) {
               paletteIndex={0}
               tileSize={4}
               aspectRatio="1 / 1"
-              hoverReveal
+              calmBackground
               alt=""
             />
           </span>

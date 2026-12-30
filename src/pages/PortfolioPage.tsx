@@ -189,9 +189,9 @@ export function PortfolioPage({
           </div>
           <div className="ds-footer__banner reveal reveal-d1">
             <TiledMediaCanvas
-              procedural="diagonal-wave"
-              paletteIndex={0}
-              tileSize={22}
+              procedural="warped-wave"
+              paletteIndex={6}
+              tileSize={8}
               aspectRatio="24 / 5"
               alt="Animated Tech Brick wave banner"
             />

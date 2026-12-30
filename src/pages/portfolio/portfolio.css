@@ -240,6 +240,9 @@
   .pf-stage {
     transition: none !important;
   }
+  .pf-stage__overlay {
+    transition: none !important;
+  }
   .pf-about-photo__tiles {
     transition: none !important;
   }
@@ -349,9 +352,12 @@
   position: absolute;
   inset: 0;
   z-index: 2;
+  opacity: 1;
+  transition: opacity 460ms var(--ease);
 }
 
 .pf-stage__overlay--dissolving {
+  opacity: 0;
   pointer-events: none;
 }
 
@@ -362,6 +368,24 @@
   display: grid;
   place-items: center;
   pointer-events: none;
+}
+
+.pf-stage__top-logo {
+  position: absolute;
+  top: calc(25% - 10px);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.pf-stage__logo-img {
+  display: block;
+  height: 36px;
+  width: auto;
+  max-width: 196px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55));
 }
 
 .pf-stage__launch {
@@ -953,12 +977,19 @@
   position: absolute;
   inset: 0;
   z-index: 2;
-  transition: opacity 380ms var(--ease);
+  pointer-events: none;
+  transition: opacity 460ms var(--ease);
 }
 
 .pf-about-photo.is-revealed .pf-about-photo__tiles {
   opacity: 0;
-  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pf-about-photo:hover .pf-about-photo__tiles,
+  .pf-about-photo:focus-visible .pf-about-photo__tiles {
+    opacity: 0;
+  }
 }
 
 .pf-edu-grid {

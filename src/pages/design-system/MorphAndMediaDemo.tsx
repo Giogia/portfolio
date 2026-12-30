@@ -1,12 +1,53 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import portraitUrl from '../../../assets/portrait.jpg';
+import neuralScanImg from '../../../assets/previews/neural-scan.webp';
 import {
   TILED_PALETTES,
   TiledMediaCanvas,
   type TiledProceduralScene,
 } from '../../components/bricks';
 
-type MediaMode = TiledProceduralScene | 'portrait' | 'custom';
+type MediaMode =
+  | 'diagonal-wave'
+  | 'warped-wave'
+  | 'component-blocks'
+  | 'house-3d'
+  | 'neural-video'
+  | 'neural-scan'
+  | 'fankee-video'
+  | 'hugel-video'
+  | 'guetta-video'
+  | 'rag-chat'
+  | 'video-timeline'
+  | 'torus-gear'
+  | 'tower-scroll'
+  | 'portrait'
+  | 'custom';
+
+const BASE = import.meta.env.BASE_URL;
+
+const MODE_PRESETS: readonly {
+  mode: Exclude<MediaMode, 'custom'>;
+  label: string;
+  paletteIndex: number;
+  tileSize: number;
+  spread: number;
+}[] = [
+  { mode: 'diagonal-wave', label: 'Brick Wave', paletteIndex: 5, tileSize: 8, spread: 50 },
+  { mode: 'warped-wave', label: 'Footer Wave', paletteIndex: 6, tileSize: 8, spread: 50 },
+  { mode: 'component-blocks', label: 'Mia Hexagons', paletteIndex: 0, tileSize: 8, spread: 50 },
+  { mode: 'house-3d', label: 'Room Planner', paletteIndex: 0, tileSize: 8, spread: 50 },
+  { mode: 'neural-video', label: 'Neural 3D', paletteIndex: 2, tileSize: 8, spread: 58 },
+  { mode: 'neural-scan', label: 'Neural Bust', paletteIndex: 2, tileSize: 8, spread: 58 },
+  { mode: 'fankee-video', label: 'Fankee App', paletteIndex: 3, tileSize: 8, spread: 55 },
+  { mode: 'hugel-video', label: 'HUGEL', paletteIndex: 6, tileSize: 8, spread: 55 },
+  { mode: 'guetta-video', label: 'David Guetta', paletteIndex: 0, tileSize: 8, spread: 55 },
+  { mode: 'rag-chat', label: 'RAG Wave', paletteIndex: 4, tileSize: 8, spread: 50 },
+  { mode: 'video-timeline', label: 'Video Folder', paletteIndex: 1, tileSize: 8, spread: 50 },
+  { mode: 'torus-gear', label: '3D Gear', paletteIndex: 1, tileSize: 8, spread: 50 },
+  { mode: 'tower-scroll', label: 'Tower', paletteIndex: 3, tileSize: 8, spread: 50 },
+  { mode: 'portrait', label: 'Portrait Photo', paletteIndex: 0, tileSize: 15, spread: 50 },
+];
 
 const TILE_SIZES = [
   { label: 'Macro 24px', px: 24 },
@@ -16,14 +57,27 @@ const TILE_SIZES = [
 
 interface MorphAndMediaDemoProps {
   autoPlay: boolean;
+  paletteIdx?: number;
+  onPaletteIdxChange?: (idx: number) => void;
 }
 
-export function MorphAndMediaDemo({ autoPlay }: MorphAndMediaDemoProps) {
+export function MorphAndMediaDemo({
+  autoPlay,
+  paletteIdx,
+  onPaletteIdxChange,
+}: MorphAndMediaDemoProps) {
   const [mode, setMode] = useState<MediaMode>('diagonal-wave');
-  const [paletteIdx, setPaletteIdx] = useState(0);
-  const [tileSize, setTileSize] = useState<number>(24);
+  const [internalPaletteIdx, setInternalPaletteIdx] = useState(5);
+  const [tileSize, setTileSize] = useState<number>(8);
+  const [spread, setSpread] = useState<number>(50);
   const [customMedia, setCustomMedia] = useState<{ url: string; isVideo: boolean } | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const activePaletteIdx = paletteIdx ?? internalPaletteIdx;
+
+  const selectPalette = (idx: number) => {
+    setInternalPaletteIdx(idx);
+    onPaletteIdxChange?.(idx);
+  };
 
   useEffect(
     () => () => {
@@ -44,10 +98,35 @@ export function MorphAndMediaDemo({ autoPlay }: MorphAndMediaDemoProps) {
   };
 
   const imageSrc =
-    mode === 'portrait' ? portraitUrl : mode === 'custom' && !customMedia?.isVideo ? customMedia?.url : undefined;
-  const videoSrc = mode === 'custom' && customMedia?.isVideo ? customMedia.url : undefined;
+    mode === 'portrait'
+      ? portraitUrl
+      : mode === 'neural-scan'
+        ? neuralScanImg
+        : mode === 'custom' && !customMedia?.isVideo
+          ? customMedia?.url
+          : undefined;
+  const videoSrc =
+    mode === 'neural-video'
+      ? `${BASE}assets/videos/neural-preview.mp4`
+      : mode === 'fankee-video'
+        ? `${BASE}assets/videos/fankee-preview.mp4`
+        : mode === 'hugel-video'
+          ? `${BASE}assets/videos/hugel-preview.mp4`
+          : mode === 'guetta-video'
+            ? `${BASE}assets/videos/guetta-preview.mp4`
+            : mode === 'custom' && customMedia?.isVideo
+              ? customMedia.url
+              : undefined;
   const procedural: TiledProceduralScene =
-    mode === 'torus-gear' || mode === 'tower-scroll' ? mode : 'diagonal-wave';
+    mode === 'warped-wave' ||
+    mode === 'component-blocks' ||
+    mode === 'house-3d' ||
+    mode === 'rag-chat' ||
+    mode === 'video-timeline' ||
+    mode === 'torus-gear' ||
+    mode === 'tower-scroll'
+      ? mode
+      : 'diagonal-wave';
 
   return (
     <>
@@ -62,18 +141,23 @@ export function MorphAndMediaDemo({ autoPlay }: MorphAndMediaDemoProps) {
           </span>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
             <div className="seg" role="group" aria-label="Tiled media source" style={{ flexWrap: 'wrap' }}>
-              <button type="button" disabled={Boolean(customMedia)} aria-pressed={mode === 'diagonal-wave'} onClick={() => setMode('diagonal-wave')} data-cursor="chip">
-                Brick Wave
-              </button>
-              <button type="button" disabled={Boolean(customMedia)} aria-pressed={mode === 'torus-gear'} onClick={() => { setMode('torus-gear'); setPaletteIdx(1); setTileSize(8); }} data-cursor="chip">
-                3D Gear
-              </button>
-              <button type="button" disabled={Boolean(customMedia)} aria-pressed={mode === 'tower-scroll'} onClick={() => { setMode('tower-scroll'); setPaletteIdx(0); setTileSize(8); }} data-cursor="chip">
-                Tower
-              </button>
-              <button type="button" disabled={Boolean(customMedia)} aria-pressed={mode === 'portrait'} onClick={() => { setMode('portrait'); setTileSize(15); }} data-cursor="chip">
-                Portrait Photo
-              </button>
+              {MODE_PRESETS.map((item) => (
+                <button
+                  key={item.mode}
+                  type="button"
+                  disabled={Boolean(customMedia)}
+                  aria-pressed={mode === item.mode}
+                  onClick={() => {
+                    setMode(item.mode);
+                    selectPalette(item.paletteIndex);
+                    setTileSize(item.tileSize);
+                    setSpread(item.spread);
+                  }}
+                  data-cursor="chip"
+                >
+                  {item.label}
+                </button>
+              ))}
             </div>
             <button
               type="button"
@@ -92,6 +176,9 @@ export function MorphAndMediaDemo({ autoPlay }: MorphAndMediaDemoProps) {
                   URL.revokeObjectURL(customMedia.url);
                   setCustomMedia(null);
                   setMode('diagonal-wave');
+                  selectPalette(5);
+                  setTileSize(8);
+                  setSpread(50);
                   if (fileInputRef.current) fileInputRef.current.value = '';
                 }}
                 data-cursor="action"
@@ -129,21 +216,47 @@ export function MorphAndMediaDemo({ autoPlay }: MorphAndMediaDemoProps) {
               <button
                 key={pal.id}
                 type="button"
-                aria-pressed={paletteIdx === idx}
-                onClick={() => setPaletteIdx(idx)}
+                aria-pressed={activePaletteIdx === idx}
+                onClick={() => selectPalette(idx)}
                 data-cursor="chip"
               >
                 {pal.label}
               </button>
             ))}
           </div>
+          <label
+            className="mono soft"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 8,
+              padding: '6px 12px',
+              background: 'var(--tonal-1)',
+              borderRadius: 999,
+              fontSize: 11,
+            }}
+          >
+            <span>Spread {spread}</span>
+            <input
+              type="range"
+              min={0}
+              max={100}
+              step={1}
+              value={spread}
+              onChange={(e) => setSpread(Number(e.target.value))}
+              aria-label="Tonal spread"
+              style={{ width: 88, accentColor: 'var(--ink)' }}
+            />
+          </label>
         </div>
 
         <TiledMediaCanvas
           imageSrc={imageSrc}
           videoSrc={videoSrc}
+          orbitScan3d={mode === 'neural-scan'}
           procedural={procedural}
-          paletteIndex={paletteIdx}
+          paletteIndex={activePaletteIdx}
+          spread={spread}
           tileSize={tileSize}
           playing={autoPlay}
           aspectRatio="16 / 9"
