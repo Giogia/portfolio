@@ -1,8 +1,9 @@
 import { isValidElement } from 'react';
 import { BRICK_ICONS, type BrickIconId } from './brickIcons';
-import { KOTO_PALETTE, type BrickTone } from './brickPalettes';
+import { BRICK_TRIAD_LIST, KOTO_PALETTE, type BrickTone } from './brickPalettes';
 import {
   sampleComponentBlocks,
+  sampleFankeeWave,
   sampleHouse3D,
   sampleNeuralRaytrace,
   sampleRagChat,
@@ -11,13 +12,15 @@ import {
 
 export type TiledProceduralScene =
   | 'diagonal-wave'
+  | 'warped-wave'
   | 'torus-gear'
   | 'tower-scroll'
   | 'house-3d'
   | 'neural-raytrace'
   | 'rag-chat'
   | 'video-timeline'
-  | 'component-blocks';
+  | 'component-blocks'
+  | 'fankee-wave';
 
 export interface TiledBandPalette {
   id: string;
@@ -41,62 +44,34 @@ function band(tone: BrickTone, icon: BrickIconId, glyph: string) {
   return { tone, bg, fg, icon, glyph };
 }
 
-/**
- * Curated Koto AWS multi-band palettes extracted directly from the reference videos:
- * each luminance/phase band maps to BOTH a tile fill AND a specific monocolor icon/glyph.
- */
-export const TILED_PALETTES: readonly TiledBandPalette[] = [
-  {
-    id: 'koto-cascade',
-    label: 'Cascade (Video 3)',
-    bands: [
-      band('obsidian', 'node', '·'),
-      band('petrol-teal', 'vite', '×'),
-      band('cyan-pulse', 'react', '✚'),
-      band('electric-violet', 'ai', '✦'),
-      band('aws-tangerine', 'webgl', '❖'),
-      band('warm-tan', 'figma', '▪'),
-    ],
-  },
-  {
-    id: 'koto-pink-gear',
-    label: 'Blossom & Cobalt',
-    bands: [
-      band('obsidian', 'threejs', '·'),
-      band('crimson-core', 'swift', '▲'),
-      band('cobalt-ink', 'typescript', '×'),
-      band('aws-tangerine', 'webgl', '●'),
-      band('electric-violet', 'python', '✚'),
-      band('bubble-pink', 'figma', '▪'),
-    ],
-  },
-  {
-    id: 'mia-spectrum',
-    label: 'Mia Spectrum',
-    bands: [
-      { tone: 'electric-violet', bg: '#5F36DC', fg: '#F7F5FF', icon: 'typescript', glyph: '×' },
-      { tone: 'crimson-core', bg: '#EF4042', fg: '#0D1117', icon: 'react', glyph: '✚' },
-      { tone: 'cobalt-ink', bg: '#178FFF', fg: '#0A121C', icon: 'node', glyph: '·' },
-      { tone: 'moss-olive', bg: '#2DB57E', fg: '#0B1712', icon: 'css', glyph: '❖' },
-      { tone: 'aws-tangerine', bg: '#FF9A33', fg: '#140D05', icon: 'vite', glyph: '✦' },
-      { tone: 'electric-violet', bg: '#EFEBFB', fg: '#24194A', icon: 'figma', glyph: '·' },
-      { tone: 'cyan-pulse', bg: '#E7F3FE', fg: '#102A43', icon: 'css', glyph: '·' },
-      { tone: 'warm-tan', bg: '#F8F9FB', fg: '#2A3036', icon: 'javascript', glyph: '·' },
-    ],
-  },
-  {
-    id: 'koto-indigo-amber',
-    label: 'Indigo & Amber',
-    bands: [
-      band('obsidian', 'node', '·'),
-      band('plum-maroon', 'ai', '✦'),
-      band('cobalt-ink', 'typescript', '×'),
-      band('petrol-teal', 'webgl', '❖'),
-      band('bubble-pink', 'figma', '▪'),
-      band('sun-amber', 'python', '●'),
-    ],
-  },
+const DEFAULT_BAND_ICONS: readonly BrickIconId[] = [
+  'node',
+  'typescript',
+  'react',
+  'ai',
+  'webgl',
+  'figma',
+  'vite',
 ];
+
+const DEFAULT_BAND_GLYPHS = ['·', '×', '✚', '❖', '✦', '▪', '●'] as const;
+
+/**
+ * Single unified palette registry: derived directly from BRICK_TRIAD_LIST
+ * so all 7 Master-Palette combinations work identically across TechBrick,
+ * KineticBrickStage, BrickWord, and TiledMediaCanvas (zero duplicate hex lists).
+ */
+export const TILED_PALETTES: readonly TiledBandPalette[] = BRICK_TRIAD_LIST.map((pal) => ({
+  id: pal.id,
+  label: pal.label,
+  bands: pal.tones.map((tone, i) =>
+    band(
+      tone,
+      DEFAULT_BAND_ICONS[i % DEFAULT_BAND_ICONS.length],
+      DEFAULT_BAND_GLYPHS[i % DEFAULT_BAND_GLYPHS.length]
+    )
+  ),
+}));
 
 /**
  * Evaluates normalized [0..1] scalar field for built-in procedural Koto scenes.
@@ -112,6 +87,17 @@ export function sampleProceduralField(
     // Sweeping stepped diagonal brick fronts (matches Video 3 diagonal brick wave)
     const warp = Math.sin(nx * 5.2 - t * 1.4) * 0.08 + Math.cos(ny * 4.4 + t * 1.1) * 0.06;
     const diag = nx * 0.68 + ny * 0.52 + warp - t * 0.22;
+    return ((diag % 1) + 1) % 1;
+  }
+
+  if (scene === 'warped-wave') {
+    const qx = nx * 4.8 + Math.sin(ny * 5.4 - t * 0.45) * 0.72 + Math.cos(nx * 3.1 + t * 0.32) * 0.45;
+    const qy = ny * 4.2 + Math.cos(nx * 6.2 + t * 0.4) * 0.68 - Math.sin(ny * 3.6 - t * 0.3) * 0.42;
+    const warp =
+      Math.sin(qx * 1.65 - t * 0.55) * 0.16 +
+      Math.cos(qy * 1.85 + qx * 0.55 + t * 0.45) * 0.14 +
+      Math.sin(nx * 9.5 - ny * 6.8 + t * 0.75) * 0.065;
+    const diag = nx * 0.62 + ny * 0.48 + warp - t * 0.085;
     return ((diag % 1) + 1) % 1;
   }
 
@@ -143,17 +129,21 @@ export function sampleProceduralField(
   }
 
   if (scene === 'video-timeline') {
-    return sampleVideoTimeline(nx, ny, t);
+    return sampleVideoTimeline(nx, ny, t, aspect);
   }
 
   if (scene === 'component-blocks') {
     return sampleComponentBlocks(nx, ny, t, aspect);
   }
 
+  if (scene === 'fankee-wave') {
+    return sampleFankeeWave(nx, ny, t, aspect);
+  }
+
   // 'tower-scroll': Hyperboloid cooling-tower silhouette with upward scrolling color bands
   const dx = (nx - 0.5) * 2;
   const profile = 0.24 + 0.62 * Math.pow(ny, 1.45);
-  if (Math.abs(dx) > profile) return 0.58; // crisp cerulean sky band
+  if (Math.abs(dx) > profile) return 0.42; // crisp blueish sky band
   const u = dx / profile;
   const cylinderShade = Math.sqrt(Math.max(0, 1 - u * u));
   const bandScroll = ny * 3.2 - t * 0.45 + cylinderShade * 0.45 + Math.sin(u * 2.4) * 0.15;
@@ -161,6 +151,8 @@ export function sampleProceduralField(
 }
 
 const STAMP_CACHE = new Map<string, HTMLImageElement>();
+const RASTER_STAMP_CACHE = new Map<string, HTMLCanvasElement>();
+const TILE_SPRITE_CACHE = new Map<string, HTMLCanvasElement>();
 
 const SVG_ATTR_MAP: Record<string, string> = {
   strokeWidth: 'stroke-width',
@@ -201,11 +193,29 @@ function serializeSvgNode(node: unknown, fg: string, isRoot = false): string {
   return inner ? `<${node.type}${attrStr}>${inner}</${node.type}>` : `<${node.type}${attrStr}/>`;
 }
 
-export function getBrickStamp(icon: BrickIconId, fg: string): HTMLImageElement | null {
-  if (typeof Image === 'undefined' || !BRICK_ICONS[icon]) return null;
+export function getBrickStamp(icon: BrickIconId, fg: string): HTMLCanvasElement | null {
+  if (typeof Image === 'undefined' || typeof document === 'undefined' || !BRICK_ICONS[icon]) {
+    return null;
+  }
   const key = `${icon}:${fg}`;
+  const raster = RASTER_STAMP_CACHE.get(key);
+  if (raster) return raster;
+
   const cached = STAMP_CACHE.get(key);
-  if (cached) return cached.complete ? cached : null;
+  if (cached) {
+    if (cached.complete && cached.naturalWidth > 0) {
+      const off = document.createElement('canvas');
+      off.width = 32;
+      off.height = 32;
+      const octx = off.getContext('2d');
+      if (octx) {
+        octx.drawImage(cached, 0, 0, 32, 32);
+        RASTER_STAMP_CACHE.set(key, off);
+        return off;
+      }
+    }
+    return null;
+  }
 
   const svg = serializeSvgNode(BRICK_ICONS[icon].render(), fg, true);
   if (!svg) return null;
@@ -213,4 +223,33 @@ export function getBrickStamp(icon: BrickIconId, fg: string): HTMLImageElement |
   img.src = `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
   STAMP_CACHE.set(key, img);
   return null;
+}
+
+export function getBrickTileSprite(
+  icon: BrickIconId,
+  bg: string,
+  fg: string,
+  spritePx: number,
+  iconScale: number,
+  iconAlpha: number
+): HTMLCanvasElement | null {
+  const key = `${icon}:${bg}:${fg}:${spritePx}:${iconScale}:${iconAlpha}`;
+  const cached = TILE_SPRITE_CACHE.get(key);
+  if (cached) return cached;
+
+  const stamp = getBrickStamp(icon, fg);
+  if (!stamp) return null;
+
+  const off = document.createElement('canvas');
+  off.width = spritePx;
+  off.height = spritePx;
+  const octx = off.getContext('2d');
+  if (!octx) return null;
+  octx.fillStyle = bg;
+  octx.fillRect(0, 0, spritePx, spritePx);
+  const s = spritePx * iconScale;
+  if (iconAlpha !== 1) octx.globalAlpha = iconAlpha;
+  octx.drawImage(stamp, (spritePx - s) * 0.5, (spritePx - s) * 0.5, s, s);
+  TILE_SPRITE_CACHE.set(key, off);
+  return off;
 }
