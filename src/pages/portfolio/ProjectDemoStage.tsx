@@ -24,6 +24,7 @@ interface ProjectDemoStageProps {
   carouselSwipeEdges?: boolean;
   revealTrigger?: number;
   closeTrigger?: number;
+  onOpenChange?: (isOpen: boolean) => void;
   onClose?: () => void;
   className?: string;
 }
@@ -51,12 +52,17 @@ export function ProjectDemoStage({
   carouselSwipeEdges = false,
   revealTrigger = 0,
   closeTrigger = 0,
+  onOpenChange,
   onClose,
   className = '',
 }: ProjectDemoStageProps) {
   const [stage, setStage] = useState<StageState>('idle');
   const stageStateRef = useRef<StageState>('idle');
   stageStateRef.current = stage;
+  const isOpen = stage !== 'idle';
+  const prevIsOpenRef = useRef(isOpen);
+  const onOpenChangeRef = useRef(onOpenChange);
+  onOpenChangeRef.current = onOpenChange;
   const prevRevealTriggerRef = useRef(revealTrigger);
   const prevCloseTriggerRef = useRef(closeTrigger);
   // Tile-by-tile dissolve temporarily commented out in favor of a simple opacity fade-out.
@@ -201,6 +207,12 @@ export function ProjectDemoStage({
   }, [clearHoverTimer]);
 
   useEffect(() => clearAllTimers, [clearAllTimers]);
+
+  useEffect(() => {
+    if (isOpen === prevIsOpenRef.current) return;
+    prevIsOpenRef.current = isOpen;
+    onOpenChangeRef.current?.(isOpen);
+  }, [isOpen]);
 
   useEffect(() => {
     if (revealTrigger === prevRevealTriggerRef.current) return;

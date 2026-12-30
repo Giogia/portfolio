@@ -54,6 +54,12 @@ export function ProjectDemoTrio({
   const [activeIdx, setActiveIdx] = useState(initialIdx);
   const [revealTriggers, setRevealTriggers] = useState<Record<number, number>>({});
   const [closeAllCount, setCloseAllCount] = useState(0);
+  const openIndicesRef = useRef<Set<number>>(new Set());
+
+  const handleStageOpenChange = useCallback((idx: number, isOpen: boolean) => {
+    if (isOpen) openIndicesRef.current.add(idx);
+    else openIndicesRef.current.delete(idx);
+  }, []);
 
   const handleStageClose = useCallback(() => {
     if (typeof window !== 'undefined' && window.matchMedia('(max-width: 720px)').matches) {
@@ -97,10 +103,12 @@ export function ProjectDemoTrio({
         behavior: reduced ? 'auto' : 'smooth',
       });
       setActiveIdx(clamped);
-      setRevealTriggers((prev) => ({
-        ...prev,
-        [clamped]: (prev[clamped] ?? 0) + 1,
-      }));
+      if (openIndicesRef.current.size > 0 && !openIndicesRef.current.has(clamped)) {
+        setRevealTriggers((prev) => ({
+          ...prev,
+          [clamped]: (prev[clamped] ?? 0) + 1,
+        }));
+      }
     },
     [items.length]
   );
@@ -143,6 +151,7 @@ export function ProjectDemoTrio({
               carouselSwipeEdges
               revealTrigger={revealTriggers[i] ?? 0}
               closeTrigger={closeAllCount}
+              onOpenChange={(isOpen) => handleStageOpenChange(i, isOpen)}
               onClose={handleStageClose}
             />
           </div>
