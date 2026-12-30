@@ -73,7 +73,7 @@ export function InteractionSection() {
           <span>Monochrome portfolio shells</span>
         </div>
         <h2 className="ds-display reveal" data-cursor="difference">
-          <BrickWord text="What the site needs." mode="typewriter" hoverMode="wave" triad="signal-systems" />
+          <BrickWord text="What the site needs." mode="typewriter" hoverMode="wave" triad="aws-deployed" />
         </h2>
         <p className="ds-prose reveal reveal-d1" data-cursor="lens">
           Fixed UI chrome stays monochrome; live tiles ride alongside it as animated stack

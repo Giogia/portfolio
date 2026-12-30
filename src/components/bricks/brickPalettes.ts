@@ -17,11 +17,13 @@ export type BrickTone =
   | 'forest-moss';
 
 export type BrickTriadId =
+  | 'cascade'
+  | 'ultraviolet'
+  | 'olive-thermal'
+  | 'indigo-gold'
+  | 'studio-stone'
   | 'aws-deployed'
-  | 'earth-volt'
-  | 'editorial-swiss'
-  | 'terminal-shader'
-  | 'signal-systems';
+  | 'earth-volt';
 
 export interface BrickToneMeta {
   id: BrickTone;
@@ -39,29 +41,59 @@ export interface BrickTriadMeta {
 }
 
 export const KOTO_PALETTE: BrickToneMeta[] = [
-  { id: 'obsidian', label: 'Midnight Navy', hex: '#0D1B2A', fg: '#F4F1EA', role: 'Deep topographic shadow' },
-  { id: 'deep-espresso', label: 'Deep Espresso', hex: '#211B14', fg: '#F4F1EA', role: 'Warm earth dark' },
-  { id: 'plum-maroon', label: 'Plum Maroon', hex: '#5E1332', fg: '#F4F1EA', role: 'Infrared shadow' },
-  { id: 'moss-olive', label: 'Moss Olive', hex: '#4A5422', fg: '#F4F1EA', role: 'Koto khaki-olive ground' },
-  { id: 'forest-moss', label: 'Forest Moss', hex: '#3B6E28', fg: '#F4F1EA', role: 'Botanical midtone' },
-  { id: 'petrol-teal', label: 'Petrol Teal', hex: '#227487', fg: '#F4F1EA', role: 'Industrial slate-teal' },
-  { id: 'cobalt-ink', label: 'Cobalt Blue', hex: '#1B4FD8', fg: '#F4F1EA', role: 'Core blue contour' },
-  { id: 'cyan-pulse', label: 'Cerulean', hex: '#2D7FF9', fg: '#0A0A0A', role: 'Bright sky band' },
-  { id: 'electric-violet', label: 'Royal Violet', hex: '#8855FF', fg: '#0A0A0A', role: 'Heatmap violet' },
-  { id: 'bubble-pink', label: 'Blossom Magenta', hex: '#EE68B5', fg: '#0A0A0A', role: 'Warm magenta highlight' },
-  { id: 'crimson-core', label: 'Rust Copper', hex: '#A83814', fg: '#F4F1EA', role: 'Terracotta midtone' },
-  { id: 'aws-tangerine', label: 'Burnt Tangerine', hex: '#EC5A13', fg: '#0A0A0A', role: 'AWS thermal orange' },
-  { id: 'sun-amber', label: 'Mustard Ochre', hex: '#D9A514', fg: '#0A0A0A', role: 'Ochre contour gold' },
-  { id: 'warm-tan', label: 'Khaki Stone', hex: '#A8996E', fg: '#0A0A0A', role: 'Muted stone ground' },
-  { id: 'volt-lime', label: 'Meadow Acid', hex: '#6FD649', fg: '#0A0A0A', role: 'High-energy green pop' },
-  { id: 'chalk', label: 'Warm Chalk', hex: '#F4F1EA', fg: '#0A0A0A', role: 'Editorial paper bridge' },
+  { id: 'obsidian', label: 'Midnight Navy', hex: '#013357', fg: '#F5F3EF', role: 'Deep thermal shadow' },
+  { id: 'deep-espresso', label: 'Deep Espresso', hex: '#211B14', fg: '#F5F3EF', role: 'Warm dark ground' },
+  { id: 'plum-maroon', label: 'Deep Violet', hex: '#580E98', fg: '#F5F3EF', role: 'Ultraviolet shadow' },
+  { id: 'moss-olive', label: 'Deep Olive', hex: '#3B4400', fg: '#F5F3EF', role: 'Dark olive field' },
+  { id: 'forest-moss', label: 'Forest Moss', hex: '#3A601F', fg: '#F5F3EF', role: 'Botanical midtone' },
+  { id: 'petrol-teal', label: 'Petrol Teal', hex: '#227487', fg: '#F5F3EF', role: 'Industrial slate-teal' },
+  { id: 'cobalt-ink', label: 'Electric Blue', hex: '#0578FF', fg: '#0A0A0A', role: 'Core blue field' },
+  { id: 'cyan-pulse', label: 'Periwinkle Sky', hex: '#5F95F0', fg: '#0A0A0A', role: 'Pastel sky band' },
+  { id: 'electric-violet', label: 'Pastel Orchid', hex: '#D27DE3', fg: '#0A0A0A', role: 'Pastel thermal orchid' },
+  { id: 'bubble-pink', label: 'Pastel Blossom', hex: '#FE7AAA', fg: '#0A0A0A', role: 'Pastel pink highlight' },
+  { id: 'crimson-core', label: 'Deep Rust', hex: '#A6360D', fg: '#F5F3EF', role: 'Burnt copper midtone' },
+  { id: 'aws-tangerine', label: 'Vivid Orange', hex: '#FF6200', fg: '#0A0A0A', role: 'High-energy orange pop' },
+  { id: 'sun-amber', label: 'Vivid Gold', hex: '#F3C300', fg: '#0A0A0A', role: 'Thermal yellow highlight' },
+  { id: 'warm-tan', label: 'Warm Stone', hex: '#7E7A72', fg: '#0A0A0A', role: 'Neutral studio ground' },
+  { id: 'volt-lime', label: 'Neon Lime', hex: '#6EE750', fg: '#0A0A0A', role: 'High-energy lime pop' },
+  { id: 'chalk', label: 'Warm Chalk', hex: '#F5F3EF', fg: '#0A0A0A', role: 'Editorial paper bridge' },
 ];
 
 export const BRICK_TRIADS: Record<BrickTriadId, BrickTriadMeta> = {
+  cascade: {
+    id: 'cascade',
+    label: 'Cascade',
+    description: '6-color cool-to-warm spectrum — midnight navy, petrol teal, periwinkle sky, pastel orchid, vivid orange & warm stone.',
+    tones: ['obsidian', 'petrol-teal', 'cyan-pulse', 'electric-violet', 'aws-tangerine', 'warm-tan'],
+  },
+  ultraviolet: {
+    id: 'ultraviolet',
+    label: 'Ultraviolet',
+    description: '6-color deep-violet spectrum — deep violet, electric blue, forest moss, vivid orange, pastel blossom & neon lime.',
+    tones: ['plum-maroon', 'cobalt-ink', 'forest-moss', 'aws-tangerine', 'bubble-pink', 'volt-lime'],
+  },
+  'olive-thermal': {
+    id: 'olive-thermal',
+    label: 'Olive Thermal',
+    description: '6-color heat-scan spectrum — deep olive, deep violet, periwinkle sky, pastel blossom, vivid orange & neon lime.',
+    tones: ['moss-olive', 'plum-maroon', 'cyan-pulse', 'bubble-pink', 'aws-tangerine', 'volt-lime'],
+  },
+  'indigo-gold': {
+    id: 'indigo-gold',
+    label: 'Indigo & Gold',
+    description: '6-color evening spectrum — midnight navy, deep violet, electric blue, forest moss, pastel blossom & vivid gold.',
+    tones: ['obsidian', 'plum-maroon', 'cobalt-ink', 'forest-moss', 'bubble-pink', 'sun-amber'],
+  },
+  'studio-stone': {
+    id: 'studio-stone',
+    label: 'Studio Stone',
+    description: '6-color neutral-anchored spectrum — warm stone, deep espresso, deep rust, pastel orchid, neon lime & vivid orange.',
+    tones: ['warm-tan', 'deep-espresso', 'crimson-core', 'electric-violet', 'volt-lime', 'aws-tangerine'],
+  },
   'aws-deployed': {
     id: 'aws-deployed',
     label: 'Thermal Indigo',
-    description: '7-color Koto heatmap — midnight navy, cobalt, violet, magenta, burnt orange, ochre & meadow.',
+    description: '7-color full heatmap — midnight navy, electric blue, pastel orchid, pastel blossom, vivid orange, vivid gold & neon lime.',
     tones: [
       'obsidian',
       'cobalt-ink',
@@ -75,7 +107,7 @@ export const BRICK_TRIADS: Record<BrickTriadId, BrickTriadMeta> = {
   'earth-volt': {
     id: 'earth-volt',
     label: 'Khaki & Prism',
-    description: '6-color stone & olive ground cut with burnt orange, magenta & royal violet.',
+    description: '6-color warm ground — deep espresso, deep olive, warm stone, vivid orange, pastel blossom & pastel orchid.',
     tones: [
       'deep-espresso',
       'moss-olive',
@@ -83,45 +115,6 @@ export const BRICK_TRIADS: Record<BrickTriadId, BrickTriadMeta> = {
       'aws-tangerine',
       'bubble-pink',
       'electric-violet',
-    ],
-  },
-  'editorial-swiss': {
-    id: 'editorial-swiss',
-    label: 'Ochre & Terracotta',
-    description: '6-color warm industrial palette — espresso, rust copper, burnt orange, moss, mustard & stone.',
-    tones: [
-      'deep-espresso',
-      'forest-moss',
-      'warm-tan',
-      'crimson-core',
-      'sun-amber',
-      'aws-tangerine',
-    ],
-  },
-  'terminal-shader': {
-    id: 'terminal-shader',
-    label: 'Infrared Sunset',
-    description: '6-color contour spectrum — plum maroon, royal violet, burnt orange, ochre, meadow & cerulean.',
-    tones: [
-      'plum-maroon',
-      'electric-violet',
-      'aws-tangerine',
-      'sun-amber',
-      'volt-lime',
-      'cyan-pulse',
-    ],
-  },
-  'signal-systems': {
-    id: 'signal-systems',
-    label: 'Teal & Copper',
-    description: '6-color alloy palette — midnight slate, petrol teal, rust copper, olive, meadow & ochre.',
-    tones: [
-      'obsidian',
-      'crimson-core',
-      'petrol-teal',
-      'moss-olive',
-      'volt-lime',
-      'sun-amber',
     ],
   },
 };

@@ -81,60 +81,43 @@
   --brick-mobile-bg: #ffd23f;
   --brick-mobile-fg: #0a0a0a;
 
-  /* Multi-Color Koto AWS Spectrum (matched to Koto AWS gallery heatmaps & earth grounds) */
-  --brick-volt-lime-bg: #6fd649;
+  /* Multi-Color Spectrum (matched to reverse-engineered false-color engine, all >= 4.63:1 WCAG AA+) */
+  --brick-volt-lime-bg: #6ee750;
   --brick-volt-lime-fg: #0a0a0a;
-  --brick-bubble-pink-bg: #ee68b5;
+  --brick-bubble-pink-bg: #fe7aaa;
   --brick-bubble-pink-fg: #0a0a0a;
-  --brick-aws-tangerine-bg: #ec5a13;
+  --brick-aws-tangerine-bg: #ff6200;
   --brick-aws-tangerine-fg: #0a0a0a;
-  --brick-electric-violet-bg: #8855ff;
+  --brick-electric-violet-bg: #d27de3;
   --brick-electric-violet-fg: #0a0a0a;
-  --brick-cyan-pulse-bg: #2d7ff9;
+  --brick-cyan-pulse-bg: #5f95f0;
   --brick-cyan-pulse-fg: #0a0a0a;
-  --brick-sun-amber-bg: #d9a514;
+  --brick-sun-amber-bg: #f3c300;
   --brick-sun-amber-fg: #0a0a0a;
-  --brick-cobalt-ink-bg: #1b4fd8;
-  --brick-cobalt-ink-fg: #f4f1ea;
-  --brick-crimson-core-bg: #a83814;
-  --brick-crimson-core-fg: #f4f1ea;
-  --brick-obsidian-bg: #0d1b2a;
-  --brick-obsidian-fg: #f4f1ea;
-  --brick-chalk-bg: #f4f1ea;
+  --brick-cobalt-ink-bg: #0578ff;
+  --brick-cobalt-ink-fg: #0a0a0a;
+  --brick-crimson-core-bg: #a6360d;
+  --brick-crimson-core-fg: #f5f3ef;
+  --brick-obsidian-bg: #013357;
+  --brick-obsidian-fg: #f5f3ef;
+  --brick-chalk-bg: #f5f3ef;
   --brick-chalk-fg: #0a0a0a;
-  --brick-moss-olive-bg: #4a5422;
-  --brick-moss-olive-fg: #f4f1ea;
-  --brick-warm-tan-bg: #a8996e;
+  --brick-moss-olive-bg: #3b4400;
+  --brick-moss-olive-fg: #f5f3ef;
+  --brick-warm-tan-bg: #7e7a72;
   --brick-warm-tan-fg: #0a0a0a;
-  --brick-plum-maroon-bg: #5e1332;
-  --brick-plum-maroon-fg: #f4f1ea;
+  --brick-plum-maroon-bg: #580e98;
+  --brick-plum-maroon-fg: #f5f3ef;
   --brick-petrol-teal-bg: #227487;
-  --brick-petrol-teal-fg: #f4f1ea;
+  --brick-petrol-teal-fg: #f5f3ef;
   --brick-deep-espresso-bg: #211b14;
-  --brick-deep-espresso-fg: #f4f1ea;
-  --brick-forest-moss-bg: #3b6e28;
-  --brick-forest-moss-fg: #f4f1ea;
+  --brick-deep-espresso-fg: #f5f3ef;
+  --brick-forest-moss-bg: #3a601f;
+  --brick-forest-moss-fg: #f5f3ef;
 
   /* Optional Koto Canvas Accent */
   --canvas-olive: #4e5528;
   --canvas-olive-fg: #f7f5f0;
-
-  /* Named Koto AWS Combination Variables */
-  --triad-aws-1: var(--brick-aws-tangerine-bg);
-  --triad-aws-2: var(--brick-bubble-pink-bg);
-  --triad-aws-3: var(--brick-volt-lime-bg);
-  --triad-earth-1: var(--brick-moss-olive-bg);
-  --triad-earth-2: var(--brick-warm-tan-bg);
-  --triad-earth-3: var(--brick-volt-lime-bg);
-  --triad-swiss-1: var(--brick-cobalt-ink-bg);
-  --triad-swiss-2: var(--brick-cyan-pulse-bg);
-  --triad-swiss-3: var(--brick-bubble-pink-bg);
-  --triad-terminal-1: var(--brick-obsidian-bg);
-  --triad-terminal-2: var(--brick-electric-violet-bg);
-  --triad-terminal-3: var(--brick-cyan-pulse-bg);
-  --triad-signal-1: var(--brick-crimson-core-bg);
-  --triad-signal-2: var(--brick-warm-tan-bg);
-  --triad-signal-3: var(--brick-obsidian-bg);
 
   --brick-size-sm: 32px;
   --brick-size-md: 48px;

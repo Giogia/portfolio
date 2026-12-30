@@ -76,7 +76,7 @@ export function PixelArtFrame({
   motif = 'spectrum',
   src,
   alt,
-  triad = 'terminal-shader',
+  triad = 'aws-deployed',
   pixelSize = 8,
   dither = true,
   aspectRatio = '16 / 10',

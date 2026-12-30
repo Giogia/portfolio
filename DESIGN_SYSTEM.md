@@ -40,32 +40,36 @@ High-luminance tones pair with `#0a0a0a` ink; deep anchor tones pair with `#f4f1
 
 | Token ID | Label | Tile BG | Icon / Ink FG | Role |
 | :--- | :--- | :--- | :--- | :--- |
-| `obsidian` | Midnight Navy | `#0D1B2A` | `#F4F1EA` | Deep topographic shadow |
-| `deep-espresso` | Deep Espresso | `#211B14` | `#F4F1EA` | Warm earth dark |
-| `plum-maroon` | Plum Maroon | `#5E1332` | `#F4F1EA` | Infrared shadow |
-| `moss-olive` | Moss Olive | `#4A5422` | `#F4F1EA` | Koto khaki-olive ground |
-| `forest-moss` | Forest Moss | `#3B6E28` | `#F4F1EA` | Botanical midtone |
-| `petrol-teal` | Petrol Teal | `#227487` | `#F4F1EA` | Industrial slate-teal |
-| `cobalt-ink` | Cobalt Blue | `#1B4FD8` | `#F4F1EA` | Core blue contour |
-| `cyan-pulse` | Cerulean | `#2D7FF9` | `#0A0A0A` | Bright sky band |
-| `electric-violet` | Royal Violet | `#8855FF` | `#0A0A0A` | Heatmap violet |
-| `bubble-pink` | Blossom Magenta | `#EE68B5` | `#0A0A0A` | Warm magenta highlight |
-| `crimson-core` | Rust Copper | `#A83814` | `#F4F1EA` | Terracotta midtone |
-| `aws-tangerine` | Burnt Tangerine | `#EC5A13` | `#0A0A0A` | AWS thermal orange |
-| `sun-amber` | Mustard Ochre | `#D9A514` | `#0A0A0A` | Ochre contour gold |
-| `warm-tan` | Khaki Stone | `#A8996E` | `#0A0A0A` | Muted stone ground |
-| `volt-lime` | Meadow Acid | `#6FD649` | `#0A0A0A` | High-energy green pop |
-| `chalk` | Warm Chalk | `#F4F1EA` | `#0A0A0A` | Editorial paper bridge |
+| `obsidian` | Midnight Navy | `#013357` | `#F5F3EF` | Deep thermal shadow |
+| `deep-espresso` | Deep Espresso | `#211B14` | `#F5F3EF` | Warm dark ground |
+| `plum-maroon` | Deep Violet | `#580E98` | `#F5F3EF` | Ultraviolet shadow |
+| `moss-olive` | Deep Olive | `#3B4400` | `#F5F3EF` | Dark olive field |
+| `forest-moss` | Forest Moss | `#3A601F` | `#F5F3EF` | Botanical midtone |
+| `petrol-teal` | Petrol Teal | `#227487` | `#F5F3EF` | Industrial slate-teal |
+| `cobalt-ink` | Electric Blue | `#0578FF` | `#0A0A0A` | Core blue field |
+| `cyan-pulse` | Periwinkle Sky | `#5F95F0` | `#0A0A0A` | Pastel sky band |
+| `electric-violet` | Pastel Orchid | `#D27DE3` | `#0A0A0A` | Pastel thermal orchid |
+| `bubble-pink` | Pastel Blossom | `#FE7AAA` | `#0A0A0A` | Pastel pink highlight |
+| `crimson-core` | Deep Rust | `#A6360D` | `#F5F3EF` | Burnt copper midtone |
+| `aws-tangerine` | Vivid Orange | `#FF6200` | `#0A0A0A` | High-energy orange pop |
+| `sun-amber` | Vivid Gold | `#F3C300` | `#0A0A0A` | Thermal yellow highlight |
+| `warm-tan` | Warm Stone | `#7E7A72` | `#0A0A0A` | Neutral studio ground |
+| `volt-lime` | Neon Lime | `#6EE750` | `#0A0A0A` | High-energy lime pop |
+| `chalk` | Warm Chalk | `#F5F3EF` | `#0A0A0A` | Editorial paper bridge |
 
-### 5 Named Multi-Color Palettes (`BRICK_TRIADS`)
+### 7 Unified Color Combinations (`BRICK_TRIADS` & `TILED_PALETTES`)
+
+Single registry in `brickPalettes.ts` — every combination works across `TechBrick`, `KineticBrickStage`, `BrickWord`, and `TiledMediaCanvas`:
 
 | Palette ID | UI Label | Color Stops |
 | :--- | :--- | :--- |
+| `cascade` | Cascade | `obsidian`, `petrol-teal`, `cyan-pulse`, `electric-violet`, `aws-tangerine`, `warm-tan` |
+| `ultraviolet` | Ultraviolet | `plum-maroon`, `cobalt-ink`, `forest-moss`, `aws-tangerine`, `bubble-pink`, `volt-lime` |
+| `olive-thermal` | Olive Thermal | `moss-olive`, `plum-maroon`, `cyan-pulse`, `bubble-pink`, `aws-tangerine`, `volt-lime` |
+| `indigo-gold` | Indigo & Gold | `obsidian`, `plum-maroon`, `cobalt-ink`, `forest-moss`, `bubble-pink`, `sun-amber` |
+| `studio-stone` | Studio Stone | `warm-tan`, `deep-espresso`, `crimson-core`, `electric-violet`, `volt-lime`, `aws-tangerine` |
 | `aws-deployed` | Thermal Indigo | `obsidian`, `cobalt-ink`, `electric-violet`, `bubble-pink`, `aws-tangerine`, `sun-amber`, `volt-lime` |
 | `earth-volt` | Khaki & Prism | `deep-espresso`, `moss-olive`, `warm-tan`, `aws-tangerine`, `bubble-pink`, `electric-violet` |
-| `editorial-swiss` | Ochre & Terracotta | `deep-espresso`, `crimson-core`, `aws-tangerine`, `forest-moss`, `sun-amber`, `warm-tan` |
-| `terminal-shader` | Infrared Sunset | `plum-maroon`, `electric-violet`, `aws-tangerine`, `sun-amber`, `volt-lime`, `cyan-pulse` |
-| `signal-systems` | Teal & Copper | `obsidian`, `petrol-teal`, `crimson-core`, `moss-olive`, `volt-lime`, `sun-amber` |
 
 ---
 
@@ -117,7 +121,7 @@ Two intentional faces — **no Inter**:
 - **14 real monocolor SVG icon IDs (`brickIcons.tsx`):** `react`, `typescript`, `javascript`, `vite`, `css`, `figma`, `webgl`, `threejs`, `canvas`, `python`, `pytorch`, `ai`, `swift`, `node`.
 - **`KineticBrickStage`:** Deterministic wave patterns — `staircase`, `conveyor-4x3`, and `harmonic-bar` (dynamic `minHeight = Math.ceil(unitPx * 2.8 * 1.14)` to prevent top whitespace and jitter).
 - **`BrickWord`:** Zero-jitter `typewriter` (leading brick cursor + hidden sizer) and full-word `wave` sweep; supports `hoverMode="wave" | "replay" | "none"` and click-to-replay.
-- **`TiledMediaCanvas` & `PixelArtFrame`:** Quantizes procedural scenes (`diagonal-wave`, `torus-gear`, `tower-scroll`, `component-blocks`), images, or video into stamped square Tech Bricks (`24px` Macro, `15px` Medium) or ASCII glyphs (`8px` Fine) using band palettes (`Cascade`, `Blossom & Cobalt`, `Mia Spectrum`, `Indigo & Amber`). Uses `Math.round` row/column counts so tiles stay `1:1` square at any aspect ratio.
+- **`TiledMediaCanvas` & `PixelArtFrame`:** Quantizes procedural scenes (`diagonal-wave`, `torus-gear`, `tower-scroll`, `component-blocks`), images, or video into stamped square Tech Bricks (`24px` Macro, `15px` Medium) or ASCII glyphs (`8px` Fine) using the same 7 unified palettes derived from `BRICK_TRIAD_LIST`. Uses `Math.round` row/column counts so tiles stay `1:1` square at any aspect ratio.
 
 ---
 

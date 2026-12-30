@@ -27,7 +27,7 @@ export function LiveFramesSection() {
           </span>
         </div>
         <h2 className="ds-display reveal" data-cursor="difference">
-          <BrickWord text="Real product chrome." mode="typewriter" hoverMode="wave" triad="terminal-shader" />
+          <BrickWord text="Real product chrome." mode="typewriter" hoverMode="wave" triad="earth-volt" />
         </h2>
         <p className="ds-prose reveal reveal-d1" data-cursor="lens">
           One desktop and one mobile viewport against live work — Mia Platform design system on
