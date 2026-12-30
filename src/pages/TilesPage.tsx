@@ -189,9 +189,8 @@ export function TilesPage() {
             style={{ '--tiles-in-delay': '110ms' } as CSSProperties}
             data-cursor="lens"
           >
-            Complete stack carried over from the previous portfolio — every language, framework,
-            data store, AI tool, graphics API, and media app with its official webpage. Click any
-            tile to pin it (click again to resume cycling).
+            Complete stack — every language, framework, data store, AI tool, graphics API, and
+            media app with its official webpage. Click any tile to pin it.
           </p>
         </header>
 
