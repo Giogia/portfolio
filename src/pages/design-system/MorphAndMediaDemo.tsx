@@ -17,8 +17,9 @@ type MediaMode =
   | 'fankee-video'
   | 'hugel-video'
   | 'guetta-video'
-  | 'rag-chat'
-  | 'video-timeline'
+  | 'rag-video'
+  | 'video-manager-video'
+  | 'room-depth-video'
   | 'torus-gear'
   | 'tower-scroll'
   | 'portrait'
@@ -33,17 +34,18 @@ const MODE_PRESETS: readonly {
   tileSize: number;
   spread: number;
 }[] = [
+  { mode: 'neural-scan', label: 'Neural Bust', paletteIndex: 2, tileSize: 8, spread: 58 },
   { mode: 'diagonal-wave', label: 'Brick Wave', paletteIndex: 5, tileSize: 8, spread: 50 },
   { mode: 'warped-wave', label: 'Footer Wave', paletteIndex: 6, tileSize: 8, spread: 50 },
   { mode: 'component-blocks', label: 'Mia Hexagons', paletteIndex: 0, tileSize: 8, spread: 50 },
   { mode: 'house-3d', label: 'Room Planner', paletteIndex: 0, tileSize: 8, spread: 50 },
   { mode: 'neural-video', label: 'Neural 3D', paletteIndex: 2, tileSize: 8, spread: 58 },
-  { mode: 'neural-scan', label: 'Neural Bust', paletteIndex: 2, tileSize: 8, spread: 58 },
   { mode: 'fankee-video', label: 'Fankee App', paletteIndex: 2, tileSize: 8, spread: 55 },
   { mode: 'hugel-video', label: 'HUGEL', paletteIndex: 6, tileSize: 8, spread: 55 },
   { mode: 'guetta-video', label: 'David Guetta', paletteIndex: 5, tileSize: 8, spread: 55 },
-  { mode: 'rag-chat', label: 'RAG Wave', paletteIndex: 4, tileSize: 8, spread: 50 },
-  { mode: 'video-timeline', label: 'Video Folder', paletteIndex: 1, tileSize: 8, spread: 50 },
+  { mode: 'rag-video', label: 'RAG Network', paletteIndex: 1, tileSize: 8, spread: 55 },
+  { mode: 'video-manager-video', label: 'Video Editor', paletteIndex: 5, tileSize: 8, spread: 55 },
+  { mode: 'room-depth-video', label: '3D Room Scan', paletteIndex: 4, tileSize: 8, spread: 55 },
   { mode: 'torus-gear', label: '3D Gear', paletteIndex: 1, tileSize: 8, spread: 50 },
   { mode: 'tower-scroll', label: 'Tower', paletteIndex: 3, tileSize: 8, spread: 50 },
   { mode: 'portrait', label: 'Portrait Photo', paletteIndex: 0, tileSize: 15, spread: 50 },
@@ -114,15 +116,19 @@ export function MorphAndMediaDemo({
           ? `${BASE}assets/videos/hugel-preview.mp4`
           : mode === 'guetta-video'
             ? `${BASE}assets/videos/guetta-preview.mp4`
-            : mode === 'custom' && customMedia?.isVideo
-              ? customMedia.url
-              : undefined;
+            : mode === 'rag-video'
+              ? `${BASE}assets/videos/rag-preview.mp4`
+              : mode === 'video-manager-video'
+                ? `${BASE}assets/videos/video-manager-preview.mp4`
+                : mode === 'room-depth-video'
+                  ? `${BASE}assets/videos/room-depth-preview.mp4`
+                  : mode === 'custom' && customMedia?.isVideo
+                    ? customMedia.url
+                    : undefined;
   const procedural: TiledProceduralScene =
     mode === 'warped-wave' ||
     mode === 'component-blocks' ||
     mode === 'house-3d' ||
-    mode === 'rag-chat' ||
-    mode === 'video-timeline' ||
     mode === 'torus-gear' ||
     mode === 'tower-scroll'
       ? mode

@@ -4,8 +4,6 @@ import { BRICK_TRIAD_LIST, KOTO_PALETTE, type BrickTone } from './brickPalettes'
 import {
   sampleComponentBlocks,
   sampleHouse3D,
-  sampleRagChat,
-  sampleVideoTimeline,
 } from './tiledScenes3d';
 
 export type TiledProceduralScene =
@@ -14,8 +12,6 @@ export type TiledProceduralScene =
   | 'torus-gear'
   | 'tower-scroll'
   | 'house-3d'
-  | 'rag-chat'
-  | 'video-timeline'
   | 'component-blocks';
 
 export interface TiledBandPalette {
@@ -114,14 +110,6 @@ export function sampleProceduralField(
 
   if (scene === 'house-3d') {
     return sampleHouse3D(nx, ny, t, aspect);
-  }
-
-  if (scene === 'rag-chat') {
-    return sampleRagChat(nx, ny, t);
-  }
-
-  if (scene === 'video-timeline') {
-    return sampleVideoTimeline(nx, ny, t, aspect);
   }
 
   if (scene === 'component-blocks') {
