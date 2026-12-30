@@ -2,10 +2,9 @@ import { useState } from 'react';
 import miaWordmark from '../../../assets/logos/MiaWordmark.svg';
 import politecnicoLogo from '../../../assets/logos/Politecnico-2x.webp';
 import jiaoTongLogo from '../../../assets/logos/JiaoTong-2x.webp';
-import type { TiledProceduralScene } from '../../components/bricks';
 import type { ProjectEntry } from '../../data/schema';
 import { ProjectBreakdown } from './ProjectBreakdown';
-import { ProjectDemoStage } from './ProjectDemoStage';
+import { ProjectDemoStage, type DemoVisualPreset } from './ProjectDemoStage';
 import { ProjectDemoTrio } from './ProjectDemoTrio';
 import { StackBrickCluster } from './StackBrickCluster';
 // Thesis PDF visualization temporarily disabled in favor of a video live demo.
@@ -18,21 +17,8 @@ const PROJECT_LOGO_TILES: Record<string, { src: string; alt: string; tone: strin
   ],
 };
 
-interface VisualPreset {
-  scene?: TiledProceduralScene;
-  imageSrc?: string;
-  videoSrc?: string;
-  animateImage?: boolean;
-  orbitScan3d?: boolean;
-  paletteIndex: number;
-  tileSize: number;
-  spread?: number;
-  waveAmp?: number;
-}
-
-const VISUAL_PRESETS: Record<string, VisualPreset> = {
+const VISUAL_PRESETS: Record<string, DemoVisualPreset> = {
   'mia-design-system': { scene: 'component-blocks', paletteIndex: 0, tileSize: 8 },
-  'fankee-fan-platform': { scene: 'diagonal-wave', paletteIndex: 1, tileSize: 8 },
   'room-planner-webgl': { scene: 'house-3d', paletteIndex: 0, tileSize: 8 },
   'neural-scene-rendering': {
     videoSrc: `${import.meta.env.BASE_URL}assets/videos/neural-preview.mp4`,

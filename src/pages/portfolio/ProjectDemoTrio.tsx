@@ -2,26 +2,17 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import fankeeWordmark from '../../../assets/logos/FankeeWordmark.svg';
 import hugelLogo from '../../../assets/logos/Hugel.webp';
 import guettaLogo from '../../../assets/logos/DavidGuetta.svg';
-import type { TiledProceduralScene } from '../../components/bricks';
 import type { ProjectEntry, ProjectMedia } from '../../data/schema';
-import { ProjectDemoStage } from './ProjectDemoStage';
+import { ProjectDemoStage, type DemoVisualPreset } from './ProjectDemoStage';
 
 interface ProjectDemoTrioProps {
   project: ProjectEntry;
   items: ProjectMedia[];
 }
 
-const TRIO_PRESETS: readonly {
-  imageSrc?: string;
-  videoSrc?: string;
-  animateImage?: boolean;
-  spread?: number;
-  waveAmp?: number;
-  scene?: TiledProceduralScene;
-  paletteIndex: number;
-  tileSize: number;
+const TRIO_PRESETS: readonly (DemoVisualPreset & {
   stageLogo: { src: string; alt: string };
-}[] = [
+})[] = [
   {
     videoSrc: `${import.meta.env.BASE_URL}assets/videos/fankee-preview.mp4`,
     spread: 55,

@@ -3,9 +3,7 @@ import { BRICK_ICONS, type BrickIconId } from './brickIcons';
 import { BRICK_TRIAD_LIST, KOTO_PALETTE, type BrickTone } from './brickPalettes';
 import {
   sampleComponentBlocks,
-  sampleFankeeWave,
   sampleHouse3D,
-  sampleNeuralRaytrace,
   sampleRagChat,
   sampleVideoTimeline,
 } from './tiledScenes3d';
@@ -16,11 +14,9 @@ export type TiledProceduralScene =
   | 'torus-gear'
   | 'tower-scroll'
   | 'house-3d'
-  | 'neural-raytrace'
   | 'rag-chat'
   | 'video-timeline'
-  | 'component-blocks'
-  | 'fankee-wave';
+  | 'component-blocks';
 
 export interface TiledBandPalette {
   id: string;
@@ -120,10 +116,6 @@ export function sampleProceduralField(
     return sampleHouse3D(nx, ny, t, aspect);
   }
 
-  if (scene === 'neural-raytrace') {
-    return sampleNeuralRaytrace(nx, ny, t, aspect);
-  }
-
   if (scene === 'rag-chat') {
     return sampleRagChat(nx, ny, t);
   }
@@ -134,10 +126,6 @@ export function sampleProceduralField(
 
   if (scene === 'component-blocks') {
     return sampleComponentBlocks(nx, ny, t, aspect);
-  }
-
-  if (scene === 'fankee-wave') {
-    return sampleFankeeWave(nx, ny, t, aspect);
   }
 
   // 'tower-scroll': Hyperboloid cooling-tower silhouette with upward scrolling color bands

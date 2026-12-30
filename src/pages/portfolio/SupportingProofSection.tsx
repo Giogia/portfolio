@@ -10,7 +10,7 @@ import { StackBrickCluster } from './StackBrickCluster';
 
 const ARCHIVE_VISUALS: Record<
   string,
-  { scene?: TiledProceduralScene; imageSrc?: string; paletteIndex: number; tileSize: number; spread?: number }
+  { scene: TiledProceduralScene; paletteIndex: number; tileSize: number }
 > = {
   'rag-chatbot-eloquent-ai': { scene: 'rag-chat', paletteIndex: 4, tileSize: 8 },
   'video-manager': { scene: 'video-timeline', paletteIndex: 1, tileSize: 8 },
@@ -161,10 +161,8 @@ export function SupportingProofSection({
                       {ARCHIVE_VISUALS[item.id] ? (
                         <TiledMediaCanvas
                           icons={item.brickIds}
-                          imageSrc={ARCHIVE_VISUALS[item.id].imageSrc}
                           procedural={ARCHIVE_VISUALS[item.id].scene}
                           paletteIndex={ARCHIVE_VISUALS[item.id].paletteIndex}
-                          spread={ARCHIVE_VISUALS[item.id].spread}
                           tileSize={ARCHIVE_VISUALS[item.id].tileSize}
                           aspectRatio="16 / 10"
                           alt={`${item.title} animated Tech Brick preview`}

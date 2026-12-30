@@ -220,91 +220,6 @@ export function sampleHouse3D(nx: number, ny: number, t: number, aspect: number)
   return clamp01(0.28 + diff * 0.24);
 }
 
-function sdTorus(px: number, py: number, pz: number, majorR: number, minorR: number): number {
-  const q = Math.hypot(px, pz) - majorR;
-  return Math.hypot(q, py) - minorR;
-}
-
-function mapNeuralField(px: number, py: number, pz: number, t: number): number {
-  const cy = Math.cos(t * 0.55);
-  const sy = Math.sin(t * 0.55);
-  const rx = px * cy + pz * sy;
-  const rz = -px * sy + pz * cy;
-  const cx = Math.cos(0.45);
-  const sx = Math.sin(0.45);
-  const ry = py * cx - rz * sx;
-  const rz2 = py * sx + rz * cx;
-
-  const dTorus = sdTorus(rx, ry, rz2, 0.72, 0.24);
-  const ox = Math.cos(t * 0.9) * 0.52;
-  const oy = Math.sin(t * 0.7) * 0.34;
-  const oz = Math.sin(t * 0.9) * 0.52;
-  const dS1 = Math.hypot(rx - ox, ry - oy, rz2 - oz) - 0.34;
-  const dS2 = Math.hypot(rx + ox * 0.85, ry + oy * 0.85, rz2 + oz * 0.85) - 0.28;
-  const b = dS1 < dS2 ? dS1 : dS2;
-  const k = 0.28;
-  const h = Math.max(k - Math.abs(dTorus - b), 0) / k;
-  return (dTorus < b ? dTorus : b) - h * h * k * 0.25;
-}
-
-/**
- * Zero-allocation SDF raymarched 3D neural reconstruction volume:
- * smooth-blended orbiting torus + twin satellite nodes with Lambert + Fresnel thermal
- * contours and a sweeping 3D scan line over a calm 2-band depth horizon (~68% field).
- */
-export function sampleNeuralRaytrace(nx: number, ny: number, t: number, aspect: number): number {
-  const s = aspect < 2.2 ? aspect : 2.2;
-  const sx = (nx - 0.5) * s * 1.45;
-  const sy = (0.5 - ny) * 1.45;
-  const rLen = Math.hypot(sx, sy, 1.85) || 1;
-  const rdx = sx / rLen;
-  const rdy = sy / rLen;
-  const rdz = -1.85 / rLen;
-  const roz = 2.45;
-
-  let d = 0.85;
-  let hit = false;
-  for (let i = 0; i < 16; i += 1) {
-    const px = rdx * d;
-    const py = rdy * d;
-    const pz = roz + rdz * d;
-    const h = mapNeuralField(px, py, pz, t);
-    if (h < 0.015) {
-      hit = true;
-      break;
-    }
-    d += h;
-    if (d > 4.9) break;
-  }
-
-  if (!hit) {
-    const horizon = 0.62 + Math.sin(nx * 3.2 - t * 0.35) * 0.035;
-    return ny < horizon ? 0.08 : 0.24;
-  }
-
-  const px = rdx * d;
-  const py = rdy * d;
-  const pz = roz + rdz * d;
-  const e = 0.012;
-  const nxv = mapNeuralField(px + e, py, pz, t) - mapNeuralField(px - e, py, pz, t);
-  const nyv = mapNeuralField(px, py + e, pz, t) - mapNeuralField(px, py - e, pz, t);
-  const nzv = mapNeuralField(px, py, pz + e, t) - mapNeuralField(px, py, pz - e, t);
-  const nl = Math.hypot(nxv, nyv, nzv) || 1;
-  const ux = nxv / nl;
-  const uy = nyv / nl;
-  const uz = nzv / nl;
-
-  const diffRaw = ux * 0.58 + uy * 0.66 + uz * 0.48;
-  const diff = diffRaw > 0 ? diffRaw : 0;
-  const ndotvRaw = -(ux * rdx + uy * rdy + uz * rdz);
-  const ndotv = ndotvRaw > 0 ? ndotvRaw : 0;
-  const fres = Math.pow(1 - ndotv, 1.7);
-  const scan = 0.5 + 0.5 * Math.sin(py * 3.8 + px * 1.6 - t * 1.9);
-
-  const val = 0.34 + diff * 0.38 + fres * 0.24 + scan * 0.14;
-  return val < 0.33 ? 0.33 : val > 0.995 ? 0.995 : val;
-}
-
 /**
  * Smooth layered abstract neural wave: 3 undulating data-flow ribbons
  * flowing left-to-right over a calm Band 0 ground for RAG Chatbot.
@@ -404,7 +319,6 @@ interface MiaRingSpec {
   r: number;
   thick: number;
   colorIdx: number;
-  colorPeriod: number;
   wx: number;
   wy: number;
   ampX: number;
@@ -418,15 +332,15 @@ interface MiaRingSpec {
 
 const MIA_RINGS: readonly MiaRingSpec[] = [
   // 3 persistent big cropped corner framing hollow rings (pulled cleanly into corners)
-  { group: 'tl', x: -0.14, y: -0.54, r: 0.42, thick: 0.125, colorIdx: 0, colorPeriod: 9.8, wx: 0.22, wy: 0.18, ampX: 0.032, ampY: 0.028, breathW: 0.3, zoomAmp: 0.16, lifePeriod: 18.0, lifeDuty: 1, phase: 2.0 },
-  { group: 'tr', x: 0.12, y: -0.54, r: 0.43, thick: 0.128, colorIdx: 4, colorPeriod: 11.0, wx: 0.19, wy: 0.23, ampX: 0.032, ampY: 0.028, breathW: 0.28, zoomAmp: 0.16, lifePeriod: 18.0, lifeDuty: 1, phase: 6.0 },
-  { group: 'bl', x: 0.02, y: 0.64, r: 0.42, thick: 0.125, colorIdx: 2, colorPeriod: 12.0, wx: 0.24, wy: 0.2, ampX: 0.032, ampY: 0.026, breathW: 0.32, zoomAmp: 0.16, lifePeriod: 18.0, lifeDuty: 1, phase: 10.0 },
+  { group: 'tl', x: -0.14, y: -0.54, r: 0.42, thick: 0.125, colorIdx: 0, wx: 0.22, wy: 0.18, ampX: 0.032, ampY: 0.028, breathW: 0.3, zoomAmp: 0.16, lifePeriod: 18.0, lifeDuty: 1, phase: 2.0 },
+  { group: 'tr', x: 0.12, y: -0.54, r: 0.43, thick: 0.128, colorIdx: 4, wx: 0.19, wy: 0.23, ampX: 0.032, ampY: 0.028, breathW: 0.28, zoomAmp: 0.16, lifePeriod: 18.0, lifeDuty: 1, phase: 6.0 },
+  { group: 'bl', x: 0.02, y: 0.64, r: 0.42, thick: 0.125, colorIdx: 2, wx: 0.24, wy: 0.2, ampX: 0.032, ampY: 0.026, breathW: 0.32, zoomAmp: 0.16, lifePeriod: 18.0, lifeDuty: 1, phase: 10.0 },
   // 2 persistent non-overlapping center rings keeping the middle balanced
-  { group: 'small', x: 0.0, y: -0.22, r: 0.155, thick: 0.052, colorIdx: 3, colorPeriod: 9.5, wx: 0.26, wy: 0.22, ampX: 0.05, ampY: 0.038, breathW: 0.34, zoomAmp: 0.17, lifePeriod: 18.0, lifeDuty: 1, phase: 1.2 },
-  { group: 'small', x: 0.14, y: 0.22, r: 0.17, thick: 0.056, colorIdx: 1, colorPeriod: 10.6, wx: 0.24, wy: 0.28, ampX: 0.05, ampY: 0.04, breathW: 0.32, zoomAmp: 0.17, lifePeriod: 18.0, lifeDuty: 1, phase: 4.0 },
+  { group: 'small', x: 0.0, y: -0.22, r: 0.155, thick: 0.052, colorIdx: 3, wx: 0.26, wy: 0.22, ampX: 0.05, ampY: 0.038, breathW: 0.34, zoomAmp: 0.17, lifePeriod: 18.0, lifeDuty: 1, phase: 1.2 },
+  { group: 'small', x: 0.14, y: 0.22, r: 0.17, thick: 0.056, colorIdx: 1, wx: 0.24, wy: 0.28, ampX: 0.05, ampY: 0.04, breathW: 0.32, zoomAmp: 0.17, lifePeriod: 18.0, lifeDuty: 1, phase: 4.0 },
   // 2 opposite-phase breathing rings in their own airy pockets
-  { group: 'small', x: 0.56, y: 0.24, r: 0.15, thick: 0.05, colorIdx: 2, colorPeriod: 10.0, wx: 0.28, wy: 0.24, ampX: 0.042, ampY: 0.04, breathW: 0.36, zoomAmp: 0.16, lifePeriod: 16.0, lifeDuty: 0.88, phase: 2.5 },
-  { group: 'small', x: -0.34, y: 0.02, r: 0.128, thick: 0.044, colorIdx: 4, colorPeriod: 11.4, wx: 0.25, wy: 0.27, ampX: 0.036, ampY: 0.032, breathW: 0.34, zoomAmp: 0.15, lifePeriod: 16.0, lifeDuty: 0.88, phase: 9.0 },
+  { group: 'small', x: 0.56, y: 0.24, r: 0.15, thick: 0.05, colorIdx: 2, wx: 0.28, wy: 0.24, ampX: 0.042, ampY: 0.04, breathW: 0.36, zoomAmp: 0.16, lifePeriod: 16.0, lifeDuty: 0.88, phase: 2.5 },
+  { group: 'small', x: -0.34, y: 0.02, r: 0.128, thick: 0.044, colorIdx: 4, wx: 0.25, wy: 0.27, ampX: 0.036, ampY: 0.032, breathW: 0.34, zoomAmp: 0.15, lifePeriod: 16.0, lifeDuty: 0.88, phase: 9.0 },
 ];
 
 /**
@@ -515,88 +429,4 @@ export function sampleComponentBlocks(
   }
 
   return 0.08;
-}
-
-/**
- * C4 rotationally symmetric (90°) music-player frame wave inspired by Fankee's
- * reactive album mat: sharp 90° outer corners with beat-driven inward-carved
- * scalloped ripples and swirling asymmetric wave trains framing a concentric sleeve.
- */
-export function sampleFankeeWave(
-  nx: number,
-  ny: number,
-  t: number,
-  aspect: number
-): number {
-  const px = (nx - 0.5) * aspect;
-  const py = ny - 0.5;
-  const maxDim = Math.min(aspect, 1);
-  const outer = maxDim * 0.42;
-  const inner = maxDim * 0.245;
-
-  const ax = Math.abs(px);
-  const ay = Math.abs(py);
-
-  // Stationary concentric inner album sleeve (subtle beat-reactive Cobalt/Rust glow)
-  if (ax <= inner && ay <= inner) {
-    const beat = 0.5 + 0.5 * Math.sin(t * 2.6);
-    const diag = (px / inner + py / inner) * 0.5;
-    const ripple = Math.sin(Math.hypot(px, py) * 18 - t * 3.2) * 0.08;
-    return clamp01(0.24 + (diag * 0.12 + 0.1) + beat * 0.06 + ripple);
-  }
-
-  // Outside the pinned square bounding box → calm Band 0 anchor field
-  if (ax > outer || ay > outer) {
-    return 0.08;
-  }
-
-  // Map (px, py) into C4-symmetric local edge coords (u ∈ [-1, 1], dist inward from edge)
-  let u = 0;
-  let distIn = 0;
-  if (ay >= ax) {
-    if (py < 0) {
-      // Top edge
-      u = px / outer;
-      distIn = outer - ay;
-    } else {
-      // Bottom edge (rotated 180°)
-      u = -px / outer;
-      distIn = outer - ay;
-    }
-  } else {
-    if (px > 0) {
-      // Right edge (rotated 90° CW)
-      u = py / outer;
-      distIn = outer - ax;
-    } else {
-      // Left edge (rotated 90° CCW)
-      u = -py / outer;
-      distIn = outer - ax;
-    }
-  }
-
-  // Smooth corner-preserving window: keeps outer ~14% corners crisp & straight
-  const absU = Math.abs(u);
-  const windowEnv = absU >= 0.84 ? 0 : Math.pow(Math.cos((absU / 0.84) * Math.PI * 0.5), 1.35);
-
-  // Alternate between D4 symmetric deep X/U notch and C4 swirling 3-crest scallop train
-  const modeMix = 0.5 + 0.5 * Math.sin(t * 0.85);
-  const phase = t * 2.8;
-  const maxCarve = outer - inner + outer * 0.04;
-
-  const scallop = 0.52 + 0.48 * Math.sin(u * Math.PI * 3.0 - phase);
-  const deepCut = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t * 2.1));
-  const notch = (1 - modeMix) * deepCut + modeMix * scallop;
-  const carveDepth = maxCarve * windowEnv * (0.28 + 0.72 * notch);
-
-  // Inside inward-carved cutout → expose calm dark ground underneath
-  if (distIn < carveDepth) {
-    return 0.08;
-  }
-
-  // Crisp bright morphing frame border (Blossom Pink / Pastel Orchid / Vivid Orange)
-  const edgeProximity = 1 - clamp01((distIn - carveDepth) / (outer * 0.14));
-  if (edgeProximity > 0.65) return 0.92;
-  if (edgeProximity > 0.3) return 0.76;
-  return 0.6;
 }
