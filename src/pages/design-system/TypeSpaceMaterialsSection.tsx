@@ -17,14 +17,8 @@ const TYPE_LEVELS = [
           Giovanni Tommasi
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 40 }}>
-          <div>
-            <p className="koto-stat">+75%</p>
-            <p className="koto-stat-caption" style={{ marginTop: 6 }}>Tabular display figure</p>
-          </div>
-          <div>
-            <p className="koto-stat">60fps</p>
-            <p className="koto-stat-caption" style={{ marginTop: 6 }}>Tabular display figure</p>
-          </div>
+          <p className="koto-stat">+75%</p>
+          <p className="koto-stat">60fps</p>
         </div>
       </div>
     ),
@@ -70,17 +64,18 @@ export function TypeSpaceMaterialsSection() {
 
         <div className="type-levels">
           {TYPE_LEVELS.map((level) => (
-            <div
-              key={level.tier}
-              className="type-band reveal"
-              style={{ background: level.surface }}
-              data-cursor="surface"
-            >
+            <div key={level.tier} className="type-level reveal">
               <div className="type-level__head mono">
                 <span style={{ color: 'var(--ink)' }}>{level.tier}</span>
+                <span className="type-level__meta">{level.meta}</span>
               </div>
-              {level.sample}
-              <p className="type-level__meta">{level.meta}</p>
+              <div
+                className="type-band"
+                style={{ background: level.surface }}
+                data-cursor="surface"
+              >
+                {level.sample}
+              </div>
             </div>
           ))}
         </div>

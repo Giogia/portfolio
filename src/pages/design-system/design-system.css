@@ -658,27 +658,32 @@ body.has-cursor.cursor-chip .cursor-ring {
 }
 .ds-footer .mono { color: var(--ink); }
 
-/* Typography levels — tier label, specimen, and details inside clean tonal box */
+/* Typography levels — tier & spec header above clean tonal specimen card */
 .type-levels {
   margin-top: 48px;
   display: grid;
   gap: 32px;
 }
+.type-level {
+  display: grid;
+  gap: 12px;
+}
 .type-level__head {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
   flex-wrap: wrap;
   gap: 6px 16px;
 }
 .type-level__meta {
   font-size: 12px;
   line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-transform: none;
   color: var(--muted);
 }
 .type-band {
   padding: clamp(32px, 4.5vw, 48px) clamp(28px, 4vw, 44px);
-  display: grid;
-  gap: clamp(36px, 5vw, 56px);
 }
 
 .cursor-grid {
@@ -802,4 +807,108 @@ body.has-cursor.cursor-chip .cursor-ring {
 .kinetic-matrix,
 .kinetic-harmonic {
   max-width: 100%;
+}
+
+/* Design System floating bottom section anchor dock */
+.glass-bar.ds-subnav {
+  top: auto;
+  bottom: max(44px, env(safe-area-inset-bottom));
+  z-index: 39;
+  padding: 4px;
+  border-radius: 18px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.ds-subnav__toggle {
+  display: none;
+}
+
+.ds-subnav__track {
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 3px;
+  max-width: 100%;
+}
+
+.glass-bar.ds-subnav .ds-subnav__track a {
+  padding: 5px 10px;
+  font-size: 10.5px;
+  flex-shrink: 0;
+  color: var(--muted);
+  transition: background 80ms var(--ease), color 80ms var(--ease);
+}
+
+.glass-bar.ds-subnav .ds-subnav__track a:hover {
+  color: var(--ink);
+}
+
+.glass-bar.ds-subnav .ds-subnav__track a.is-active,
+.glass-bar.ds-subnav .ds-subnav__track a.is-active:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.ds-main {
+  padding-bottom: 220px;
+}
+
+.ds-main .ds-band[id] {
+  scroll-margin-top: 24px;
+}
+
+@media (max-width: 960px) {
+  .glass-bar.ds-subnav {
+    bottom: max(20px, env(safe-area-inset-bottom));
+  }
+  .ds-main {
+    padding-bottom: 160px;
+  }
+  .ds-subnav__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--tonal-1);
+    color: var(--ink);
+    font-family: var(--f-mono);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .ds-subnav__toggle svg {
+    flex-shrink: 0;
+    transition: transform 180ms var(--ease);
+  }
+  .glass-bar.ds-subnav.is-open .ds-subnav__toggle svg {
+    transform: rotate(180deg);
+  }
+  .ds-subnav__track {
+    display: none;
+  }
+  .glass-bar.ds-subnav.is-open .ds-subnav__track {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    max-width: min(440px, calc(100vw - 36px));
+  }
+  .glass-bar.ds-subnav .ds-subnav__track a {
+    padding: 5px 9px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-bar.ds-subnav .ds-subnav__track a,
+  .ds-subnav__toggle svg {
+    transition: none;
+  }
 }

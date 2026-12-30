@@ -1,4 +1,5 @@
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { DesignSystemAnchorBar } from './design-system/DesignSystemAnchorBar';
 import { DesignSystemHero } from './design-system/DesignSystemHero';
 import { FoundationsSection } from './design-system/FoundationsSection';
 import { TypeSpaceMaterialsSection } from './design-system/TypeSpaceMaterialsSection';
@@ -9,14 +10,17 @@ export function DesignSystemPage() {
   useScrollReveal();
 
   return (
-    <main id="main-content" tabIndex={-1} className="ds-main">
-      <div className="ds-wrap">
-        <DesignSystemHero />
-        <FoundationsSection />
-        <TypeSpaceMaterialsSection />
-        <InteractionSection />
-        <LiveFramesSection />
-      </div>
-    </main>
+    <>
+      <DesignSystemAnchorBar />
+      <main id="main-content" tabIndex={-1} className="ds-main">
+        <div className="ds-wrap">
+          <DesignSystemHero />
+          <FoundationsSection />
+          <TypeSpaceMaterialsSection />
+          <InteractionSection />
+          <LiveFramesSection />
+        </div>
+      </main>
+    </>
   );
 }
